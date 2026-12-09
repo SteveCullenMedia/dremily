@@ -32,7 +32,7 @@ How to read this file:
 
 **H2:** What paying privately gets you
 
-**Intro:** Waiting for a referral, waiting for an approval, then learning the plan covers three hours of testing: that is the experience many people describe to me. I am an out-of-network provider by choice, so that none of it stands between you and an answer. Here is what that choice buys.
+**Intro:** Waiting for a referral, then for an approval, then finding that the plan limits the hours of testing. If that sounds familiar, it is the reason I work the way I do. I am an out-of-network provider by choice, so that none of it stands between you and an answer. Here is what that choice buys.
 
 ### Your privacy
 
