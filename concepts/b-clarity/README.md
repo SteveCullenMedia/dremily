@@ -29,8 +29,8 @@ Nothing is hidden when JavaScript is off: both views show in full one after the 
 
 - **Consultation bar position.** It sits at the bottom edge on every screen size, not only on phones. A second bar at the top would have stacked three consultation buttons in the first screen. The footer reserves the bar's height and the page sets `scroll-padding`, so the bar never covers the end of the page or a focused control. It steps aside while the hero or closing-band buttons are visible. On phones it uses the short label "Request a consultation" from the microcopy.
 - **Header.** Not sticky, because the consultation bar already stays in view. Below 1,360 px the menu collapses behind a "Menu" button.
-- **Launch before the shoot.** The site goes live before the photo shoot, so no slot shows a "photo to come" placeholder in the default view. See "Photo and video slots" below.
-- **Pull quote.** The copy has no separate quote, so the video block uses a sentence from the Meet Emily text: "I write every report so that the person it describes can read it." It is still marked as an item to confirm.
+- **Launch before the shoot.** The site goes live before the photo shoot. With "Highlight items to confirm" off, the page reads as a finished public site: no notes to the client, no empty slots. See "Default view and review view" below.
+- **Pull quote.** The copy has no separate quote, so the pull-quote band uses a sentence from the Meet Emily text: "I write every report so that the person it describes can read it." At launch it stands alone at full width; the video slot beside it appears only in the review view.
 - **Hero portrait crop.** The hero slot is a tall upright (about 2:3 on desktop, 4:5 on phones) so that it runs from the italic line to the bottom of the green block.
 - **Fee headings.** The index numbers 01 to 05 on the fee bands are decoration and are hidden from screen readers.
 - **"Where the time goes" bars.** The small bars beside the hours table are drawn from the midpoint of each placeholder range. They are decorative and repeat the numbers in the table.
@@ -40,28 +40,37 @@ Nothing is hidden when JavaScript is off: both views show in full one after the 
 - **"Featured in" row.** The research suggested one for this direction. There is no press copy, so it is not shown; a real build could add it above the Insights section.
 - **Sticky process frame on phones.** On a phone the frame becomes a slim strip that stays at the top while the five steps scroll under it.
 
-## What is placeholder
+## Default view and review view
 
-- The three photo and video slots hold launch content (below). Their "to come" notes appear only when "Highlight items to confirm" is on.
-- All fee figures (each carries a "Sample" tag, and the sample-figures line shows at the top of the page, at the fee bands, at the session fees and in the closing band).
-- Everything wrapped in `.tbc`. Turn on "Highlight items to confirm" in the top bar to see them.
-- The three Insights cards, labelled "Coming later".
-- The biography paragraph.
-- Two interim office photos from `reference/photos-interim/`: `img/office-interior.jpg` (wide, "How I practice") and `img/office-corner.jpg` (upright, Meet Emily). The note that they are interim shows only with the toggle on.
-- Menu items for pages that do not exist show "Not part of this preview".
+The toggle in the preview bar switches between the two.
+
+**Default view (toggle off): what the public would see at launch.** Only two things mark it as a concept: the preview bar itself, and the fee samples (each figure carries a "Sample" tag and the sample-figures line stays visible, as the spec requires). Menu items for pages outside the concept show "Not part of this preview" when clicked.
+
+**Review view (toggle on)** adds, with a marker highlight:
+
+- every unconfirmed fact (`.tbc`);
+- a note on each photo slot naming the photo that will replace it, and the "interim photo" note on the office photos;
+- the video slot beside the pull quote, with its title, caption and placeholder caption;
+- the dashed biography box in Meet Emily;
+- the unconfirmed credential wording after "Licensed Psychologist (Ohio)", in Meet Emily and the footer;
+- the Psychology Today footer link;
+- the whole Insights and Media section with its three placeholder cards;
+- "(list to be confirmed by Emily)" and the note about local program links on the Fees page.
+
+The Medicare and Medicaid line is in neither view, as the copy instructs. With JavaScript off the page shows the default view only.
 
 ## Photo and video slots: at launch and after the shoot
 
 Each slot is finished at launch and keeps its size and crop, so the real photo or video drops in without a layout change.
 
-| Slot | At launch (what the public sees) | After the shoot | Size and crop |
+| Slot | At launch (default view) | After the shoot | Size and crop |
 | --- | --- | --- | --- |
-| Hero portrait (P2) | A cream plaque built like the door sign: the thick green frame, the full Dr. Emily logo with name line and descriptor, and a cropped sprig | Emily, head and shoulders, three-quarter angle, plain background | Upright; about 2:3 on desktop (it stretches to the height of the text beside it), 4:5 on phones |
+| Hero portrait (P2) | A cream name plate built like the door sign: the thick green frame, the Dr. Emily logo with "Emily Wojniak-Heselton, PhD" and the descriptor, and a cropped sprig | Emily, head and shoulders, three-quarter angle, plain background | Upright; about 2:3 on desktop (it stretches to the height of the text beside it), 4:5 on phones |
 | Meet Emily (P3) | Interim photo of the office corner (sofa, console, olive branch), with the sign frame offset behind it | Emily seated in her office, mid-conversation | Upright 4:5 |
-| Welcome video (V1) | A framed green card: "A 15-minute consultation", its duration line and the consultation button, beside the large pull quote | The video poster with a play button, the label "Watch · 2 minutes", the title "A welcome from Emily" and its caption from `home.md` | Landscape 16:9 on desktop; on phones the launch card grows to fit its text, the video returns to 16:9 |
+| Welcome video (V1) | Not shown. The pull quote fills the band on its own | The band splits in two: pull quote on the left, 16:9 video on the right with "Watch · 2 minutes", the title "A welcome from Emily" and its caption | Landscape 16:9, right-hand 5 of 12 columns on desktop, full width under the quote on phones |
 | "How I practice" photo | Interim wide photo of the office | Professional wide shot of the office | Landscape 16:7 on desktop, 4:3 on phones |
 
-With the toggle on, each slot shows a marked note naming the photo or video that will replace it.
+Other placeholders: all fee figures, and the two interim office photos (`img/office-interior.jpg`, `img/office-corner.jpg`, from `reference/photos-interim/`).
 
 ## Added beyond the brand system
 
@@ -89,4 +98,9 @@ Every text and background pair was checked against `brand/contrast.json`, then m
 
 ## Screenshots
 
-`screenshots/` holds full-page captures at 1,440 px (2×) and 390 px. In a full-page capture the consultation bar is shown where it rests at the end of the page, and the process frame is in its starting, scattered state.
+All in the default view, JPEG, each under 1.5 MB.
+
+- `hero-desktop.jpg` (1,440 × 900) and `hero-mobile.jpg` (390 × 844): the first screen only, at 2×.
+- `home-desktop.jpg`, `fees-desktop.jpg`, `home-mobile.jpg`, `fees-mobile.jpg`: full pages at 1,440 and 390 px wide, scaled down where needed to stay under the size limit.
+
+The full pages are captured with reduced motion switched on, so the process frame shows its ordered end state and the word band is still. The consultation bar is drawn where it rests at the end of the page.
