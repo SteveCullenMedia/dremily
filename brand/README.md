@@ -67,6 +67,20 @@ Variants of each logo: no suffix (deep green text, sage sprig and rules, as supp
 
 **Icons** (`icons/`, addition): `favicon.svg`, `favicon-32.png`, `apple-touch-icon-180.png`, and the share image `og-image-1200x630.png`. The favicon sprig drops the midrib slits, which fill in below about 48 px. No `.ico` file is included.
 
+### Browser-tab icon options
+
+The client asked to compare the sprig icon with a monogram. Letters are outlined Playfair Display at the wordmark weight (545), built by `tools/build_icons.py`. Each option has an `.svg`, a `-32.png` and a `-180.png` (touch icon) in `icons/`.
+
+| Option | Cream on deep green | Deep green on cream | At 16 px |
+| --- | --- | --- | --- |
+| A, leaf sprig | `favicon.svg`, `favicon-32.png`, `apple-touch-icon-180.png` | `icon-a-sprig-on-cream` | Clear, but reads as a generic leaf |
+| B, "E" | `icon-b-e-on-green` | `icon-b-e-on-cream` | Crisp |
+| C, "DE" | `icon-c-de-on-green` | `icon-c-de-on-cream` | Hairlines start to fill in |
+| D, "Dr. E" | `icon-d-dr-e-on-green` | `icon-d-dr-e-on-cream` | Does not hold: about 5 px of letter height |
+| E, "E" with sprig | `icon-e-e-sprig-on-green` | `icon-e-e-sprig-on-cream` | Sprig becomes a smudge |
+
+**Recommendation: B, cream on deep green.** It is the only monogram that stays sharp at 16 px, and it reads as "Emily". A is the fallback. `favicon.svg` stays as option A until the client chooses.
+
 ### What was adjusted to follow the artwork
 
 - The **sprig** is redrawn as smooth curves fitted to the door sign (five leaves, stem, four stalks, five slits). An automatic trace was tried first and was too lumpy to keep.
@@ -100,6 +114,21 @@ Sampled from the stroke interiors of all five images (medians, antialiased edges
 | `cream-100` cream | `#FEFCF3` | brand | Identical median in four of five signs |
 
 Additions: `green-900/800/600`, `sage-700/400/300/200/100/50`, `cream-200/300/400`, text `ink #192217`, neutrals `stone-700 #46493D` and `stone-600 #595D50`, and `white` for form fields. Optional: a terracotta accent `clay-600 #9A5328` with tint `clay-100 #F3D8C4`.
+
+### Print equivalents (approximate)
+
+No original print values exist, and the client has accepted the web values as the brand colours. These are conversions from them, also in `tokens.json` under `print`. **A printer's proof on the actual stock is the final check.**
+
+| Colour | Web | CMYK, coated (US) | CMYK, coated (Europe) | Pantone Coated candidates to check |
+| --- | --- | --- | --- | --- |
+| Deep green | `#384E31` | **C78 M52 Y91 K37** (total ink 258%) | C57 M19 Y68 K68 (212%) | 7735 C (nearest; slightly lighter and greener), 350 C (more saturated), 5743 C (more olive) |
+| Sage | `#627B5A` | **C64 M37 Y71 K14** (186%) | C50 M16 Y58 K43 (167%) | 5615 C (nearest; noticeably greyer), 5625 C (lighter and greyer), 7742 C (much more vivid) |
+| Cream | `#FEFCF3` | Paper colour, or C0 M0 Y5 K0 | Paper colour, or C0 M0 Y5 K0 | None |
+
+- **CMYK method:** ICC conversion from sRGB with LittleCMS, relative colorimetric intent with black point compensation, rounded to whole percentages. US column: `GRACoL2006_Coated1v2.icc` (GRACoL 2006, coated #1 sheet). Europe column: `Coated_Fogra39L_VIGC_300.icc` (FOGRA39L, 300% ink limit), which uses more black and less colour ink. Soft-proofing the rounded builds back through the same profile lands within about ΔE 4 for the deep green and ΔE 2 for the sage. The profiles are not stored in the repository.
+- **Pantone:** these are candidates, not matches. No licensed Pantone library was used. They were picked by comparing the web values with published on-screen approximations of each ink, and none is closer than about ΔE 4. The sage has no close single-ink match and is best printed as the CMYK build. Check every candidate against a physical Formula Guide (Coated).
+- **Cream** is normally the paper: a warm white or natural stock with nothing printed. Use the light yellow tint only where cream must sit on bright white paper. The profiles give about C1 M1 Y6; yellow alone is cleaner on press.
+- For small text and thin rules, a single spot ink prints sharper than a four-colour build.
 
 ### Contrast (WCAG 2.2)
 
@@ -158,6 +187,7 @@ The brand is square-cornered throughout, so `--radius-none` is the default.
 pip install fonttools brotli uharfbuzz skia-pathops pillow numpy
 python3 brand/tools/build_tokens.py   # tokens.css, tokens.json, contrast.json
 python3 brand/tools/build_logos.py    # logo/, motifs/*.svg, icons/*.svg
+(cd brand/tools && python3 build_icons.py)   # icons/icon-*-on-*.svg and PNGs (needs node + playwright)
 python3 brand/tools/compare.py        # compare/overlay-*, pair-*, side-by-side (needs node + playwright)
 python3 brand/tools/build_sheet.py    # index.html
 node brand/tools/render.js brand/index.html brand/brand-sheet.png 1440 900 2 --full
@@ -166,6 +196,8 @@ node brand/tools/render.js brand/index.html brand/brand-sheet.png 1440 900 2 --f
 The fitted constants (letter positions, sizes, tracking, sprig curves) are at the top of `tools/build_logos.py`. The sprig data URI in `motifs.css` is a copy of `logo/mark-sprig-mono.svg` and must be updated by hand if the sprig changes.
 
 ## Open questions for the client
+
+Answered so far (relayed by the lead session): the descriptor "Psychological Evaluations • Therapy" is confirmed; Jost is accepted for body text for now; no original files, Pantone or CMYK values exist; the web values are the brand colours going forward. Still open:
 
 1. **Do original design files or font names exist?** If the signs were set in named fonts, or a designer has vector files, those should replace these matches, especially for the sans (Jost and Outfit are nearly tied) and for the Y and R of the wordmark.
 2. **Which green is right in print?** The five images range from `#344A2D` to `#3E5137`. A Pantone or CMYK reference from the sign maker, or a photo of an installed sign next to a colour card, would settle it.
