@@ -1,7 +1,7 @@
 # Therapy
 
 - **URL:** `/therapy/`
-- **Page title:** Therapy for Teens (15+) & Adults in Dublin, Ohio | Dr. Emily
+- **Page title:** Therapy for Teens (15+) & Adults in Dublin, OH | Dr. Emily
 - **Meta description:** Individual therapy for teens 15 and older and adults, in person in Dublin, Ohio or by telehealth for clients in Ohio. Collaborative and LGBTQ+ affirming.
 - **Label:** Therapy
 - **H1:** Therapy for teens and adults

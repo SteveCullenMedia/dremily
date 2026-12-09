@@ -70,7 +70,7 @@ With your permission, I'll talk with your therapist or physician about the findi
 
 ## Evaluation and therapy
 
-An evaluation is a short, defined piece of work with a report at the end. Therapy is ongoing. Some people come for an evaluation and take the report to a therapist they already know. Some go on to [therapy with me](/therapy/). You choose.
+An evaluation is a short, defined piece of work with a report at the end. Therapy is ongoing. Some people come for an evaluation and take the report to a therapist they already know. Some go on to [therapy here](/therapy/). You choose.
 
 ---
 
