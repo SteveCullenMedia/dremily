@@ -1,0 +1,1211 @@
+{
+ "note": "WCAG 2.2 contrast ratios (truncated to 2 dp). AA = 4.5:1 normal text; AA-large = 3:1 for text >= 24 px or >= 18.66 px bold, and for UI components/graphics.",
+ "pairs": [
+  {
+   "text": "ink",
+   "background": "cream-100",
+   "ratio": 15.93,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-900",
+   "background": "cream-100",
+   "ratio": 14.41,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-800",
+   "background": "cream-100",
+   "ratio": 12.17,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-700",
+   "background": "cream-100",
+   "ratio": 8.87,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-600",
+   "background": "cream-100",
+   "ratio": 6.51,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-700",
+   "background": "cream-100",
+   "ratio": 6.45,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-500",
+   "background": "cream-100",
+   "ratio": 4.54,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-400",
+   "background": "cream-100",
+   "ratio": 2.95,
+   "grade": "fail"
+  },
+  {
+   "text": "stone-700",
+   "background": "cream-100",
+   "ratio": 8.95,
+   "grade": "AAA"
+  },
+  {
+   "text": "stone-600",
+   "background": "cream-100",
+   "ratio": 6.57,
+   "grade": "AA"
+  },
+  {
+   "text": "clay-600",
+   "background": "cream-100",
+   "ratio": 5.61,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-200",
+   "background": "cream-100",
+   "ratio": 1.47,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-300",
+   "background": "cream-100",
+   "ratio": 1.99,
+   "grade": "fail"
+  },
+  {
+   "text": "clay-100",
+   "background": "cream-100",
+   "ratio": 1.32,
+   "grade": "fail"
+  },
+  {
+   "text": "ink",
+   "background": "cream-200",
+   "ratio": 14.83,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-900",
+   "background": "cream-200",
+   "ratio": 13.41,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-800",
+   "background": "cream-200",
+   "ratio": 11.33,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-700",
+   "background": "cream-200",
+   "ratio": 8.26,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-600",
+   "background": "cream-200",
+   "ratio": 6.06,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-700",
+   "background": "cream-200",
+   "ratio": 6.01,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-500",
+   "background": "cream-200",
+   "ratio": 4.22,
+   "grade": "AA-large"
+  },
+  {
+   "text": "sage-400",
+   "background": "cream-200",
+   "ratio": 2.74,
+   "grade": "fail"
+  },
+  {
+   "text": "stone-700",
+   "background": "cream-200",
+   "ratio": 8.34,
+   "grade": "AAA"
+  },
+  {
+   "text": "stone-600",
+   "background": "cream-200",
+   "ratio": 6.12,
+   "grade": "AA"
+  },
+  {
+   "text": "clay-600",
+   "background": "cream-200",
+   "ratio": 5.22,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-200",
+   "background": "cream-200",
+   "ratio": 1.37,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-300",
+   "background": "cream-200",
+   "ratio": 1.85,
+   "grade": "fail"
+  },
+  {
+   "text": "ink",
+   "background": "cream-300",
+   "ratio": 13.56,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-900",
+   "background": "cream-300",
+   "ratio": 12.26,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-800",
+   "background": "cream-300",
+   "ratio": 10.36,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-700",
+   "background": "cream-300",
+   "ratio": 7.55,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-600",
+   "background": "cream-300",
+   "ratio": 5.54,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-700",
+   "background": "cream-300",
+   "ratio": 5.49,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-500",
+   "background": "cream-300",
+   "ratio": 3.86,
+   "grade": "AA-large"
+  },
+  {
+   "text": "sage-400",
+   "background": "cream-300",
+   "ratio": 2.51,
+   "grade": "fail"
+  },
+  {
+   "text": "stone-700",
+   "background": "cream-300",
+   "ratio": 7.62,
+   "grade": "AAA"
+  },
+  {
+   "text": "stone-600",
+   "background": "cream-300",
+   "ratio": 5.59,
+   "grade": "AA"
+  },
+  {
+   "text": "clay-600",
+   "background": "cream-300",
+   "ratio": 4.77,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-200",
+   "background": "cream-300",
+   "ratio": 1.25,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-300",
+   "background": "cream-300",
+   "ratio": 1.69,
+   "grade": "fail"
+  },
+  {
+   "text": "ink",
+   "background": "white",
+   "ratio": 16.37,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-900",
+   "background": "white",
+   "ratio": 14.81,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-800",
+   "background": "white",
+   "ratio": 12.51,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-700",
+   "background": "white",
+   "ratio": 9.12,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-600",
+   "background": "white",
+   "ratio": 6.69,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-700",
+   "background": "white",
+   "ratio": 6.63,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-500",
+   "background": "white",
+   "ratio": 4.66,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-400",
+   "background": "white",
+   "ratio": 3.03,
+   "grade": "AA-large"
+  },
+  {
+   "text": "stone-700",
+   "background": "white",
+   "ratio": 9.2,
+   "grade": "AAA"
+  },
+  {
+   "text": "stone-600",
+   "background": "white",
+   "ratio": 6.76,
+   "grade": "AA"
+  },
+  {
+   "text": "clay-600",
+   "background": "white",
+   "ratio": 5.76,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-100",
+   "background": "white",
+   "ratio": 1.25,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-200",
+   "background": "white",
+   "ratio": 1.51,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-300",
+   "background": "white",
+   "ratio": 2.04,
+   "grade": "fail"
+  },
+  {
+   "text": "clay-100",
+   "background": "white",
+   "ratio": 1.36,
+   "grade": "fail"
+  },
+  {
+   "text": "ink",
+   "background": "sage-50",
+   "ratio": 14.39,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-900",
+   "background": "sage-50",
+   "ratio": 13.02,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-800",
+   "background": "sage-50",
+   "ratio": 11.0,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-700",
+   "background": "sage-50",
+   "ratio": 8.02,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-600",
+   "background": "sage-50",
+   "ratio": 5.88,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-700",
+   "background": "sage-50",
+   "ratio": 5.83,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-500",
+   "background": "sage-50",
+   "ratio": 4.1,
+   "grade": "AA-large"
+  },
+  {
+   "text": "sage-400",
+   "background": "sage-50",
+   "ratio": 2.66,
+   "grade": "fail"
+  },
+  {
+   "text": "stone-700",
+   "background": "sage-50",
+   "ratio": 8.09,
+   "grade": "AAA"
+  },
+  {
+   "text": "stone-600",
+   "background": "sage-50",
+   "ratio": 5.94,
+   "grade": "AA"
+  },
+  {
+   "text": "clay-600",
+   "background": "sage-50",
+   "ratio": 5.07,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-200",
+   "background": "sage-50",
+   "ratio": 1.33,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-300",
+   "background": "sage-50",
+   "ratio": 1.79,
+   "grade": "fail"
+  },
+  {
+   "text": "ink",
+   "background": "sage-100",
+   "ratio": 13.03,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-900",
+   "background": "sage-100",
+   "ratio": 11.78,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-800",
+   "background": "sage-100",
+   "ratio": 9.96,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-700",
+   "background": "sage-100",
+   "ratio": 7.25,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-600",
+   "background": "sage-100",
+   "ratio": 5.32,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-700",
+   "background": "sage-100",
+   "ratio": 5.28,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-500",
+   "background": "sage-100",
+   "ratio": 3.71,
+   "grade": "AA-large"
+  },
+  {
+   "text": "sage-400",
+   "background": "sage-100",
+   "ratio": 2.41,
+   "grade": "fail"
+  },
+  {
+   "text": "stone-700",
+   "background": "sage-100",
+   "ratio": 7.32,
+   "grade": "AAA"
+  },
+  {
+   "text": "stone-600",
+   "background": "sage-100",
+   "ratio": 5.38,
+   "grade": "AA"
+  },
+  {
+   "text": "clay-600",
+   "background": "sage-100",
+   "ratio": 4.58,
+   "grade": "AA"
+  },
+  {
+   "text": "white",
+   "background": "sage-100",
+   "ratio": 1.25,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-300",
+   "background": "sage-100",
+   "ratio": 1.62,
+   "grade": "fail"
+  },
+  {
+   "text": "ink",
+   "background": "sage-200",
+   "ratio": 10.81,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-900",
+   "background": "sage-200",
+   "ratio": 9.78,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-800",
+   "background": "sage-200",
+   "ratio": 8.26,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-700",
+   "background": "sage-200",
+   "ratio": 6.02,
+   "grade": "AA"
+  },
+  {
+   "text": "green-600",
+   "background": "sage-200",
+   "ratio": 4.42,
+   "grade": "AA-large"
+  },
+  {
+   "text": "sage-700",
+   "background": "sage-200",
+   "ratio": 4.38,
+   "grade": "AA-large"
+  },
+  {
+   "text": "sage-500",
+   "background": "sage-200",
+   "ratio": 3.08,
+   "grade": "AA-large"
+  },
+  {
+   "text": "sage-400",
+   "background": "sage-200",
+   "ratio": 2.0,
+   "grade": "fail"
+  },
+  {
+   "text": "stone-700",
+   "background": "sage-200",
+   "ratio": 6.08,
+   "grade": "AA"
+  },
+  {
+   "text": "stone-600",
+   "background": "sage-200",
+   "ratio": 4.46,
+   "grade": "AA-large"
+  },
+  {
+   "text": "clay-600",
+   "background": "sage-200",
+   "ratio": 3.8,
+   "grade": "AA-large"
+  },
+  {
+   "text": "cream-100",
+   "background": "sage-200",
+   "ratio": 1.47,
+   "grade": "fail"
+  },
+  {
+   "text": "white",
+   "background": "sage-200",
+   "ratio": 1.51,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-50",
+   "background": "sage-200",
+   "ratio": 1.33,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-300",
+   "background": "sage-200",
+   "ratio": 1.35,
+   "grade": "fail"
+  },
+  {
+   "text": "ink",
+   "background": "clay-100",
+   "ratio": 12.03,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-900",
+   "background": "clay-100",
+   "ratio": 10.88,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-800",
+   "background": "clay-100",
+   "ratio": 9.19,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-700",
+   "background": "clay-100",
+   "ratio": 6.7,
+   "grade": "AA"
+  },
+  {
+   "text": "green-600",
+   "background": "clay-100",
+   "ratio": 4.91,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-700",
+   "background": "clay-100",
+   "ratio": 4.87,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-500",
+   "background": "clay-100",
+   "ratio": 3.42,
+   "grade": "AA-large"
+  },
+  {
+   "text": "sage-400",
+   "background": "clay-100",
+   "ratio": 2.23,
+   "grade": "fail"
+  },
+  {
+   "text": "stone-700",
+   "background": "clay-100",
+   "ratio": 6.76,
+   "grade": "AA"
+  },
+  {
+   "text": "stone-600",
+   "background": "clay-100",
+   "ratio": 4.96,
+   "grade": "AA"
+  },
+  {
+   "text": "clay-600",
+   "background": "clay-100",
+   "ratio": 4.23,
+   "grade": "AA-large"
+  },
+  {
+   "text": "cream-100",
+   "background": "clay-100",
+   "ratio": 1.32,
+   "grade": "fail"
+  },
+  {
+   "text": "white",
+   "background": "clay-100",
+   "ratio": 1.36,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-300",
+   "background": "clay-100",
+   "ratio": 1.5,
+   "grade": "fail"
+  },
+  {
+   "text": "ink",
+   "background": "sage-500",
+   "ratio": 3.5,
+   "grade": "AA-large"
+  },
+  {
+   "text": "green-900",
+   "background": "sage-500",
+   "ratio": 3.17,
+   "grade": "AA-large"
+  },
+  {
+   "text": "green-800",
+   "background": "sage-500",
+   "ratio": 2.68,
+   "grade": "fail"
+  },
+  {
+   "text": "green-700",
+   "background": "sage-500",
+   "ratio": 1.95,
+   "grade": "fail"
+  },
+  {
+   "text": "green-600",
+   "background": "sage-500",
+   "ratio": 1.43,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-700",
+   "background": "sage-500",
+   "ratio": 1.42,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-400",
+   "background": "sage-500",
+   "ratio": 1.53,
+   "grade": "fail"
+  },
+  {
+   "text": "stone-700",
+   "background": "sage-500",
+   "ratio": 1.97,
+   "grade": "fail"
+  },
+  {
+   "text": "stone-600",
+   "background": "sage-500",
+   "ratio": 1.44,
+   "grade": "fail"
+  },
+  {
+   "text": "cream-100",
+   "background": "sage-500",
+   "ratio": 4.54,
+   "grade": "AA"
+  },
+  {
+   "text": "white",
+   "background": "sage-500",
+   "ratio": 4.66,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-50",
+   "background": "sage-500",
+   "ratio": 4.1,
+   "grade": "AA-large"
+  },
+  {
+   "text": "sage-100",
+   "background": "sage-500",
+   "ratio": 3.71,
+   "grade": "AA-large"
+  },
+  {
+   "text": "sage-200",
+   "background": "sage-500",
+   "ratio": 3.08,
+   "grade": "AA-large"
+  },
+  {
+   "text": "sage-300",
+   "background": "sage-500",
+   "ratio": 2.28,
+   "grade": "fail"
+  },
+  {
+   "text": "clay-100",
+   "background": "sage-500",
+   "ratio": 3.42,
+   "grade": "AA-large"
+  },
+  {
+   "text": "ink",
+   "background": "sage-700",
+   "ratio": 2.46,
+   "grade": "fail"
+  },
+  {
+   "text": "green-900",
+   "background": "sage-700",
+   "ratio": 2.23,
+   "grade": "fail"
+  },
+  {
+   "text": "green-800",
+   "background": "sage-700",
+   "ratio": 1.88,
+   "grade": "fail"
+  },
+  {
+   "text": "green-700",
+   "background": "sage-700",
+   "ratio": 1.37,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-500",
+   "background": "sage-700",
+   "ratio": 1.42,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-400",
+   "background": "sage-700",
+   "ratio": 2.18,
+   "grade": "fail"
+  },
+  {
+   "text": "stone-700",
+   "background": "sage-700",
+   "ratio": 1.38,
+   "grade": "fail"
+  },
+  {
+   "text": "cream-100",
+   "background": "sage-700",
+   "ratio": 6.45,
+   "grade": "AA"
+  },
+  {
+   "text": "white",
+   "background": "sage-700",
+   "ratio": 6.63,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-50",
+   "background": "sage-700",
+   "ratio": 5.83,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-100",
+   "background": "sage-700",
+   "ratio": 5.28,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-200",
+   "background": "sage-700",
+   "ratio": 4.38,
+   "grade": "AA-large"
+  },
+  {
+   "text": "sage-300",
+   "background": "sage-700",
+   "ratio": 3.24,
+   "grade": "AA-large"
+  },
+  {
+   "text": "clay-100",
+   "background": "sage-700",
+   "ratio": 4.87,
+   "grade": "AA"
+  },
+  {
+   "text": "ink",
+   "background": "green-600",
+   "ratio": 2.44,
+   "grade": "fail"
+  },
+  {
+   "text": "green-900",
+   "background": "green-600",
+   "ratio": 2.21,
+   "grade": "fail"
+  },
+  {
+   "text": "green-800",
+   "background": "green-600",
+   "ratio": 1.86,
+   "grade": "fail"
+  },
+  {
+   "text": "green-700",
+   "background": "green-600",
+   "ratio": 1.36,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-500",
+   "background": "green-600",
+   "ratio": 1.43,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-400",
+   "background": "green-600",
+   "ratio": 2.2,
+   "grade": "fail"
+  },
+  {
+   "text": "stone-700",
+   "background": "green-600",
+   "ratio": 1.37,
+   "grade": "fail"
+  },
+  {
+   "text": "cream-100",
+   "background": "green-600",
+   "ratio": 6.51,
+   "grade": "AA"
+  },
+  {
+   "text": "white",
+   "background": "green-600",
+   "ratio": 6.69,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-50",
+   "background": "green-600",
+   "ratio": 5.88,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-100",
+   "background": "green-600",
+   "ratio": 5.32,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-200",
+   "background": "green-600",
+   "ratio": 4.42,
+   "grade": "AA-large"
+  },
+  {
+   "text": "sage-300",
+   "background": "green-600",
+   "ratio": 3.27,
+   "grade": "AA-large"
+  },
+  {
+   "text": "clay-100",
+   "background": "green-600",
+   "ratio": 4.91,
+   "grade": "AA"
+  },
+  {
+   "text": "ink",
+   "background": "green-700",
+   "ratio": 1.79,
+   "grade": "fail"
+  },
+  {
+   "text": "green-900",
+   "background": "green-700",
+   "ratio": 1.62,
+   "grade": "fail"
+  },
+  {
+   "text": "green-800",
+   "background": "green-700",
+   "ratio": 1.37,
+   "grade": "fail"
+  },
+  {
+   "text": "green-600",
+   "background": "green-700",
+   "ratio": 1.36,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-700",
+   "background": "green-700",
+   "ratio": 1.37,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-500",
+   "background": "green-700",
+   "ratio": 1.95,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-400",
+   "background": "green-700",
+   "ratio": 3.0,
+   "grade": "AA-large"
+  },
+  {
+   "text": "stone-600",
+   "background": "green-700",
+   "ratio": 1.34,
+   "grade": "fail"
+  },
+  {
+   "text": "clay-600",
+   "background": "green-700",
+   "ratio": 1.58,
+   "grade": "fail"
+  },
+  {
+   "text": "cream-100",
+   "background": "green-700",
+   "ratio": 8.87,
+   "grade": "AAA"
+  },
+  {
+   "text": "white",
+   "background": "green-700",
+   "ratio": 9.12,
+   "grade": "AAA"
+  },
+  {
+   "text": "sage-50",
+   "background": "green-700",
+   "ratio": 8.02,
+   "grade": "AAA"
+  },
+  {
+   "text": "sage-100",
+   "background": "green-700",
+   "ratio": 7.25,
+   "grade": "AAA"
+  },
+  {
+   "text": "sage-200",
+   "background": "green-700",
+   "ratio": 6.02,
+   "grade": "AA"
+  },
+  {
+   "text": "sage-300",
+   "background": "green-700",
+   "ratio": 4.45,
+   "grade": "AA-large"
+  },
+  {
+   "text": "clay-100",
+   "background": "green-700",
+   "ratio": 6.7,
+   "grade": "AA"
+  },
+  {
+   "text": "ink",
+   "background": "green-800",
+   "ratio": 1.3,
+   "grade": "fail"
+  },
+  {
+   "text": "green-700",
+   "background": "green-800",
+   "ratio": 1.37,
+   "grade": "fail"
+  },
+  {
+   "text": "green-600",
+   "background": "green-800",
+   "ratio": 1.86,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-700",
+   "background": "green-800",
+   "ratio": 1.88,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-500",
+   "background": "green-800",
+   "ratio": 2.68,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-400",
+   "background": "green-800",
+   "ratio": 4.12,
+   "grade": "AA-large"
+  },
+  {
+   "text": "stone-700",
+   "background": "green-800",
+   "ratio": 1.35,
+   "grade": "fail"
+  },
+  {
+   "text": "stone-600",
+   "background": "green-800",
+   "ratio": 1.85,
+   "grade": "fail"
+  },
+  {
+   "text": "clay-600",
+   "background": "green-800",
+   "ratio": 2.17,
+   "grade": "fail"
+  },
+  {
+   "text": "cream-100",
+   "background": "green-800",
+   "ratio": 12.17,
+   "grade": "AAA"
+  },
+  {
+   "text": "white",
+   "background": "green-800",
+   "ratio": 12.51,
+   "grade": "AAA"
+  },
+  {
+   "text": "sage-50",
+   "background": "green-800",
+   "ratio": 11.0,
+   "grade": "AAA"
+  },
+  {
+   "text": "sage-100",
+   "background": "green-800",
+   "ratio": 9.96,
+   "grade": "AAA"
+  },
+  {
+   "text": "sage-200",
+   "background": "green-800",
+   "ratio": 8.26,
+   "grade": "AAA"
+  },
+  {
+   "text": "sage-300",
+   "background": "green-800",
+   "ratio": 6.11,
+   "grade": "AA"
+  },
+  {
+   "text": "clay-100",
+   "background": "green-800",
+   "ratio": 9.19,
+   "grade": "AAA"
+  },
+  {
+   "text": "green-700",
+   "background": "green-900",
+   "ratio": 1.62,
+   "grade": "fail"
+  },
+  {
+   "text": "green-600",
+   "background": "green-900",
+   "ratio": 2.21,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-700",
+   "background": "green-900",
+   "ratio": 2.23,
+   "grade": "fail"
+  },
+  {
+   "text": "sage-500",
+   "background": "green-900",
+   "ratio": 3.17,
+   "grade": "AA-large"
+  },
+  {
+   "text": "sage-400",
+   "background": "green-900",
+   "ratio": 4.88,
+   "grade": "AA"
+  },
+  {
+   "text": "stone-700",
+   "background": "green-900",
+   "ratio": 1.6,
+   "grade": "fail"
+  },
+  {
+   "text": "stone-600",
+   "background": "green-900",
+   "ratio": 2.19,
+   "grade": "fail"
+  },
+  {
+   "text": "clay-600",
+   "background": "green-900",
+   "ratio": 2.56,
+   "grade": "fail"
+  },
+  {
+   "text": "cream-100",
+   "background": "green-900",
+   "ratio": 14.41,
+   "grade": "AAA"
+  },
+  {
+   "text": "white",
+   "background": "green-900",
+   "ratio": 14.81,
+   "grade": "AAA"
+  },
+  {
+   "text": "sage-50",
+   "background": "green-900",
+   "ratio": 13.02,
+   "grade": "AAA"
+  },
+  {
+   "text": "sage-100",
+   "background": "green-900",
+   "ratio": 11.78,
+   "grade": "AAA"
+  },
+  {
+   "text": "sage-200",
+   "background": "green-900",
+   "ratio": 9.78,
+   "grade": "AAA"
+  },
+  {
+   "text": "sage-300",
+   "background": "green-900",
+   "ratio": 7.24,
+   "grade": "AAA"
+  },
+  {
+   "text": "clay-100",
+   "background": "green-900",
+   "ratio": 10.88,
+   "grade": "AAA"
+  }
+ ]
+}

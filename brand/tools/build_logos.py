@@ -25,7 +25,7 @@ SRC = {'serif': os.path.join(BRAND, 'fonts/src/PlayfairDisplay[wght].ttf'),
 
 # ---------------------------------------------------------------- colours
 DEEP, SAGE, CREAM = '#384E31', '#627B5A', '#FEFCF3'
-SAGE_ON_DARK = '#A9B9A3'          # sage-300: sprig + rules on deep green (addition)
+SAGE_ON_DARK = '#A7BBA1'          # sage-300: sprig + rules on deep green (addition)
 
 # ---------------------------------------------------------------- fitted constants (door-sign px)
 CX = 724.0                        # vertical axis of symmetry of the sign
@@ -182,7 +182,11 @@ def rules_path():
 def sprig_door(**kw):
     return transform(sprig_path(**kw), (1, 0, 0, 1, SPRIG_ORIGIN[0], SPRIG_ORIGIN[1]))
 
-def name_path(): return centred('serif', NAME)[0]
+def name_path():
+    # the artwork's hyphen is shorter and heavier (25.5 x 7 px) than Playfair's; drawn to the artwork's size
+    p, items = centred('serif', NAME, skip='-')
+    k = [n for n, i in enumerate(items) if i['ch'] == '-'][0]; cx = (items[k - 1]['ix1'] + items[k + 1]['ix0']) / 2   # centred between k and H
+    p.addPath(rect(cx - 12.75, NAME['base'] - 33.5, cx + 12.75, NAME['base'] - 26.5)); return p
 
 def desc_path():
     p, items = centred('sans', DESC, {'ss01': True}, skip='•')
