@@ -10,7 +10,7 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
   /* ---------------------------------------------------------------- views */
-  var views = { home: $('#home'), fees: $('#fees') };
+  var views = { home: $('#view-home'), fees: $('#view-fees') };
   var navFees = $('[data-nav="fees"]');
 
   function viewFor(hash) {

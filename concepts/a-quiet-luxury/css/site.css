@@ -83,7 +83,8 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }
 .wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 
 /* views: the script in <head> sets data-view before first paint */
-html.js[data-view="home"] #fees, html.js[data-view="fees"] #home { display: none; }
+/* the view wrappers are #view-home and #view-fees, so "#home" and "#fees" name a view without being a scroll target */
+html.js[data-view="home"] #view-fees, html.js[data-view="fees"] #view-home { display: none; }
 
 /* -------------------------------------------------------------- utilities */
 .sep { display: inline-block; inline-size: 0.23em; block-size: 0.23em; min-inline-size: 3px; min-block-size: 3px; border-radius: 50%; background: currentColor; vertical-align: 0.26em; margin-inline: 0.55em; opacity: .75; }
