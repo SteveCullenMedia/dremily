@@ -1,6 +1,6 @@
 # Sites Emily likes (captured 2026-12-09)
 
-Client-supplied references. Borrow structure, warmth and energy; do not borrow palettes or typefaces. The Dr. Emily brand artwork in `reference/brand/` governs colour, type and logo.
+Client-supplied references. Emily likes them because each is a single mental health provider whose name is the brand, so the site is built around "Dr. Emily" as a person (portrait-led, first-person, name as wordmark), not around a clinic. Borrow structure, warmth and energy; do not borrow palettes or typefaces. The Dr. Emily brand artwork in `reference/brand/` governs colour, type and logo.
 
 ## drlisadamour.com (Lisa Damour, PhD — psychologist, author, podcaster)
 
