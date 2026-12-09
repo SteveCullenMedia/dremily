@@ -29,8 +29,9 @@ Nothing is hidden when JavaScript is off: both views show in full one after the 
 
 - **Consultation bar position.** It sits at the bottom edge on every screen size, not only on phones. A second bar at the top would have stacked three consultation buttons in the first screen. The footer reserves the bar's height and the page sets `scroll-padding`, so the bar never covers the end of the page or a focused control. It steps aside while the hero or closing-band buttons are visible. On phones it uses the short label "Request a consultation" from the microcopy.
 - **Header.** Not sticky, because the consultation bar already stays in view. Below 1,360 px the menu collapses behind a "Menu" button.
+- **Launch before the shoot.** The site goes live before the photo shoot, so no slot shows a "photo to come" placeholder in the default view. See "Photo and video slots" below.
 - **Pull quote.** The copy has no separate quote, so the video block uses a sentence from the Meet Emily text: "I write every report so that the person it describes can read it." It is still marked as an item to confirm.
-- **Hero portrait crop.** The hero portrait is a tall upright (about 2:3 on desktop, 4:5 on phones) so that it runs from the italic line to the bottom of the green block.
+- **Hero portrait crop.** The hero slot is a tall upright (about 2:3 on desktop, 4:5 on phones) so that it runs from the italic line to the bottom of the green block.
 - **Fee headings.** The index numbers 01 to 05 on the fee bands are decoration and are hidden from screen readers.
 - **"Where the time goes" bars.** The small bars beside the hours table are drawn from the midpoint of each placeholder range. They are decorative and repeat the numbers in the table.
 - **Good Faith Estimate links** go to `cms.gov/nosurprises`, as the spec lists, because the notice page is not part of the concept.
@@ -41,13 +42,26 @@ Nothing is hidden when JavaScript is off: both views show in full one after the 
 
 ## What is placeholder
 
-- Every portrait and the video: drawn placeholders with captions from `microcopy.md` section 8. The simple head-and-shoulders shape only marks the crop; it is not a likeness.
+- The three photo and video slots hold launch content (below). Their "to come" notes appear only when "Highlight items to confirm" is on.
 - All fee figures (each carries a "Sample" tag, and the sample-figures line shows at the top of the page, at the fee bands, at the session fees and in the closing band).
 - Everything wrapped in `.tbc`. Turn on "Highlight items to confirm" in the top bar to see them.
 - The three Insights cards, labelled "Coming later".
 - The biography paragraph.
-- One interim office photo (`img/office-interior.jpg`, from `reference/photos-interim/`).
+- Two interim office photos from `reference/photos-interim/`: `img/office-interior.jpg` (wide, "How I practice") and `img/office-corner.jpg` (upright, Meet Emily). The note that they are interim shows only with the toggle on.
 - Menu items for pages that do not exist show "Not part of this preview".
+
+## Photo and video slots: at launch and after the shoot
+
+Each slot is finished at launch and keeps its size and crop, so the real photo or video drops in without a layout change.
+
+| Slot | At launch (what the public sees) | After the shoot | Size and crop |
+| --- | --- | --- | --- |
+| Hero portrait (P2) | A cream plaque built like the door sign: the thick green frame, the full Dr. Emily logo with name line and descriptor, and a cropped sprig | Emily, head and shoulders, three-quarter angle, plain background | Upright; about 2:3 on desktop (it stretches to the height of the text beside it), 4:5 on phones |
+| Meet Emily (P3) | Interim photo of the office corner (sofa, console, olive branch), with the sign frame offset behind it | Emily seated in her office, mid-conversation | Upright 4:5 |
+| Welcome video (V1) | A framed green card: "A 15-minute consultation", its duration line and the consultation button, beside the large pull quote | The video poster with a play button, the label "Watch · 2 minutes", the title "A welcome from Emily" and its caption from `home.md` | Landscape 16:9 on desktop; on phones the launch card grows to fit its text, the video returns to 16:9 |
+| "How I practice" photo | Interim wide photo of the office | Professional wide shot of the office | Landscape 16:7 on desktop, 4:3 on phones |
+
+With the toggle on, each slot shows a marked note naming the photo or video that will replace it.
 
 ## Added beyond the brand system
 
@@ -57,6 +71,7 @@ Nothing is hidden when JavaScript is off: both views show in full one after the 
 - **Diamond bullet:** a small square turned 45°, used for list bullets and the availability line.
 - **Sage-500 as a full band,** once, behind the moving word band (cream text there is display size only).
 - **Marker yellow `#E2BD45`** for the "items to confirm" highlight. It is a review tool and not a site colour.
+- **Sign plaque:** the door sign rebuilt as a tall cream panel for the hero slot.
 - No terracotta. No rounded corners.
 
 ## Contrast

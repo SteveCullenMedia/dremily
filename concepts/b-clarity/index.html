@@ -60,14 +60,12 @@
       <p class="label hero__eyebrow">Dr. Emily <span class="sep" aria-hidden="true"></span> Dublin, Ohio</p>
       <h1 class="hero__h1" id="home-title"><span class="hero__l1">The long <br class="br-m">answer,</span> <em class="hero__l2">in plain <br class="br-m">language.</em></h1>
 
-      <figure class="ph hero__portrait">
-        <svg class="ph__art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder for a portrait of Emily Wojniak-Heselton.">
-          <rect width="400" height="500" fill="#A7BBA1"/>
-          <use href="#sprig" x="110" y="-60" width="420" height="305" fill="#829B7A" opacity=".55" transform="rotate(14 300 100)"/>
-          <circle cx="212" cy="212" r="84" fill="#C8D6C4"/>
-          <path d="M22 500C22 392 108 330 212 330S402 392 402 500Z" fill="#C8D6C4"/>
-        </svg>
-        <figcaption><span>Portrait of Emily, to come</span><small>Head and shoulders, three-quarter angle, plain background.</small></figcaption>
+      <figure class="slot hero__portrait">
+        <div class="plaque">
+          <svg class="plaque__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+          <img src="img/logo-full.svg" width="1411" height="713" alt="Dr. Emily. Emily Wojniak-Heselton, PhD. Psychological Evaluations, Therapy.">
+        </div>
+        <figcaption class="slot__note"><span>Portrait of Emily, to come</span><small>Photo slot. Head and shoulders, three-quarter angle, plain background, upright.</small></figcaption>
       </figure>
 
       <div class="hero__body" data-cta-zone>
@@ -168,7 +166,7 @@
     </div>
     <figure class="wrap photo">
       <img src="img/office-interior.jpg" width="1600" height="900" loading="lazy" alt="Office at Dr. Emily's practice with a cream sofa, two armchairs and a desk under three windows.">
-      <figcaption><span class="label">Interim photo</span> The office at 6055 Tain Drive. To be replaced by professional photography.</figcaption>
+      <figcaption>The office at 6055 Tain Drive, Dublin. <span class="only-tbc tbc">Interim photo, to be replaced by professional photography.</span></figcaption>
     </figure>
   </section>
 
@@ -245,14 +243,9 @@
   <!-- 5. Meet Emily -->
   <section class="band band--cream sec about" id="about" aria-labelledby="about-h">
     <div class="wrap about__grid">
-      <figure class="ph about__portrait">
-        <svg class="ph__art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder for a photograph of Emily Wojniak-Heselton seated in her office.">
-          <rect width="400" height="500" fill="#C8D6C4"/>
-          <use href="#sprig" x="-150" y="250" width="520" height="378" fill="#A7BBA1" opacity=".8" transform="rotate(-12 100 400)"/>
-          <circle cx="232" cy="170" r="62" fill="#ECF2EB"/>
-          <path d="M92 500C92 330 150 258 232 258S372 330 372 500Z" fill="#ECF2EB"/>
-        </svg>
-        <figcaption><span>Emily in her office, to come</span><small>Seated, mid-conversation, looking slightly off camera. Upright 4:5.</small></figcaption>
+      <figure class="slot about__portrait">
+        <img class="slot__img" src="img/office-corner.jpg" width="1100" height="1375" loading="lazy" alt="Corner of Dr. Emily's office: a cream sofa, a wooden console with an olive branch in a vase, and two windows.">
+        <figcaption class="slot__note"><span>Emily in her office, to come</span><small>Photo slot. Seated, mid-conversation, looking slightly off camera. Upright 4:5. Interim office photo shown until then.</small></figcaption>
       </figure>
       <div class="about__text">
         <p class="label">About</p>
@@ -268,25 +261,17 @@
   </section>
 
   <!-- video with a large pull quote -->
-  <section class="band band--green-dark sec vq" aria-labelledby="vq-h">
+  <section class="band band--green-dark sec vq" aria-label="In Emily's words">
     <div class="wrap vq__grid">
-      <figure class="vq__video">
-        <div class="video">
-          <svg class="video__art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder for the welcome video: Emily Wojniak-Heselton speaking to the camera in her office.">
-            <rect width="640" height="360" fill="#384E31"/>
-            <use href="#sprig" x="250" y="-70" width="560" height="407" fill="#4C6244" transform="rotate(10 500 150)"/>
-            <circle cx="236" cy="150" r="56" fill="#4C6244"/>
-            <path d="M96 360C96 262 160 224 236 224S376 262 376 360Z" fill="#4C6244"/>
-          </svg>
-          <button type="button" class="video__play" data-soon aria-label="Play video: A welcome from Emily"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
-          <p class="video__tag label">Watch <span class="sep" aria-hidden="true"></span> <span class="tbc">2 minutes</span></p>
+      <div class="slot vq__video">
+        <div class="welcome" data-cta-zone>
+          <svg class="welcome__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+          <p class="label">15 minutes <span class="sep" aria-hidden="true"></span> free <span class="sep" aria-hidden="true"></span> by <span class="tbc">phone or video</span></p>
+          <h2 class="welcome__t">A 15-minute consultation</h2>
+          <a class="btn btn--light" href="https://emily-wojniak-heselton.clientsecure.me/request/service" rel="noopener">Request a 15-minute consultation <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <figcaption>
-          <h2 class="vq__t" id="vq-h">A welcome from Emily</h2>
-          <p>What I do, who I work with, and what to expect when you call. Captions and a transcript are available.</p>
-          <p class="fine">Video coming soon. Until then, the quickest introduction is a 15-minute conversation.</p>
-        </figcaption>
-      </figure>
+        <p class="slot__note"><span>A welcome from Emily · video to come</span><small>Video slot, 16:9, about 2 minutes, with captions and a transcript. This card holds the slot until then.</small></p>
+      </div>
       <blockquote class="vq__quote">
         <svg class="vq__mark" aria-hidden="true"><use href="#sprig"/></svg>
         <p><span class="tbc">I write every report so that the person it describes <em>can read it.</em></span></p>
