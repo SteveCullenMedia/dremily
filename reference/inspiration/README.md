@@ -34,3 +34,36 @@ Client-supplied references. Emily likes them because each is a single mental hea
 - Direction C (concierge) takes its cues from Damour: a personal welcome, "How can I help?" routing, content cards with Watch / Listen / Read, and the leaf sprig as the recurring hand-drawn signature.
 - Direction A stays the understated option the client asked for, with the same personal voice.
 - The conversion goal differs from both references: a consultation request, not a subscription or book sale.
+
+## thrivepediatrics.health (Thrive Pediatrics, concierge pediatrics, Columbus)
+
+Client-supplied on 9 December 2026. Emily likes the messaging and the soft, muted palette. Files: `thrive-top.jpg`, `thrive-full.jpg`, `thrive-mobile.jpg`.
+
+What the messaging does:
+
+- Names the frustration first, in the parent's words: "Waiting to book your doctor's appointment, feeling unheard during visits... let's face it, visiting your child's doctor can be stressful."
+- Then states the model as the answer, with concrete benefits: direct access to the doctor by phone or text, longer appointments, same-day or next-day visits, little or no wait.
+- One call to action repeated on every band, named after the person: "Meet with Dr. Patel". It leads to a complimentary consult.
+- A first-person founder note: "I'm Dr. Patel... As a pediatrician and mother of two, I understand... I created this clinic so families can..."
+- A numbered "Our Process" list: click, contacted within 24 hours, meet and greet, enrol, first visit.
+- Turns no-insurance into a benefit in the FAQ: "This means no co-pays and no surprise bills!"
+- Recurring emotional words: peace of mind, trusted partner, partnership, seamless, stress-free.
+
+What the design does:
+
+- Palette is cream (about #F8F3E5), sage green bands, dark green text (about #3F5232) and a dusty blue-grey button (about #88A8A7). This is very close to the Dr. Emily sign palette of cream, sage and deep green, so the brand already sits in the territory she likes.
+- Serif headlines with one italic, underlined phrase per headline for emphasis; small wide-tracked capitals as section labels; a plain sans for body text.
+- Soft washed-out photo behind the hero; alternating cream and sage bands; three service cards with round icons; portrait beside the founder note.
+
+What not to carry over:
+
+- Client testimonials. Ohio psychology rules bar soliciting them, so the site uses professional endorsements, media and credentials instead.
+- "Unparalleled" and similar superlatives, and any promise of outcome.
+- Body text is small and low-contrast in places; the Dr. Emily site keeps WCAG 2.2 AA contrast.
+
+Implications for the three directions:
+
+- All three: frustration-then-answer structure for the private-pay story; "Meet with Dr. Emily" style call to action for the 15-minute consultation; numbered process; muted cream and sage as the base.
+- A. Quiet Luxury is the closest in mood; keep it soft and calm.
+- B. Clarity stays the boldest option but within the muted palette: scale and contrast come from type size and the deep green, not from brighter colours.
+- C. Warm Editorial takes the founder note and italic-emphasis headlines.
