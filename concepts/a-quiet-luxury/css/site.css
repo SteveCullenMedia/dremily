@@ -28,6 +28,7 @@
   --ink: #192217;
   --stone-700: #46493D;
   --stone-600: #595D50;
+  --clay-600: #9A5328;   /* approved in small amounts: two hairline touches only */
 
   --serif: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: Jost, "Century Gothic", "Avenir Next", Avenir, Futura, "Segoe UI", system-ui, sans-serif;
@@ -95,6 +96,11 @@ html.js[data-view="home"] #fees, html.js[data-view="fees"] #home { display: none
 .lead { font-size: 1.1875rem; line-height: 1.6; }
 @media (min-width: 48em) { .lead { font-size: 1.375rem; line-height: 1.55; } }
 .fine { font-size: .9375rem; line-height: 1.6; color: var(--stone-700); }
+
+/* client-review layer: shown only when "Highlight items to confirm" is on */
+html:not(.show-tbc) .when-tbc { display: none !important; }
+.slot-note { font-size: .8125rem; line-height: 1.5; letter-spacing: .02em; color: var(--green-800); background: var(--sage-200); padding: .6rem .8rem; border-bottom: 2px solid var(--sage-700); }
+.slot-note strong { display: block; }
 
 .tbc { transition: background-color .4s var(--ease), box-shadow .4s var(--ease); }
 .show-tbc .tbc { background-color: var(--sage-200); box-shadow: 0 0 0 .14em var(--sage-200), 0 .22em 0 0 var(--sage-700); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
@@ -201,7 +207,7 @@ html.js[data-view="home"] #fees, html.js[data-view="fees"] #home { display: none
 .hero__keyword { font-family: var(--sans); font-size: .8125rem; font-weight: 500; line-height: 1.5; letter-spacing: .16em; text-transform: uppercase; color: var(--sage-700); text-wrap: balance; }
 .hero__sub { font-size: 1.1875rem; line-height: 1.6; max-width: 34em; }
 .avail { display: flex; align-items: baseline; gap: .8rem; margin-top: 1.75rem; padding-block: 1rem; border-block: var(--hair); font-size: 1.0625rem; color: var(--green-700); }
-.avail__dot { flex: none; inline-size: .5rem; block-size: .5rem; border-radius: 50%; background: var(--sage-500); transform: translateY(-.1em); }
+.avail__dot { flex: none; inline-size: .5rem; block-size: .5rem; border-radius: 50%; background: var(--clay-600); transform: translateY(-.1em); }
 .hero .actions { margin-top: 1.75rem; }
 .hero__fine { margin-top: 1rem; max-width: 34em; }
 .hero__links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 2rem; margin-top: 1rem; font-size: 1rem; }
@@ -220,14 +226,22 @@ html.js[data-view="home"] #fees, html.js[data-view="fees"] #home { display: none
     radial-gradient(90% 60% at 28% 18%, rgba(254, 252, 243, .75) 0%, rgba(254, 252, 243, 0) 70%),
     linear-gradient(168deg, var(--sage-100) 0%, var(--sage-200) 62%, #B9C9B4 100%);
   transform: translate3d(0, var(--drift, 0px), 0); will-change: transform; }
-.portrait__sprig { position: absolute; left: 50%; top: 43%; inline-size: 46%; color: var(--green-700); opacity: .2; transform: translate(-50%, -50%); }
-.portrait__frame { position: absolute; inset: clamp(.75rem, 1.6vw, 1.25rem); border: 1px solid rgba(254, 252, 243, .8); pointer-events: none; }
-.portrait__caption { position: absolute; left: clamp(1.5rem, 3vw, 2.5rem); right: clamp(1.5rem, 3vw, 2.5rem); bottom: clamp(1.5rem, 3vw, 2.25rem); display: grid; gap: .3rem; color: var(--green-800); }
-.portrait__label { font-size: .75rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
-.portrait__note { font-size: .875rem; line-height: 1.45; color: var(--green-700); }
-.portrait--alt .portrait__field { background:
-    radial-gradient(80% 55% at 72% 22%, rgba(254, 252, 243, .7) 0%, rgba(254, 252, 243, 0) 70%),
-    linear-gradient(192deg, var(--cream-300) 0%, var(--sage-100) 55%, var(--sage-200) 100%); }
+.portrait__frame { position: absolute; inset: clamp(.75rem, 1.6vw, 1.25rem); border: 1px solid rgba(254, 252, 243, .85); pointer-events: none; }
+.portrait--note { display: grid; }
+.portrait__note-body { position: relative; align-self: center; display: grid; justify-items: center; gap: clamp(1.25rem, 2.4vw, 2rem); padding: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4.5vw, 3.75rem); text-align: center; }
+.portrait__mark { inline-size: clamp(3rem, 4.4vw, 4rem); color: var(--sage-700); }
+.portrait__quote { margin: 0; }
+.portrait__quote p { font-family: var(--serif); font-size: clamp(1.4375rem, 1rem + 1.25vw, 2rem); line-height: 1.3; letter-spacing: -0.012em; color: var(--green-800); text-wrap: balance; hanging-punctuation: first; }
+.portrait__sign { display: grid; justify-items: center; gap: .35rem; }
+.portrait__rule { inline-size: 3rem; block-size: 1px; background: var(--green-700); margin-bottom: .9rem; }
+.portrait__name { font-family: var(--serif); font-weight: 520; font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); letter-spacing: -0.03em; color: var(--green-700); }
+.portrait__role { font-size: .75rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--green-700); }
+.portrait .slot-note { position: absolute; left: clamp(.75rem, 1.6vw, 1.25rem); right: clamp(.75rem, 1.6vw, 1.25rem); bottom: clamp(.75rem, 1.6vw, 1.25rem); }
+
+/* a photograph standing in a portrait slot (4 : 5), so the portrait drops in later */
+.plate.plate--slot { background: none; }
+.plate--slot .plate__img { width: 100%; aspect-ratio: 4 / 5; }
+.plate--slot .slot-note { margin-top: .75rem; }
 
 /* proof strip */
 .proof { display: grid; margin-top: clamp(2.5rem, 5vw, 4.5rem); border-block: var(--hair); font-size: .9375rem; letter-spacing: .03em; color: var(--stone-700); }
@@ -300,7 +314,7 @@ html.js[data-view="home"] #fees, html.js[data-view="fees"] #home { display: none
 @media (min-width: 48em) { .plate__img { aspect-ratio: 2.35 / 1; } }
 .plate--inset { background: none; margin-bottom: 2rem; }
 .plate--inset .plate__img { width: 100%; aspect-ratio: 4 / 3; }
-.plate--inset .plate__img img { object-position: 50% 35%; }
+.plate--inset .plate__img img { object-position: 30% 50%; }
 @media (min-width: 60em) { .plate--inset .plate__img { aspect-ratio: 4 / 5; } }
 
 /* 4. steps */
@@ -449,7 +463,8 @@ html.js[data-view="home"] #fees, html.js[data-view="fees"] #home { display: none
 /* the letter */
 .letter-wrap { margin-top: clamp(3rem, 7vw, 6rem); padding: clamp(2.5rem, 8vw, 7.5rem) clamp(.75rem, 4vw, 3rem); background: var(--cream-200); }
 .letter { max-width: 56rem; margin-inline: auto; padding: clamp(2.25rem, 7vw, 6rem) clamp(1.5rem, 9vw, 8rem) clamp(2.25rem, 6vw, 5rem); background: var(--cream-100); border: 1px solid var(--cream-400); box-shadow: 0 1px 2px rgba(27, 44, 21, .04), 0 50px 90px -60px rgba(27, 44, 21, .35); }
-.letter__head { display: grid; justify-items: center; gap: .25rem; padding-bottom: clamp(1.75rem, 4vw, 2.75rem); margin-bottom: clamp(2rem, 5vw, 3.5rem); border-bottom: var(--hair); text-align: center; }
+.letter__head { position: relative; display: grid; justify-items: center; gap: .25rem; padding-bottom: clamp(1.75rem, 4vw, 2.75rem); margin-bottom: clamp(2rem, 5vw, 3.5rem); border-bottom: var(--hair); text-align: center; }
+.letter__head::after { content: ""; position: absolute; left: 50%; bottom: -1px; inline-size: 3.5rem; block-size: 1px; background: var(--clay-600); transform: translateX(-50%); }
 .letter__logo { width: clamp(11rem, 30vw, 15.5rem); height: auto; margin-block: -1.25rem -.75rem; }
 .letter__address { font-size: .75rem; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: var(--stone-600); }
 .letter__label { margin-bottom: 1rem; }
