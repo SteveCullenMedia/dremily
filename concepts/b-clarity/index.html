@@ -60,14 +60,12 @@
       <p class="label hero__eyebrow">Dr. Emily <span class="sep" aria-hidden="true"></span> Dublin, Ohio</p>
       <h1 class="hero__h1" id="home-title"><span class="hero__l1">The long <br class="br-m">answer,</span> <em class="hero__l2">in plain <br class="br-m">language.</em></h1>
 
-      <figure class="ph hero__portrait">
-        <svg class="ph__art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder for a portrait of Emily Wojniak-Heselton.">
-          <rect width="400" height="500" fill="#A7BBA1"/>
-          <use href="#sprig" x="110" y="-60" width="420" height="305" fill="#829B7A" opacity=".55" transform="rotate(14 300 100)"/>
-          <circle cx="212" cy="212" r="84" fill="#C8D6C4"/>
-          <path d="M22 500C22 392 108 330 212 330S402 392 402 500Z" fill="#C8D6C4"/>
-        </svg>
-        <figcaption><span>Portrait of Emily, to come</span><small>Head and shoulders, three-quarter angle, plain background.</small></figcaption>
+      <figure class="slot hero__portrait">
+        <div class="plaque">
+          <svg class="plaque__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+          <img src="img/logo-full.svg" width="1411" height="713" alt="Dr. Emily. Emily Wojniak-Heselton, PhD. Psychological Evaluations, Therapy.">
+        </div>
+        <figcaption class="slot__note"><span>Portrait of Emily, to come</span><small>Photo slot. Head and shoulders, three-quarter angle, plain background, upright.</small></figcaption>
       </figure>
 
       <div class="hero__body" data-cta-zone>
@@ -168,7 +166,7 @@
     </div>
     <figure class="wrap photo">
       <img src="img/office-interior.jpg" width="1600" height="900" loading="lazy" alt="Office at Dr. Emily's practice with a cream sofa, two armchairs and a desk under three windows.">
-      <figcaption><span class="label">Interim photo</span> The office at 6055 Tain Drive. To be replaced by professional photography.</figcaption>
+      <figcaption>The office at 6055 Tain Drive, Dublin. <span class="only-tbc tbc">Interim photo, to be replaced by professional photography.</span></figcaption>
     </figure>
   </section>
 
@@ -245,14 +243,9 @@
   <!-- 5. Meet Emily -->
   <section class="band band--cream sec about" id="about" aria-labelledby="about-h">
     <div class="wrap about__grid">
-      <figure class="ph about__portrait">
-        <svg class="ph__art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder for a photograph of Emily Wojniak-Heselton seated in her office.">
-          <rect width="400" height="500" fill="#C8D6C4"/>
-          <use href="#sprig" x="-150" y="250" width="520" height="378" fill="#A7BBA1" opacity=".8" transform="rotate(-12 100 400)"/>
-          <circle cx="232" cy="170" r="62" fill="#ECF2EB"/>
-          <path d="M92 500C92 330 150 258 232 258S372 330 372 500Z" fill="#ECF2EB"/>
-        </svg>
-        <figcaption><span>Emily in her office, to come</span><small>Seated, mid-conversation, looking slightly off camera. Upright 4:5.</small></figcaption>
+      <figure class="slot about__portrait">
+        <img class="slot__img" src="img/office-corner.jpg" width="1100" height="1375" loading="lazy" alt="Corner of Dr. Emily's office: a cream sofa, a wooden console with an olive branch in a vase, and two windows.">
+        <figcaption class="slot__note"><span>Emily in her office, to come</span><small>Photo slot. Seated, mid-conversation, looking slightly off camera. Upright 4:5. Interim office photo shown until then.</small></figcaption>
       </figure>
       <div class="about__text">
         <p class="label">About</p>
@@ -260,33 +253,24 @@
         <p class="lede">I'm a licensed psychologist, and my office is in Dublin, Ohio. I evaluate children, teens and adults who have questions about ADHD, autism, dyslexia and other learning differences, and I provide therapy for teens and adults.</p>
         <p>I also hold credentials in clinical counseling and school psychology. In practice that means I read test results three ways at once: as a diagnostician, as a therapist who knows what daily life with these differences feels like, and as someone who knows how schools decide what support a student receives.</p>
         <p>My approach is collaborative and strengths-based. I'm affirming of LGBTQ+ and neurodivergent clients, and <span class="tbc">I write every report so that the person it describes can read it</span>.</p>
-        <p class="bio-ph tbc"><span class="label">Biography, to come</span> Emily to supply 60 to 90 words in her own voice: where she trained, where she worked before private practice, what drew her to evaluation, and one personal detail she's comfortable sharing.</p>
-        <p class="creds">Emily Wojniak-Heselton, PhD <span class="sep" aria-hidden="true"></span> Licensed Psychologist (Ohio) <span class="sep" aria-hidden="true"></span> <span class="tbc">LPCC and school psychology credential — exact wording to be confirmed</span></p>
+        <p class="bio-ph tbc only-tbc"><span class="label">Biography, to come</span> Emily to supply 60 to 90 words in her own voice: where she trained, where she worked before private practice, what drew her to evaluation, and one personal detail she's comfortable sharing.</p>
+        <p class="creds">Emily Wojniak-Heselton, PhD <span class="sep" aria-hidden="true"></span> Licensed Psychologist (Ohio)<span class="only-tbc"> <span class="sep" aria-hidden="true"></span> <span class="tbc">LPCC and school psychology credential — exact wording to be confirmed</span></span></p>
         <button type="button" class="tlink tlink--arrow" data-soon>More about Emily <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
     </div>
   </section>
 
   <!-- video with a large pull quote -->
-  <section class="band band--green-dark sec vq" aria-labelledby="vq-h">
+  <section class="band band--green-dark sec vq" aria-label="In Emily's words">
     <div class="wrap vq__grid">
-      <figure class="vq__video">
-        <div class="video">
-          <svg class="video__art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder for the welcome video: Emily Wojniak-Heselton speaking to the camera in her office.">
-            <rect width="640" height="360" fill="#384E31"/>
-            <use href="#sprig" x="250" y="-70" width="560" height="407" fill="#4C6244" transform="rotate(10 500 150)"/>
-            <circle cx="236" cy="150" r="56" fill="#4C6244"/>
-            <path d="M96 360C96 262 160 224 236 224S376 262 376 360Z" fill="#4C6244"/>
-          </svg>
-          <button type="button" class="video__play" data-soon aria-label="Play video: A welcome from Emily"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
-          <p class="video__tag label">Watch <span class="sep" aria-hidden="true"></span> <span class="tbc">2 minutes</span></p>
-        </div>
-        <figcaption>
-          <h2 class="vq__t" id="vq-h">A welcome from Emily</h2>
+      <div class="vq__video only-tbc">
+        <div class="vslot">
+          <p class="label">Watch <span class="sep" aria-hidden="true"></span> <span class="tbc">2 minutes</span></p>
+          <p class="vslot__t">A welcome from Emily</p>
           <p>What I do, who I work with, and what to expect when you call. Captions and a transcript are available.</p>
-          <p class="fine">Video coming soon. Until then, the quickest introduction is a 15-minute conversation.</p>
-        </figcaption>
-      </figure>
+          <p class="fine">Video slot, 16:9, hidden at launch. Placeholder caption for a later stage: "Video coming soon. Until then, the quickest introduction is a 15-minute conversation."</p>
+        </div>
+      </div>
       <blockquote class="vq__quote">
         <svg class="vq__mark" aria-hidden="true"><use href="#sprig"/></svg>
         <p><span class="tbc">I write every report so that the person it describes <em>can read it.</em></span></p>
@@ -348,7 +332,7 @@
   </section>
 
   <!-- 8. Insights and Media -->
-  <section class="band band--cream sec" id="insights" aria-labelledby="insights-h">
+  <section class="band band--cream sec only-tbc" id="insights" aria-labelledby="insights-h">
     <div class="wrap">
       <div class="sec__head sec__head--split">
         <div>
@@ -357,7 +341,7 @@
         </div>
         <div>
           <p class="lede">Plain-language explanations of ADHD, autism, dyslexia and how evaluations work. General information only; none of it is personal advice.</p>
-          <p class="later"><span class="label">Coming later</span> This section stays hidden at launch until real articles, video and podcast episodes exist. The three cards are placeholders that show how they would sit.</p>
+          <p class="later"><span class="label">Hidden at launch</span> This section is shown only in this review mode, until real articles, video and podcast episodes exist. The three cards are placeholders that show how they would sit.</p>
         </div>
       </div>
       <ul class="cards">
@@ -472,7 +456,7 @@
           <p class="sample sample--inv">Sample figures for design review — final fees to be confirmed.</p>
         </div>
         <div class="split__main">
-          <h3 class="label incl__h">Included in every evaluation <span class="tbc">(list to be confirmed by Emily)</span></h3>
+          <h3 class="label incl__h">Included in every evaluation <span class="tbc only-tbc">(list to be confirmed by Emily)</span></h3>
           <ul class="incl">
             <li><span>Intake interview (<span class="tbc">60 to 90 minutes</span>)</span></li>
             <li><span>Review of earlier evaluations, school records and relevant medical records</span></li>
@@ -753,7 +737,7 @@
           <div class="four__i"><dt><span class="four__h">University training clinics</span></dt><dd>Psychology programs offer evaluations by supervised doctoral students at reduced fees.</dd></div>
           <div class="four__i"><dt><span class="four__h">Your insurance plan</span></dt><dd>Your plan's directory lists in-network psychologists who provide testing.</dd></div>
         </dl>
-        <p>If you tell me your situation in the consultation, I'll tell you honestly which of these I'd try first. <span class="tbc">Links to specific local programs to be chosen by Emily.</span></p>
+        <p>If you tell me your situation in the consultation, I'll tell you honestly which of these I'd try first. <span class="tbc only-tbc">Links to specific local programs to be chosen by Emily.</span></p>
       </div>
     </div>
   </section>
@@ -836,10 +820,10 @@
         <li><a href="mailto:emily@dremilywh.com?subject=A%20question%20for%20Dr.%20Emily">Email Emily</a></li>
         <li><a href="https://emily-wojniak-heselton.clientsecure.me/sign-in" rel="noopener">Client Portal</a></li>
         <li><a href="https://www.linkedin.com/in/dremilywh" rel="noopener">LinkedIn</a></li>
-        <li><button type="button" data-soon>Psychology Today&nbsp;<span class="tbc">(profile link to be supplied)</span></button></li>
+        <li class="only-tbc"><button type="button" data-soon>Psychology Today&nbsp;<span class="tbc">(profile link to be supplied)</span></button></li>
       </ul>
     </div>
-    <p class="footer__creds">Emily Wojniak-Heselton, PhD <span class="sep" aria-hidden="true"></span> Licensed Psychologist (Ohio) <span class="sep" aria-hidden="true"></span> <span class="tbc">LPCC and school psychology credential — exact wording to be confirmed</span></p>
+    <p class="footer__creds">Emily Wojniak-Heselton, PhD <span class="sep" aria-hidden="true"></span> Licensed Psychologist (Ohio)<span class="only-tbc"> <span class="sep" aria-hidden="true"></span> <span class="tbc">LPCC and school psychology credential — exact wording to be confirmed</span></span></p>
     <nav class="footer__menu" aria-label="Footer">
       <ul>
         <li><button type="button" data-soon>Evaluations</button></li>
