@@ -1,4 +1,4 @@
-/* Dr. Emily · Concept B1 "Deep". Plain JavaScript, no dependencies.
+/* Dr. Emily · version 0.1 (from concept B1 "Deep"). Plain JavaScript, no dependencies.
    Everything here is an enhancement: with scripts off, both views show in full.
    Nothing is stored or sent: the estimator's choices live in memory for this page view only. */
 (function () {
@@ -96,15 +96,15 @@
   }
 
   /* ---- 6. The changing word ---------------------------------------------------
-     "Evaluations for ADHD" → autism → dyslexia → learning differences → "what's really
-     going on". Runs once when the band is in view and rests on the last phrase. The button
+     "Evaluations for ADHD" → autism → dyslexia → learning differences → mental health →
+     "the whole picture", each underlined by hand as it arrives (CSS). Runs once when the band is in view and rests on the last phrase. The button
      pauses it, and replays it afterwards. Decorative: the full sentence is in the markup. */
   (function () {
     var band = $('#swap'), btn = $('#swap-pause');
     if (!band || !btn || !motion) return;
     var words = $$('.swap__w', band), ticks = $$('.swap__ticks i', band);
     var i = 0, timer = null, paused = false, started = false, done = false;
-    var HOLD = 1500, LAST = words.length - 1;
+    var HOLD = 2000, LAST = words.length - 1;
     function show(n) {
       words.forEach(function (w, k) { w.classList.toggle('is-on', k === n); w.classList.toggle('is-out', k < n); });
       ticks.forEach(function (t, k) { t.classList.toggle('is-on', k <= n); });
@@ -122,7 +122,7 @@
       if (i >= LAST) { done = true; label(); return; }
       timer = setTimeout(tick, HOLD);
     }
-    function start() { started = true; done = false; label(); clearTimeout(timer); timer = setTimeout(tick, HOLD * .8); }
+    function start() { started = true; done = false; label(); clearTimeout(timer); timer = setTimeout(tick, HOLD); }
     btn.addEventListener('click', function () {
       if (done) { paused = false; show(0); start(); return; }
       paused = !paused; label();
@@ -135,14 +135,17 @@
     reduce.addEventListener && reduce.addEventListener('change', function () { if (reduce.matches) { clearTimeout(timer); root.classList.remove('motion'); } });
   })();
 
-  /* ---- 7. Three licenses: the plaques rise, the rule joins them, once ---------- */
+  /* ---- 7. Entry motion, once: sections fade and rise a little; the time line, the fee
+     range bars and the relative-time bars draw in. Finished states without motion. */
   (function () {
-    var lic = $('.lic');
-    if (!lic) return;
-    if (!motion) { lic.classList.add('is-in'); return; }
-    new IntersectionObserver(function (en, obs) {
-      if (en[0].isIntersecting) { obs.disconnect(); lic.classList.add('is-in'); }
-    }, { threshold: 0.3 }).observe($('.lic__list', lic));
+    var els = $$('.rv, .tl, .stages');
+    if (!motion) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+    /* nothing stays hidden when the page is printed */
+    window.addEventListener('beforeprint', function () { els.forEach(function (e) { e.classList.add('is-in'); }); });
   })();
 
   /* ---- 8. Process: the tangle that pulls straight ------------------------------
@@ -252,16 +255,17 @@
 
   /* ---- 9. Fee estimator (fees.md section 13), ported from concept C ------------- */
   var CARDS = {
-    adhd:          { name: 'an ADHD evaluation',                    lo: 1800, hi: 2800, typ: 2300, hours: '3 to 4 hours', id: 'fee-adhd' },
-    autism:        { name: 'an autism evaluation',                  lo: 2400, hi: 3400, typ: 2900, hours: '4 to 5 hours', id: 'fee-autism' },
-    learning:      { name: 'a dyslexia and learning evaluation',    lo: 2400, hi: 3600, typ: 3000, hours: '4 to 6 hours', id: 'fee-learning' },
-    comprehensive: { name: 'a comprehensive diagnostic evaluation', lo: 3800, hi: 4800, typ: 4200, hours: '6 to 8 hours', id: 'fee-comprehensive' },
-    iee:           { name: 'an Independent Educational Evaluation', lo: 3200, hi: 4800, typ: 4000, hours: '6 to 8 hours', id: 'fee-iee' }
+    adhd:          { name: 'an ADHD evaluation',                    lo: 1500, hi: 1800, id: 'fee-adhd' },
+    autism:        { name: 'an autism evaluation',                  lo: 1900, hi: 2400, id: 'fee-autism' },
+    learning:      { name: 'a dyslexia and learning evaluation',    lo: 1950, hi: 2400, id: 'fee-learning' },
+    comprehensive: { name: 'a comprehensive diagnostic evaluation', lo: 2250, hi: 3150, id: 'fee-comprehensive' },
+    iee:           { name: 'an Independent Educational Evaluation', quote: true, id: 'fee-iee' }
   };
   var WHO = { child: 'your child', teen: 'your teen', self: 'you' };
   var CONCERN = { attention: 'attention and organization', autism: 'autism', learning: 'reading, writing or math', mood: 'anxiety, mood or OCD', school: 'a school evaluation you disagree with' };
   var SINGLE = { attention: 'adhd', autism: 'autism', learning: 'learning', mood: 'comprehensive' };
-  var MIN = 1800, MAX = 4800, TURNAROUND = 'two to three weeks';
+  var MIN = 1500, MAX = 3150;
+  var AST = '\u2060<a class="ast" href="#note-est" tabindex="-1" aria-label="Typical. See the note below.">*</a>';
   var form = $('#est-form'), out = $('#est-out'), scale = $('#est-scale'), actions = $('#est-actions'), cardLink = $('#est-card'), lastKey = '';
 
   function money(n) { return '$' + n.toLocaleString('en-US'); }
@@ -283,8 +287,7 @@
     return null;
   }
   function el(tag, cls, html, quiet) { var n = doc.createElement(tag); if (cls) n.className = cls; n.innerHTML = html; if (quiet) n.setAttribute('aria-hidden', 'true'); return n; }
-  function tbc(s) { return '<span class="tbc">' + s + '</span>'; }
-  function figure(lo, hi) { return tbc(money(lo) + ' <i>to</i> ' + money(hi)); }
+  function figure(lo, hi) { return money(lo) + ' <i>to</i> ' + money(hi) + AST; }
   function markCard(id) {
     $$('.fee').forEach(function (f) {
       var on = f.id === id;
@@ -301,39 +304,42 @@
     var key = who + '|' + picked.join(',');
     if (key === lastKey) return;
     lastKey = key;
-    var nodes = [], lo = null, hi = null, typ = null, cardId = null;
+    var nodes = [], lo = null, hi = null, cardId = null, quote = false;
     if (!picked.length) {
       nodes.push(el('p', 'est__empty', who ? 'Now choose what you’re hoping to understand.' : 'Choose at least one option to see a range.'));
     } else if (onlyUnsure) {
       lo = MIN; hi = MAX;
       nodes.push(el('p', 'est__figure', figure(MIN, MAX), true));   /* the sentence below says the same to screen readers */
       nodes.push(el('p', '', 'That’s a fine place to start, and it’s what the 15-minute consultation is for. Most evaluations I do cost between <strong>' +
-        tbc(money(MIN) + ' and ' + money(MAX)) + '</strong>. Tell me what you’ve noticed, and I’ll tell you which kind fits.'));
+        money(MIN) + ' and ' + money(MAX) + '</strong>.' + AST + ' Tell me what you’ve noticed, and I’ll tell you which kind fits.'));
     } else if (!who) {
       nodes.push(el('p', 'est__empty', 'Now choose who the evaluation is for.'));
     } else {
       var c = CARDS[pickCard(concerns)];
-      lo = c.lo; hi = c.hi; typ = c.typ; cardId = c.id;
-      nodes.push(el('p', 'est__figure', figure(c.lo, c.hi), true));
-      nodes.push(el('p', 'est__typ', 'Most fall around ' + tbc(money(c.typ)), true));
-      nodes.push(el('p', '', 'For <strong>' + WHO[who] + '</strong>, with questions about <strong>' +
-        joinList(concerns.map(function (k) { return CONCERN[k]; })) + '</strong>, I’d most likely suggest <strong>' + c.name +
-        '</strong>. Evaluations like this typically cost <strong>' + tbc(money(c.lo) + ' to ' + money(c.hi)) +
-        '</strong>, and most fall around <strong>' + tbc(money(c.typ)) + '</strong>. Expect about <strong>' + tbc(c.hours) +
-        '</strong> of testing in person, and your written report about <strong>' + tbc(TURNAROUND) + '</strong> after the last visit.'));
+      cardId = c.id;
+      var lead = 'For <strong>' + WHO[who] + '</strong>, with questions about <strong>' +
+        joinList(concerns.map(function (k) { return CONCERN[k]; })) + '</strong>, I’d most likely suggest <strong>' + c.name + '</strong>. ';
+      if (c.quote) {
+        quote = true;
+        nodes.push(el('p', 'est__quote', 'Individualized <em>quote</em>', true));
+        nodes.push(el('p', '', lead + 'The fee is an <strong>individualized quote</strong>: tell me about the district’s evaluation and I’ll quote a fee in writing.'));
+      } else {
+        lo = c.lo; hi = c.hi;
+        nodes.push(el('p', 'est__figure', figure(c.lo, c.hi), true));
+        nodes.push(el('p', '', lead + 'Evaluations like this typically cost <strong>' + money(c.lo) + ' to ' + money(c.hi) +
+          '</strong>.' + AST + ' You receive your written report within <strong>two weeks</strong> of the last session.' + AST));
+      }
     }
     out.textContent = '';
     nodes.forEach(function (n) { out.appendChild(n); });
     out.classList.remove('is-fresh');
     if (animate !== false && motion) { void out.offsetWidth; out.classList.add('is-fresh'); }
     var hasRange = lo !== null;
-    scale.hidden = !hasRange; actions.hidden = !hasRange;
+    scale.hidden = !hasRange; actions.hidden = !(hasRange || quote);
     if (hasRange) {
-      var r = $('#est-range'), t = $('#est-typ');
+      var r = $('#est-range');
       r.style.left = ((lo - MIN) / (MAX - MIN) * 100) + '%';
       r.style.width = ((hi - lo) / (MAX - MIN) * 100) + '%';
-      t.hidden = typ === null;
-      if (typ !== null) t.style.left = ((typ - MIN) / (MAX - MIN) * 100) + '%';
     }
     cardLink.hidden = !cardId;
     if (cardId) cardLink.setAttribute('href', '#' + cardId);

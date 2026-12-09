@@ -1,71 +1,68 @@
-# Concept B1: Deep
+# Version 0.1 (Home and Fees), built from B1 Deep
 
-Round 2 of **B. Clarity**, built from `concepts/b-clarity/` with the client's 15 points applied (`concepts/ROUND-2.md`). B1 is the version closest to the B the client chose: the first screen is still one full block of the brand green. One `index.html` with two views, `#home` and `#fees`. Hand-written HTML, CSS and plain JavaScript; nothing is loaded from outside this folder.
+REPORT: v0.1
 
-## What is kept from B
+**Branch:** `claude/concept-b1-deep`. Work is in `concepts/v0-1/`; `concepts/b1-deep/` is untouched. One `index.html` with `#home` and `#fees`, nothing loaded from outside the folder. The commit is the one that adds this file.
 
-The type scale and weights, the full-width colour bands, the large lining numerals, the cropped sprig, the sign frame, the bottom bar, the Fees layout (apart from the estimator and the fee cards), and the terracotta "Sample" tags. The brand colours, typefaces and logo are unchanged.
+## How each part of the brief was handled
 
-## The three new pieces
+**Home**
 
-| Piece | What it is | Reduced motion / no script |
-| --- | --- | --- |
-| **The changing word** (replaces the scrolling word band) | A sage band with two oversized lines, set like the hero: "Evaluations for" in cream, and beneath it one italic word that cross-fades from soft focus through ADHD, autism, dyslexia, learning differences, and rests on "what's really going on", where a hand-drawn rule draws in under it. Five ticks show progress. It runs once, when the band is in view, takes about seven seconds, and has a pause button that becomes a replay button at the end. | The line and the full list of five, still. No button. The full sentence is always in the markup for screen readers; the animated copy is `aria-hidden`. |
-| **The tangle that pulls straight** (replaces the scattered leaves) | At the top of the process a scribbled tangle, labelled "Questions", draws itself. One line leaves it and follows the visitor down the page beside the four numerals. The stretch just behind the moving end is still loose and wavy and is pulled straight as the end moves on. It threads a bead at each numeral (the numeral turns cream as it is reached) and finishes in a hook that becomes the stem of the leaf sprig, labelled "A clear plan", next to the two contact buttons. The line only ever advances. | The finished drawing: tangle, straight line, four beads, sprig. Without scripts a plain rule stands in for the line. |
-| **Three licenses** | A deep-green band (the darkest on the page). Three cream plaques built like the door sign, each with a large numeral, the license title, the role in italic display type ("The *diagnostician.*", "The *therapist.*", "The *school lens.*") and one sentence. A cream rule drops from each plaque, joins into one, and leads to the closing line "You get *all three* in every evaluation." The plaques rise in turn and the rule draws once on scroll. The proof strip under the hero repeats the three licenses, numbered, on a deep-green half. | Everything in place, no movement. |
+- **Hero.** New headline, small-capitals line, sub-headline, title and button second lines as given. The seated portrait replaces the name plate: a cream sign frame offset behind it and a soft shadow on the green. Her face is clear of the type at 1440, 1024, 768 and 390; on a phone the portrait sits below the text block.
+- **Proof strip.** "More than 20 years in mental health" leads on a deep-green block (it links to the experience time line), then the four other facts. No minimum age; the licenses no longer fill the strip.
+- **Who is the evaluation for?** Dr. Emily's three card texts, word for word, at 17 px. Still whole-card links into the estimator.
+- **Changing word.** ADHD, autism, dyslexia, learning differences, mental health, resting on "the whole picture". New underline (see below).
+- **Four things.** Her intro and the four rewritten items; "You can reach me"; footnote under the list.
+- **Office photo.** `office-room.jpg` in the framed treatment. The moss wall, cropped to the hexagons, sits beside the pull quote in a cream frame.
+- **Process.** "four to six weeks*", step 1 "by phone, video or in person", step 4 retitled and rewritten, end label "A clear path forward", footnote. The tangle device is unchanged.
+- **About Dr. Emily.** Now three parts under one heading: portrait and opening with the large line "More than 20 years in mental health."; a deep-green band with the time line "2003 to today"; then the three licenses as one compact row with "Each one shapes how I evaluate.", and education as plain text. The stand-alone Three licenses section is gone.
+- **Quote, welcome card.** Unchanged apart from the button lines; the welcome card has a small crop of the seated portrait and now sits in its own band after the quote.
+- **Closing band.** "It's free and there's no obligation…"
 
-The hero's soft-focus-to-sharp headline is kept.
+**"Every hour of it myself"** is removed everywhere listed, plus "One-to-one work with me" (step 3), "One-to-one testing with me" (Fees inclusions) and "You'll talk with me". Searches of both rendered views for "myself", "with me", "every hour", "one person" and "only I" return nothing (the card title "Myself" aside).
 
-## The 15 points
+**Fees**
 
-1. **Fee estimator.** Ported from C (markup, script, mapping from `fees.md` section 13), directly under the Fees opening. Drawn in B's language: the sign frame as the box, square controls that fill deep green when chosen, the range in large lining numerals on a deep-green result panel, a range bar with a diamond marker. All 256 combinations (4 states of question 1 × 64 of question 2) were run by keyboard and match the mapping table.
-2. **Selection cards.** Heading "Who is the evaluation *for?*". Each card is one link: the whole card fills deep green on hover and on keyboard focus. A click opens Fees at the estimator with question 1 answered and focus on that answer.
-3. **No scrolling banner.** Replaced by the changing word.
-4. **New headline.** "Clear answers. *A plan you can use.*", sized from the viewport so the italic line always fits.
-5. **Always "Dr. Emily".** Everywhere, including alt text, captions, review notes, the email greeting and the menu. "Emily Wojniak-Heselton" appears only in the logo artwork, the two credentials lines and the footer's legal block.
-6. **Contact buttons.** Two-line buttons, always as a pair: hero, end of the process, the welcome card in Meet Dr. Emily, closing band, bottom bar, and on Fees the opening, the estimator result and the closing band. The phone bar uses "Free 15-minute consultation" and "Email me".
-7. **Triple credentials.** The Three licenses section, the proof strip, and the credentials lines.
-8. **Office photo.** Held in the text column of "Four things you can expect", with the sign's thick frame offset behind it, a soft shadow and a small-capitals caption. The upright photo in Meet Dr. Emily has the same treatment.
-9. **Process graphic.** The tangle that pulls straight.
-10. **Four steps.** Copy as in the brief.
-11. **Pull quote.** "I tailor my care to you, and I give you next steps and recommendations that are *concrete and specific.*" Signed "Dr. Emily".
-12. **Future sections.** Watch (three video cards), In the media (a ruled list of four rows), Workshops and trainings (three cards and "Ask about a date"), and Insights (Read and Listen cards). All four, and their menu items, show only with the toggle on, each with a "Hidden at launch" note.
-13. **Welcome card.** "A welcome from Dr. Emily", built as the door sign, full width at the foot of Meet Dr. Emily, with the line, the signature and the two buttons.
-14. **Email caution removed** from the page, the footer and the prefilled email. "I reply within one business day" and the emergency notice stay.
-15. **"A diagnosis only if it fits"** on Fees, and "You receive a diagnosis only if one fits." on Home.
+- Her ranges, no "Sample" tags or lines anywhere. IEE reads "Individualized *quote*" with the one line given, no bar.
+- "Most fall around" and every hours-of-her-time figure removed. Range bars share one scale, $1,500 to $3,150, and grow in on scroll.
+- Estimator: every result is one of the five published answers, or $1,500 to $3,150 for "not sure" alone. All 256 combinations were run by keyboard; no figure falls outside the range.
+- "What is not included", the stage table (with relative-time bars and her wording), the three equal installments and the sliding-scale line are as written in the brief. Therapy and caregiver fees stay at $250 as items to confirm.
+- "Direct access to me" became "You can reach me".
 
-## Decisions made without asking
+**Asterisks.** Every typical time frame and fee carries an asterisk that links to a one-line note in the same section (32 asterisks, 10 notes; a script confirms each note is in its asterisk's section). Asterisks are joined to their figure so they never wrap alone, and are out of the tab order so they don't add 32 tab stops.
 
-- **The changing word is two lines, not one.** "Evaluations for what's really going on" on a single line would have to be set at about half the size of B's other display type. Two lines keep the scale the client liked and repeat the hero's upright-then-italic pattern.
-- **The process intro sentence** sits beside the tangle instead of under the heading, so the tangle, the first numeral and the start of the line are in view together.
-- **"How It Works" and "About Dr. Emily"** in the menu now jump to those sections on Home instead of showing "Not part of this preview".
-- **The welcome video slot** beside the pull quote is gone; the welcome video is the first card of the future Watch section.
-- **The hero logo plaque's alt text** is "Dr. Emily. Psychological Evaluations and Therapy." The formal name is visible in the artwork only.
-- **Fee cards** are a two-column grid with the fifth card full width, replacing B's five full-width fee bands. Every range bar shares one scale ($1,800 to $4,800) so the cards can be compared at a glance.
-- **Hero small print** under the buttons is shortened away, because the primary button now says "free", "15-minute" and "by phone or video" itself.
+**Motion added.** Time line draws once; fee range bars and stage bars grow in; sections fade and rise a short distance once; the hero portrait fades in and its frame slides out to its offset. Reduced motion shows finished states.
 
-## Default view and review view
+## The underline
 
-Toggle off: reads as a finished public site. Only the preview bar, the "Sample" tags and the "Sample figures for design review — final fees to be confirmed." lines mark it as a concept.
+Two filled, tapered shapes, not a stroked line: a broad pen stroke that starts blunt, thins as it rises slightly and ends in a flick, then a second, shorter, quicker stroke beneath it. They wipe in left to right in about half a second after each word arrives, and stretch to the width of the current word. I chose the double stroke because a single line can still read as a rule, whereas two overlapping strokes of different length are something only a hand does. The progress ticks became small diamonds so they can't be read as more underlines.
 
-Toggle on adds: highlights on every unconfirmed fact; the photo-slot notes; "Ohio license number, to be confirmed" on each license plaque and the note under them; the biography box; the four future sections and their menu items; the Psychology Today footer link; the notes on the Fees page.
+## Stage icons
 
-## Added beyond the brand system
+Kept. Seven small line icons in one 1.5 px stroke, sage, beside each stage name. They are quiet enough to sit with the rest of the page; if the client finds them generic they can go without changing the layout.
 
-As B (display weight 600, numerals as graphics, the diamond, sage-500 as one full band, marker yellow for the review layer, terracotta for "Sample" tags only), plus:
+## Known weak spots
 
-- **A hand-drawn line**, 3 px, cream: the tangle, the thread and the rule under "what's really going on".
-- **A soft shadow** under the framed photos, the welcome card, the estimator and the matched fee card.
-- The single plain leaf from B's old process animation is no longer used.
+- **Time line spacing is even, not to scale.** The last four markers fall within five years and would collide if spaced by date. The line still reads as "2003, long line, today".
+- **On phones the portrait comes after the hero text and buttons**, as the brief allows, so the first screen is type only.
+- **At 768 px the hero portrait is a tall, narrow crop.** Her face is clear, but it is the least flattering width.
+- **The office photos are still phone shots**; the room photo is the weakest image on the page.
+- **Estimator wording** can read "attention and organization, and autism" (inherited list logic).
+- Checked in Chromium only; no screen-reader or real-phone testing.
 
-## Placeholders
+## Done differently from the brief
 
-All fee figures; the two interim office photos (`img/office-interior.jpg`, `img/office-corner.jpg`); the hero plaque (portrait slot) and the upright office photo (the "Dr. Emily in her office" slot); everything in the four future sections.
+- **Profile portrait retouched.** Cropping the shop lettering out cut into her hair or left no room in front of her face, so I blurred the lettering into the background instead and kept a wider crop. The original in `reference/photos/` is untouched.
+- **Estimator, two or more concerns:** answers the Comprehensive range ($2,250 to $3,150), a published answer, not a low-to-high span across types. The Comprehensive card is described as being for overlapping questions, and a span such as $1,500 to $2,400 would understate it.
+- **Estimator result no longer quotes testing hours**; it gives the range and the two-week report time, both asterisked.
+- **Fees FAQ** "Can I pay over time?" and "Why does one psychologist's fee differ" were adjusted to match the new installments, sliding scale and removal of the hours figure.
+- **Session-fee rows renamed** ("How often", "How many") because "Most fall around" and "Hours involved" were removed.
+- **Preview bar** now reads "Version 0.1 for review. Some facts are still to be confirmed."
 
 ## Checked
 
-Chromium, 360 to 1,600 px wide, both views, toggle off and on: no horizontal scroll, no console errors, one `h1` per view, each view opens at the top. Estimator: every combination by keyboard. Reduced motion: finished states, no movement. The three animations were also captured mid-way on desktop and phone.
+360 to 1,600 px, both views, toggle off and on: no horizontal scroll, no console errors, one `h1` per view, each view opens at the top. No "Sample", no minimum age, no Ohio State marks (plain text only), "Emily" never without "Dr." outside the two credentials lines, the logo and the footer legal block. The underline, time line, hero and fee bars were captured mid-animation as well as at rest.
 
 ## Screenshots
 
-Default view, JPEG, each under 1.5 MB. `hero-desktop.jpg` (1,440 × 900 at 2×) and `hero-mobile.jpg` (390 × 844 at 2×) are the first screen. `home-desktop.jpg`, `fees-desktop.jpg`, `home-mobile.jpg` and `fees-mobile.jpg` are full pages at 1,440 and 390 px wide, captured with reduced motion so every device shows its finished state; the desktop pages are scaled down to stay under the size limit.
+`screenshots/`, default view, JPEG, each under 1.5 MB: `hero-desktop.jpg`, `hero-mobile.jpg` (first screen at 2×), and full pages `home-desktop.jpg`, `fees-desktop.jpg`, `home-mobile.jpg`, `fees-mobile.jpg` at 1,440 and 390 px wide, captured with reduced motion and scaled to fit the size limit.
