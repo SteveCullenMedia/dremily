@@ -77,6 +77,7 @@ Everything the page loads must be inside its own folder and referenced by relati
 
 - Interim photos are in `reference/photos-interim/` (two office interiors, two building exteriors, phone quality). Copy what you use into your `img/` folder, resized and compressed (longest side 1,600 px or less, under about 300 KB each).
 - No photo of Emily is cleared for the new site. Use a designed placeholder for every portrait: a shape in brand colours with the leaf sprig and a small caption such as "Portrait of Emily: photo to come". Size and crop it exactly as the final photo should be, so the shoot can be planned from it. Do not use stock photos of people, and do not generate a likeness.
+- The site will go live before the professional shoot, so the placeholders are what the public sees at launch. Design every portrait and video slot so the page looks finished and intentional without a photo of Emily: brand shapes, the leaf sprig, the sign frame, a pull quote in her words, or an office photo can carry the slot. The words "photo to come" appear only when the preview bar's highlight toggle is on, never in the default view. Nothing may look like a missing image.
 - Video and podcast slots are designed placeholders too, with the captions from `microcopy.md` section 8.
 - Every image has alt text following `microcopy.md` section 7.
 
