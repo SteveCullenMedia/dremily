@@ -20,7 +20,7 @@ How to read this file:
 
 **Keyword line:** ADHD, Autism & Dyslexia Evaluations in Dublin, Ohio
 
-**Sub-headline:** I'm Emily Wojniak-Heselton. I evaluate children, teens and adults, and [I do the interviewing, the testing and the writing myself], so the person who explains your results is the person who spent the hours with you.
+**Sub-headline:** I'm Emily Wojniak-Heselton. I evaluate children, teens and adults, and I do the interviewing, the testing and the writing myself, so the person who explains your results is the person who spent the hours with you.
 
 **Availability line:** Now scheduling December 2026 evaluations for children, teens and adults.
 
@@ -30,7 +30,7 @@ How to read this file:
 
 **Text link (optional):** See how an evaluation works
 
-**Proof strip:** Emily Wojniak-Heselton, PhD · Licensed Psychologist (Ohio) · Children [from age 6], teens and adults · In person in Dublin · Telehealth for clients in Ohio
+**Proof strip:** Emily Wojniak-Heselton, PhD · Licensed Psychologist (Ohio) · Children [from age 6], teens and adults · In-person appointments in Dublin · Telehealth appointments across Ohio
 
 ### Option B: Clarity
 
@@ -42,7 +42,7 @@ How to read this file:
 
 **Keyword line:** ADHD, Autism & Dyslexia Evaluations in Dublin, Ohio
 
-**Sub-headline:** An in-depth evaluation explains why school, work or daily life is harder than it should be, and what to do about it on Monday morning. I'm Emily, a licensed psychologist, and [I do every hour of it myself].
+**Sub-headline:** An in-depth evaluation explains why school, work or daily life is harder than it should be, and what to do about it on Monday morning. I'm Emily, a licensed psychologist, and I do every hour of it myself.
 
 **Availability line:** Now scheduling December 2026 evaluations for children, teens and adults.
 
@@ -52,7 +52,7 @@ How to read this file:
 
 **Text link (optional):** See how an evaluation works
 
-**Proof strip:** PhD, Licensed Psychologist (Ohio) · Children [from age 6], teens and adults · [4 to 8] hours of one-to-one testing · In person in Dublin · Telehealth for clients in Ohio
+**Proof strip:** PhD, Licensed Psychologist (Ohio) · Children [from age 6], teens and adults · [4 to 8] hours of one-to-one testing · In-person appointments in Dublin · Telehealth appointments across Ohio
 
 ### Option C: Warm Editorial
 
@@ -78,7 +78,7 @@ How to read this file:
 
 **Secondary button:** Email Emily
 
-**Proof strip:** Emily Wojniak-Heselton, PhD · Licensed Psychologist (Ohio) · Children [from age 6], teens and adults · In person in Dublin · Telehealth for clients in Ohio
+**Proof strip:** Emily Wojniak-Heselton, PhD · Licensed Psychologist (Ohio) · Children [from age 6], teens and adults · In-person appointments in Dublin · Telehealth appointments across Ohio
 
 ### Shared hero details (all options)
 
@@ -154,7 +154,7 @@ How to read this file:
 
 **Heading:** You work with me
 
-**Body:** [I answer the first call, do the testing, write the report and sit down with you to explain it.] Afterward you can email me with questions, and I reply within [one business day]. [With your permission, I'll talk with your child's school, your physician or your therapist.]
+**Body:** I answer the first call, do the testing, write the report and sit down with you to explain it. Afterward you can email me with questions, and I reply within [one business day]. [With your permission, I'll talk with your child's school, your physician or your therapist.]
 
 ---
 
@@ -262,9 +262,11 @@ My approach is collaborative and strengths-based. I'm affirming of LGBTQ+ and ne
 
 **Group heading:** Therapy and consultation
 
-- **Therapy for teens 15+ and adults.** For anxiety, depression, stress, life transitions, relationships and identity exploration. Collaborative and LGBTQ+ affirming.
+- **Therapy for teens 15+ and adults.** For anxiety, depression, stress, life transitions, relationships and identity exploration. Collaborative and LGBTQ+ affirming. In person or by telehealth.
 - **Caregiver consultation.** Practical strategies for supporting your child at home and at school.
 - **Training for schools and organizations.** Professional development on building more inclusive, supportive environments for neurodivergent people.
+
+**Appointments line (beneath both groups, set as prominently as a service):** In-person and telehealth appointments are both available. I see clients at my office in Dublin and by secure video anywhere in Ohio. [Interviews, feedback sessions and therapy can be either; testing is done in person.]
 
 **Link label:** See all services
 

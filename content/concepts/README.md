@@ -55,7 +55,7 @@ Nothing below is known. Each placeholder was chosen to be plausible and to sit i
 
 | # | Item | Where used | Placeholder used |
 | --- | --- | --- | --- |
-| 1 | Does Emily do all interviewing, testing, report writing and feedback herself, with no assistant or psychometrist? | Home hero A and B, Home 3 (Direct access), Fees 2 | Yes, she does every part |
+| 1 | CONFIRMED 9 December 2026: Emily does every part of an evaluation herself. Brackets removed. | Home hero A and B, Home 3 (Direct access), Fees 2 | Confirmed |
 | 2 | Youngest age evaluated, and age bands | Home hero proof strips, estimator question 1 | From age 6; child 6 to 12, teen 13 to 17, adult 18 or older |
 | 3 | Is the consultation by phone or video? (Free is confirmed by the current site.) | Home hero, Home 4 step 1, closing bands, Fees 4, microcopy | "phone or video" |
 | 4 | Availability line: current month | Home hero, sticky bar, social description | "Now scheduling December 2026" (from the current site; it goes stale on 1 January) |
@@ -94,6 +94,7 @@ Nothing below is known. Each placeholder was chosen to be plausible and to sit i
 | 37 | Insights content | Home 8 | Three placeholder card titles |
 | 38 | Founder note: why Emily opened her own practice | Home 3 intro | "I opened my own practice so I could give each person the time a careful answer takes." |
 | 39 | Primary button wording | Everywhere | "Request a 15-minute consultation"; alternative offered: "Meet with Dr. Emily" |
+| 40 | Which appointments are offered by telehealth (client confirmed on 9 December 2026 that both in-person and telehealth appointments are available) | Home 6 appointments line, Home 4 steps, Fees 3 | Interviews, feedback sessions and therapy either way; testing in person |
 
 ## Where the copy departs from the draft in the brief, and why
 

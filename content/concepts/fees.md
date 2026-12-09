@@ -52,7 +52,7 @@ There is no referral to obtain and no pre-authorization to wait for. Consultatio
 
 ### Direct access to me
 
-[I do the interview, the testing, the report and the feedback session myself.] You have my email address, and I reply within [one business day].
+I do the interview, the testing, the report and the feedback session myself. You have my email address, and I reply within [one business day].
 
 ### How payment works
 
