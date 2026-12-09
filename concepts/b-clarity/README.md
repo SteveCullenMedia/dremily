@@ -1,0 +1,77 @@
+# Concept B: Clarity
+
+The "modern, bold and attention-grabbing" direction. One `index.html` with two views, `#home` and `#fees`. Hand-written HTML, CSS and plain JavaScript; nothing is loaded from outside this folder.
+
+## The idea
+
+The palette stays exactly as quiet as the signs: cream, sage, deep green. The boldness comes from four things.
+
+1. **Scale.** The brand serif (Playfair Display) is set very large with tight leading. The hero headline fills the width of the page on any screen: its size is calculated from the viewport so "in plain language." always fits, from 360 px to 1,600 px, with no clipped words. Every headline ends in an italic sage phrase, as the hero does.
+2. **Colour blocks.** Full-width bands in deep green, sage tint and cream, one per section. The first screen is a single block of the brand green.
+3. **Asymmetry.** The hero steps: line one starts at the left edge, the portrait sits under it, and the italic line and the text start to the right of the portrait. Section headings sit in a narrow left column that stays in view while the content scrolls past on the right. The three "Who I see" routes are staggered.
+4. **Motion with a meaning.** See below.
+
+Brand devices used as graphics: the leaf sprig enlarged and cropped off the edge of bands; the sign's thick frame as heavy top rules, as the frame behind the Meet Emily portrait and around the appointments block; the sign's dot separator in labels.
+
+## Motion
+
+| Where | What | Reduced motion |
+| --- | --- | --- |
+| Hero headline (both views) | Sharpens from soft focus to crisp on load, about one second, CSS only | Instant, no blur |
+| Process section (signature) | "From questions to answers": 100 leaf marks drift scattered in a frame, then settle into five ordered groups, one group per step, as the visitor scrolls through the five steps. SVG driven by plain JavaScript, runs only while the section is on screen, `aria-hidden` | The finished ordered pattern, no movement |
+| Word band (once) | The evaluation types move slowly across a sage band. Pauses on hover, on keyboard focus and with its own pause button | Static, pause button hidden |
+| Consultation bar | Slides away while a main consultation button is already on screen | No slide |
+| Hover | Arrows nudge, underlines draw in | Instant |
+
+Nothing is hidden when JavaScript is off: both views show in full one after the other, the process frame shows the ordered pattern, and the menu is open.
+
+## Decisions made without asking
+
+- **Consultation bar position.** It sits at the bottom edge on every screen size, not only on phones. A second bar at the top would have stacked three consultation buttons in the first screen. The footer reserves the bar's height and the page sets `scroll-padding`, so the bar never covers the end of the page or a focused control. It steps aside while the hero or closing-band buttons are visible. On phones it uses the short label "Request a consultation" from the microcopy.
+- **Header.** Not sticky, because the consultation bar already stays in view. Below 1,360 px the menu collapses behind a "Menu" button.
+- **Pull quote.** The copy has no separate quote, so the video block uses a sentence from the Meet Emily text: "I write every report so that the person it describes can read it." It is still marked as an item to confirm.
+- **Hero portrait crop.** The hero portrait is a tall upright (about 2:3 on desktop, 4:5 on phones) so that it runs from the italic line to the bottom of the green block.
+- **Fee headings.** The index numbers 01 to 05 on the fee bands are decoration and are hidden from screen readers.
+- **"Where the time goes" bars.** The small bars beside the hours table are drawn from the midpoint of each placeholder range. They are decorative and repeat the numbers in the table.
+- **Good Faith Estimate links** go to `cms.gov/nosurprises`, as the spec lists, because the notice page is not part of the concept.
+- **External links open in the same tab**, so the screen-reader note "opens in a new tab" is not used.
+- **Medicare and Medicaid line** on the Fees page is left out, as the copy instructs, until Emily's status is confirmed.
+- **"Featured in" row.** The research suggested one for this direction. There is no press copy, so it is not shown; a real build could add it above the Insights section.
+- **Sticky process frame on phones.** On a phone the frame becomes a slim strip that stays at the top while the five steps scroll under it.
+
+## What is placeholder
+
+- Every portrait and the video: drawn placeholders with captions from `microcopy.md` section 8. The simple head-and-shoulders shape only marks the crop; it is not a likeness.
+- All fee figures (each carries a "Sample" tag, and the sample-figures line shows at the top of the page, at the fee bands, at the session fees and in the closing band).
+- Everything wrapped in `.tbc`. Turn on "Highlight items to confirm" in the top bar to see them.
+- The three Insights cards, labelled "Coming later".
+- The biography paragraph.
+- One interim office photo (`img/office-interior.jpg`, from `reference/photos-interim/`).
+- Menu items for pages that do not exist show "Not part of this preview".
+
+## Added beyond the brand system
+
+- **Display weight 600** for headlines (the signs measure 520 to 545) and italic 500 for the accented phrase. Tracking tightened to about −0.03em at the largest sizes.
+- **Numerals as graphics:** Playfair lining figures at up to 200 px for the process steps, installments and fees.
+- **Leaf mark:** a single plain leaf shape, used only in the process animation.
+- **Diamond bullet:** a small square turned 45°, used for list bullets and the availability line.
+- **Sage-500 as a full band,** once, behind the moving word band (cream text there is display size only).
+- **Marker yellow `#E2BD45`** for the "items to confirm" highlight. It is a review tool and not a site colour.
+- No terracotta. No rounded corners.
+
+## Contrast
+
+Every text and background pair was checked against `brand/contrast.json`, then measured on the rendered page at 1,440 and 390 px (no failures). Pairs in use: cream-100 on green-700, 800 and 900; sage-200 and sage-100 for labels and small print on the greens; sage-300 on the greens for display-size text only; ink, green-700, stone-700 and sage-700 on cream-100, cream-200 and sage-100; ink, green-900, green-800 and green-700 on sage-200 (no sage-700 or stone-600 there); cream-100 and green-900 on sage-500 at display size only.
+
+## What a real build would add
+
+- The other pages in the site map, and real destinations for the menu.
+- Photography and the welcome video with captions and a transcript; the video loads only when the visitor chooses to play it.
+- A "Featured in" or credentials row once there is material for it.
+- Structured data, social share images, the 404 page and the long privacy note.
+- A content source for Insights so Emily can add items without a developer.
+- Testing with screen readers and on real phones; this concept was checked in Chromium only.
+
+## Screenshots
+
+`screenshots/` holds full-page captures at 1,440 px (2×) and 390 px. In a full-page capture the consultation bar is shown where it rests at the end of the page, and the process frame is in its starting, scattered state.

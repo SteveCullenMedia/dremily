@@ -47,7 +47,8 @@ Everything the page loads must be inside its own folder and referenced by relati
 - The brand is square-cornered. Keep corners square or nearly so.
 - Small sage text uses `sage-700`, never `sage-500`; the contrast table is in `brand/contrast.json`.
 - The descriptor line reads "Psychological Evaluations • Therapy", as on the signs.
-- The terracotta accent (`clay-600`, `clay-100`) is not approved by the client. A and B do not use it. C may use it sparingly as a visible option and must say so in its README.
+- The terracotta accent (`clay-600`, `clay-100`) is approved by the client in small amounts, for warmth. Any concept may use one or two touches per page (a thin rule, a small label, a link hover). Never on green, where it fails contrast, and never as a large area. The palette stays cream, sage and deep green.
+- The browser-tab icon is the leaf sprig, cream on deep green (`brand/icons/favicon.svg`).
 - The marketing name is "Dr. Emily". The legal name "Dr. Emily Wojniak-Heselton, LLC" appears only in the footer.
 - The client's reference sites are analysed in `reference/inspiration/README.md`. The person is the brand: portrait-led, first-person, her name as the wordmark. The palette stays soft and muted in all three directions.
 
@@ -61,7 +62,8 @@ Everything the page loads must be inside its own folder and referenced by relati
 - Fee figures are samples. The line "Sample figures for design review — final fees to be confirmed." stays visible at the fee cards and beside any estimator result, whatever the toggle says.
 - The availability line in the copy names December 2026. Render it as "Now scheduling January 2027 evaluations for children, teens and adults." with the month in a `.tbc` span.
 - Calls to action: A and B use "Request a 15-minute consultation" and "Email Emily". C uses "Meet with Dr. Emily" as the primary label with "A free 15-minute consultation" as its supporting line, and "Email Emily" as the secondary. "Client Portal" sits in the header of all three.
-- Home section 8 (Insights and Media) is shown in the concepts with its placeholder cards, clearly labelled as coming later, so the client can judge how future articles, video and podcast would sit.
+- Home section 8 (Insights and Media) is hidden in the default view, because no content exists for launch. It appears with its placeholder cards when the preview bar's toggle is on, so the client can judge how future articles, video and podcast would sit.
+- The default view (toggle off) reads as a finished public site: no notes to the client, no "to come" or "to be confirmed" wording, no empty video player, no silhouette avatars. The toggle turns on the client-review layer: highlights, shot notes, the video slot and the Insights section.
 
 ## Links
 
@@ -77,6 +79,7 @@ Everything the page loads must be inside its own folder and referenced by relati
 
 - Interim photos are in `reference/photos-interim/` (two office interiors, two building exteriors, phone quality). Copy what you use into your `img/` folder, resized and compressed (longest side 1,600 px or less, under about 300 KB each).
 - No photo of Emily is cleared for the new site. Use a designed placeholder for every portrait: a shape in brand colours with the leaf sprig and a small caption such as "Portrait of Emily: photo to come". Size and crop it exactly as the final photo should be, so the shoot can be planned from it. Do not use stock photos of people, and do not generate a likeness.
+- The site will go live before the professional shoot, so the placeholders are what the public sees at launch. Design every portrait and video slot so the page looks finished and intentional without a photo of Emily: brand shapes, the leaf sprig, the sign frame, a pull quote in her words, or an office photo can carry the slot. The words "photo to come" appear only when the preview bar's highlight toggle is on, never in the default view. Nothing may look like a missing image.
 - Video and podcast slots are designed placeholders too, with the captions from `microcopy.md` section 8.
 - Every image has alt text following `microcopy.md` section 7.
 
