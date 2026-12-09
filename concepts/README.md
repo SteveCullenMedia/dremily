@@ -61,7 +61,8 @@ Everything the page loads must be inside its own folder and referenced by relati
 - Fee figures are samples. The line "Sample figures for design review — final fees to be confirmed." stays visible at the fee cards and beside any estimator result, whatever the toggle says.
 - The availability line in the copy names December 2026. Render it as "Now scheduling January 2027 evaluations for children, teens and adults." with the month in a `.tbc` span.
 - Calls to action: A and B use "Request a 15-minute consultation" and "Email Emily". C uses "Meet with Dr. Emily" as the primary label with "A free 15-minute consultation" as its supporting line, and "Email Emily" as the secondary. "Client Portal" sits in the header of all three.
-- Home section 8 (Insights and Media) is shown in the concepts with its placeholder cards, clearly labelled as coming later, so the client can judge how future articles, video and podcast would sit.
+- Home section 8 (Insights and Media) is hidden in the default view, because no content exists for launch. It appears with its placeholder cards when the preview bar's toggle is on, so the client can judge how future articles, video and podcast would sit.
+- The default view (toggle off) reads as a finished public site: no notes to the client, no "to come" or "to be confirmed" wording, no empty video player, no silhouette avatars. The toggle turns on the client-review layer: highlights, shot notes, the video slot and the Insights section.
 
 ## Links
 
