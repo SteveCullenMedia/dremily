@@ -74,15 +74,38 @@
 
   /* ---- 4. Phone and tablet menu ---------------------------------------------- */
   var menuBtn = $('#menu-btn'), nav = $('#nav');
-  function closeMenu() { if (nav) nav.classList.remove('is-open'); if (menuBtn) { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menu'; } }
+  function closeMenu() { if (nav) nav.classList.remove('is-open'); root.classList.remove('menu-open'); if (menuBtn) { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menu'; } }
   if (menuBtn) menuBtn.addEventListener('click', function () {
     var open = !nav.classList.contains('is-open');
     nav.classList.toggle('is-open', open);
+    root.classList.toggle('menu-open', open);   /* the page behind the open menu does not scroll */
+    if (open) showHeader();
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.textContent = open ? 'Close' : 'Menu';
   });
   if (nav) nav.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) closeMenu(); });
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav && nav.classList.contains('is-open')) { closeMenu(); menuBtn.focus(); } });
+
+  /* ---- 4b. Persistent header ----------------------------------------------------
+     48rem and up: always at the top edge; compact after about 200px of scrolling.
+     Narrower: slides away on the way down and returns as soon as the visitor scrolls up
+     (a 10px threshold stops jitter). Always shown near the top of the page, while the menu
+     is open and while focus is inside it. */
+  var header = $('.header'), wideHeader = window.matchMedia('(min-width: 48rem)'), lastY = window.scrollY, headTick = false;
+  function showHeader() { if (header) header.classList.remove('is-hidden'); }
+  function updateHeader() {
+    headTick = false;
+    if (!header) return;
+    var y = window.scrollY, wide = wideHeader.matches;
+    header.classList.toggle('is-compact', wide && y > 200);
+    if (wide || y < 140 || (nav && nav.classList.contains('is-open'))) { showHeader(); lastY = y; return; }
+    if (y > lastY + 10) { header.classList.add('is-hidden'); lastY = y; }
+    else if (y < lastY - 10) { showHeader(); lastY = y; }
+  }
+  function queueHeader() { if (!headTick) { headTick = true; requestAnimationFrame(updateHeader); } }
+  window.addEventListener('scroll', queueHeader, { passive: true });
+  window.addEventListener('resize', function () { if (wideHeader.matches && nav && nav.classList.contains('is-open') && window.innerWidth >= 1360) closeMenu(); queueHeader(); });
+  updateHeader();
 
   /* ---- 5. Contact bar: steps aside while the two contact buttons are on screen */
   var cbar = $('#cbar');
