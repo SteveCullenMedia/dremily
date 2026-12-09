@@ -52,6 +52,7 @@ body {
   font-family: var(--sans); font-size: 1.0625rem; line-height: 1.65; font-weight: 400;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   overflow-x: clip;
+  overflow-anchor: none; /* a late font swap must not nudge the page off the top */
 }
 @media (min-width: 48em) { body { font-size: 1.1875rem; } }
 

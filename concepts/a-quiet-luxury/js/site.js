@@ -38,7 +38,12 @@
     } else {
       /* a view always opens at the very top, preview bar included */
       window.scrollTo({ top: 0, behavior: 'instant' });
-      if (initial) window.addEventListener('load', function () { window.scrollTo({ top: 0, behavior: 'instant' }); });
+      if (initial) {
+        /* keep the top through late layout (font swap), unless the visitor has already moved */
+        var settle = function () { if ((window.pageYOffset || 0) < 40) window.scrollTo({ top: 0, behavior: 'instant' }); };
+        window.addEventListener('load', settle);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+      }
     }
     if (changed && !initial && !r.target) {
       var h1 = $('h1', views[r.view]);
