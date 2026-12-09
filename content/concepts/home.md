@@ -130,6 +130,8 @@ How to read this file:
 
 **H2:** Four things you can expect
 
+**Intro:** Months on a waiting list. An appointment that felt rushed. A report full of scores and no clear next step. If that is how getting answers has gone so far, I understand why you're looking elsewhere. [I opened my own practice so I could give each person the time a careful answer takes.] Here is what that means in practice.
+
 ### Depth
 
 **Heading:** Enough time to be right

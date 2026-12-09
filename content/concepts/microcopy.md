@@ -51,6 +51,10 @@ Use these exact words everywhere. Sentence case, no punctuation at the end.
 | Directions | Get directions |
 | Estimator | Start over |
 
+**Alternative primary label (option for the lead and Emily):** Meet with Dr. Emily
+
+This names the action after the person, as the client's reference site does. If it is chosen, use it everywhere in place of "Request a 15-minute consultation" and always pair it with the line below, so the free 15 minutes stays visible. Do not mix the two labels on one site.
+
 **Line under the primary button, where there is room:** Free. 15 minutes by [phone or video].
 
 **Sticky consultation bar (Direction B):** Now scheduling December 2026 · Request a 15-minute consultation

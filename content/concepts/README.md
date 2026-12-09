@@ -92,6 +92,8 @@ Nothing below is known. Each placeholder was chosen to be plausible and to sit i
 | 35 | Welcome video: length and host | Home 5, microcopy 5 and 8 | 2 minutes; host unnamed |
 | 36 | Analytics tool, if any | Microcopy 5 | None named |
 | 37 | Insights content | Home 8 | Three placeholder card titles |
+| 38 | Founder note: why Emily opened her own practice | Home 3 intro | "I opened my own practice so I could give each person the time a careful answer takes." |
+| 39 | Primary button wording | Everywhere | "Request a 15-minute consultation"; alternative offered: "Meet with Dr. Emily" |
 
 ## Where the copy departs from the draft in the brief, and why
 
@@ -105,3 +107,12 @@ Nothing below is known. Each placeholder was chosen to be plausible and to sit i
 8. **"We" and "us" are avoided throughout**, including "decided by the two of us" from the draft. The one exception is "between us" on Home, section 7.
 9. **Medicare is left as a held-back line**, not written as a claim, because the right wording depends on Emily's opt-out status.
 10. **Facebook is left out of the footer**, following the footer list in the task. The current site links to it; add it back if Emily wants it.
+
+## Light pass after the client's third reference (thrivepediatrics.health)
+
+- Home 3 and Fees 2 now open by naming the reader's frustration (waits, rushed appointments, reports with no next step) before the four or five concrete benefits. The wording describes the experience and does not criticize any provider.
+- Home 3 gains a one-sentence first-person founder note, in brackets until Emily confirms it.
+- Fees FAQ "Do you take insurance?" now states the plain benefit: no claims, no pre-authorizations, no later bill, and the estimate is what you pay.
+- `microcopy.md` section 2 offers "Meet with Dr. Emily" as an alternative primary label. The default stays "Request a 15-minute consultation" so the concepts remain consistent.
+- Not adopted: "peace of mind", "trusted partner" and "partnership". They read as agency language at the more composed register asked for; the same idea is carried by what Emily does (answers the call, replies within a day, talks with the school).
+- Already in place: first-person singular with Emily's name as the brand, a five-step numbered process, no testimonials, no superlatives, no outcome promises.
