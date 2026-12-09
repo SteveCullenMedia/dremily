@@ -32,7 +32,7 @@ How to read this file:
 
 **H2:** What paying privately gets you
 
-**Intro:** I am an out-of-network provider by choice. Here is what that choice buys.
+**Intro:** Waiting for a referral, waiting for an approval, then learning the plan covers three hours of testing: that is the experience many people describe to me. I am an out-of-network provider by choice, so that none of it stands between you and an answer. Here is what that choice buys.
 
 ### Your privacy
 
@@ -321,6 +321,8 @@ If you tell me your situation in the consultation, I'll tell you honestly which 
 ### Do you take insurance?
 
 No. I'm an out-of-network provider and don't bill any insurance plan. You pay me directly, and on request I give you a superbill to submit to your plan. Whether your plan reimburses you, and how much, is decided by the plan.
+
+In practice this keeps things simple. There are no claims to chase and no pre-authorizations, and no bill arrives months later. The figure on your Good Faith Estimate is the figure you pay, unless you and I agree to a change first.
 
 ### If I submit a superbill, will my insurer see a diagnosis?
 
