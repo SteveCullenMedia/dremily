@@ -1,0 +1,7 @@
+whole sign     IoU 0.718
+wordmark       IoU 0.856
+sprig          IoU 0.932
+rules + sprig  IoU 0.915
+name line      IoU 0.266
+descriptor     IoU 0.079
+url            IoU 0.407
