@@ -22,8 +22,8 @@ The site goes live before the photo shoot, so the default view (toggle off) is b
 | --- | --- | --- | --- |
 | Hero panel, 4:5 upright | A sage panel with a thin cream frame: the sprig, a first-person line from the copy ("I answer the first call, do the testing, write the report and sit down with you to explain it."), a short rule, her name in the brand serif and "Licensed Psychologist (Ohio)" | The portrait fills the same 4:5 box; no layout change. The signed note can move to "How I practice" or be retired | A shot note on the panel: "Portrait of Emily: photo to come", crop and direction |
 | Meet Emily, 4:5 upright | The office-corner photograph under the cream wash, captioned with the address | Emily seated in her office, same box | A shot note under the picture |
-| Welcome video, 16:9 | Not shown. The section ends after the text and credentials | The video block returns under Meet Emily | The deep green video slot with its captions |
-| Office band, about 2.35:1 | The wide office photograph under the wash | The professional office photograph | "Interim photograph" note |
+| Band under Meet Emily (video, 16:9) | A line in her words from the closing copy ("Tell me what you've noticed, and I'll tell you what I'd suggest."), signed "Emily", with the free-consultation line and a consultation link | The welcome video takes the band | The deep green video slot with its captions replaces the quote |
+| Office band, about 2.35:1 | The wide office photograph under the wash, cropped to leave out the waste bin | The professional office photograph | "Interim photograph" note |
 | Insights and Media | Whole section hidden | Shown when real content exists | The three placeholder cards |
 
 Also shown only under the toggle: the biography box, the unconfirmed LPCC and school psychology wording on the credentials lines (which otherwise end after "Licensed Psychologist (Ohio)"), the Psychology Today link, the Medicare and Medicaid line, "List to be confirmed by Emily", and the note about local program links.
@@ -81,7 +81,7 @@ Nothing in `brand/` was changed. Additions, all built from brand colours:
 
 - Without a portrait the first screen is words and a quiet panel. It reads as finished, but this direction gains the most from a calm, well-lit photograph of Emily.
 - The hero quote says nearly the same thing as the sub-headline beside it. That is deliberate reinforcement, but a different line could be chosen once more of her own words are confirmed.
-- The interim office photographs are soft at desktop width even under the wash, and they will be public at launch. A waste bin is visible in the wide one.
+- The interim office photographs are soft at desktop width even under the wash, and they will be public at launch. The wide one is cropped to the window wall, armchair and sofa, which keeps the waste bin and side table out of frame.
 - Home is long, though shorter at launch with the video and Insights hidden.
 - With Insights hidden at launch, the line about talks and workshops is hidden with it.
 - Between 1,024 and 1,311 px the header shows Client Portal, the button and Menu, not the full menu.
