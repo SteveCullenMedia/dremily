@@ -197,6 +197,8 @@ The fitted constants (letter positions, sizes, tracking, sprig curves) are at th
 
 ## Open questions for the client
 
+**Client decisions, 9 December 2026:** the browser-tab icon is option A, the leaf sprig (cream on deep green, the existing `favicon.svg`). The one-line horizontal logo is approved. Jost is approved for body text. The terracotta accent is approved in small amounts, for warmth: one or two touches per page, never on green, never as a large area. Questions 5, 6 and 7 below are closed.
+
 Answered so far (relayed by the lead session): the descriptor "Psychological Evaluations • Therapy" is confirmed; Jost is accepted for body text for now; no original files, Pantone or CMYK values exist; the web values are the brand colours going forward. Still open:
 
 1. **Do original design files or font names exist?** If the signs were set in named fonts, or a designer has vector files, those should replace these matches, especially for the sans (Jost and Outfit are nearly tied) and for the Y and R of the wordmark.

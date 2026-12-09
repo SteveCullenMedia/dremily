@@ -47,7 +47,8 @@ Everything the page loads must be inside its own folder and referenced by relati
 - The brand is square-cornered. Keep corners square or nearly so.
 - Small sage text uses `sage-700`, never `sage-500`; the contrast table is in `brand/contrast.json`.
 - The descriptor line reads "Psychological Evaluations • Therapy", as on the signs.
-- The terracotta accent (`clay-600`, `clay-100`) is not approved by the client. A and B do not use it. C may use it sparingly as a visible option and must say so in its README.
+- The terracotta accent (`clay-600`, `clay-100`) is approved by the client in small amounts, for warmth. Any concept may use one or two touches per page (a thin rule, a small label, a link hover). Never on green, where it fails contrast, and never as a large area. The palette stays cream, sage and deep green.
+- The browser-tab icon is the leaf sprig, cream on deep green (`brand/icons/favicon.svg`).
 - The marketing name is "Dr. Emily". The legal name "Dr. Emily Wojniak-Heselton, LLC" appears only in the footer.
 - The client's reference sites are analysed in `reference/inspiration/README.md`. The person is the brand: portrait-led, first-person, her name as the wordmark. The palette stays soft and muted in all three directions.
 
