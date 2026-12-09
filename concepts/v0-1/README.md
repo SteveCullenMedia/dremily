@@ -83,3 +83,13 @@ Built as the lead described, in `concepts/v0-1/` only.
 - **Also adjusted:** the section headings that stay in view while their content scrolls now stop below the compact header instead of under it.
 
 Done differently: the menu still collapses behind the "Menu" button below 1,360 px, as before, so between 768 and 1,359 px the compact header shows the logo and the Menu button, not the full row of items and the consultation button (they do not fit at those widths). The six screenshots are unchanged because the header looks the same at the top of the page.
+
+## Addendum: header widths
+
+REPORT: v0.1 header widths
+
+- **Breakpoint: 1,100 px** (68.75rem). From 1,100 px up the full row of menu items and the consultation button stay in the header, in both the full and compact states. Between 1,100 and 1,359 px the row is set slightly tighter (smaller logo, closer spacing, type at about 11 to 12 px). The button reads "Free consultation" from 1,100 to 1,279 px and "Free 15-minute consultation" from 1,280 px.
+- **768 to 1,099 px:** the menu is behind "Menu", and a "Free consultation" button sits beside it in the header in both states.
+- **Under 768 px:** unchanged (logo and "Menu"; the consultation button is in the bottom bar).
+- **Review switch on:** the four extra menu items need the room, so the menu collapses below 1,360 px as before, with the "Free consultation" button beside "Menu".
+- **Measured** at 1,100, 1,152, 1,280, 1,366 and 1,440 (plus 1,099, 1,024, 768 and 390), both header states, review switch off and on: nothing wraps, no items overlap, nothing leaves the bar, the gap between the logo and the first item is never under 24 px (52 px at 1,100), and there is no horizontal scroll.
