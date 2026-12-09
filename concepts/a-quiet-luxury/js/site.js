@@ -35,8 +35,10 @@
     closeMenu();
     if (r.target) {
       if (changed || initial) r.target.scrollIntoView();
-    } else if (!initial || !hash) {
-      if (!initial) window.scrollTo(0, 0);
+    } else {
+      /* a view always opens at the very top, preview bar included */
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (initial) window.addEventListener('load', function () { window.scrollTo({ top: 0, behavior: 'instant' }); });
     }
     if (changed && !initial && !r.target) {
       var h1 = $('h1', views[r.view]);
@@ -53,6 +55,7 @@
       var on = toggle.getAttribute('aria-pressed') !== 'true';
       toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
       root.classList.toggle('show-tbc', on);
+      observeReveals();
     });
   }
 
