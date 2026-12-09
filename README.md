@@ -1,7 +1,14 @@
 # dremily
 
-New website for Dr. Emily Wojniak-Heselton, PhD (www.dremilywh.com).
+New website for Dr. Emily (Emily Wojniak-Heselton, PhD), www.dremilywh.com.
 
-- `reference/current-site/` – snapshot of the existing SimplePractice site and the documents to carry over
-- `docs/research/` – market, platform and SEO/compliance research reports
-- `docs/` – design brief and workplan (the client-facing copy lives in a shared Claude doc)
+| Path | Contents |
+| --- | --- |
+| `docs/project-brief.md` | Market analysis, design brief, private-pay copy, design directions, SimplePractice and hosting plan, workplan, open questions |
+| `docs/research/` | Full research reports: competitors, SimplePractice and hosting, SEO, compliance and content |
+| `reference/brand/` | Brand artwork as supplied by the client (signage images) |
+| `reference/current-site/` | Snapshot of the existing SimplePractice site, including the Notice of Privacy Practices PDF |
+| `reference/inspiration/` | Sites the client likes, with analysis |
+| `reference/photos-interim/` | Interim office and building photos, to be replaced by professional photography |
+
+Work happens in one session per task, each on its own `claude/<task>` branch, merged into the lead branch after review.
