@@ -104,7 +104,7 @@
   }
   function queueHeader() { if (!headTick) { headTick = true; requestAnimationFrame(updateHeader); } }
   window.addEventListener('scroll', queueHeader, { passive: true });
-  window.addEventListener('resize', function () { if (wideHeader.matches && nav && nav.classList.contains('is-open') && window.innerWidth >= 1360) closeMenu(); queueHeader(); });
+  window.addEventListener('resize', function () { if (nav && nav.classList.contains('is-open') && menuBtn && getComputedStyle(menuBtn).display === 'none') closeMenu(); queueHeader(); });
   updateHeader();
 
   /* ---- 5. Contact bar: steps aside while the two contact buttons are on screen */

@@ -173,12 +173,28 @@ html.menu-open { overflow: hidden; }
 .nav__list :is(a, button):hover, .nav__portal:hover, .nav__list [aria-current] { background-size: 100% 2px; }
 .nav__util { display: flex; align-items: center; gap: 1.25rem; }
 .nav__cta { white-space: nowrap; }
+/* 1,100 to 1,359 px: the full row stays, set a little tighter, and the button uses its short label */
+.nav__cta-short, .header__cta { display: none; }
+@media (min-width: 68.75rem) and (max-width: 84.99rem) {
+  html:not(.show-tbc) .header__logo img { height: 3.1rem; }
+  html:not(.show-tbc) .header__logo { margin-left: -.75rem; }
+  html:not(.show-tbc) .nav { gap: clamp(.5rem, 1.2vw, 1.1rem); }
+  html:not(.show-tbc) .nav__list { gap: 0; }
+  html:not(.show-tbc) .nav__util { gap: clamp(.6rem, 1.2vw, 1.1rem); }
+  html:not(.show-tbc) .nav__list :is(a, button), html:not(.show-tbc) .nav__portal { font-size: clamp(.6875rem, .95vw, .75rem); letter-spacing: .09em; padding-inline: clamp(.28rem, .55vw, .4rem); }
+  html:not(.show-tbc) .nav__cta { font-size: .9375rem; padding-inline: .9rem; }
+  .show-tbc .header__cta { display: inline-flex; }
+}
+@media (min-width: 68.75rem) and (max-width: 79.99rem) { html:not(.show-tbc) .nav__cta-full { display: none; } html:not(.show-tbc) .nav__cta-short { display: inline; } }
+/* 768 px up to the point where the menu collapses: the consultation button stays beside "Menu" */
+@media (min-width: 48rem) and (max-width: 68.74rem) { .header__cta { display: inline-flex; } }
+.header__cta { margin-left: auto; white-space: nowrap; }
 @media (min-width: 85rem) and (max-width: 95rem) { .header__logo img { height: 3.4rem; } .nav { gap: 1rem; } .nav__list { gap: .1rem; } .nav__list :is(a, button), .nav__portal { font-size: .75rem; letter-spacing: .11em; } .nav__cta { font-size: .9375rem; padding-inline: .9rem; } }
 .nav__portal { color: var(--sage-200); }
 .nav__extras { display: none; }
 @media (min-width: 85rem) { .show-tbc .nav { gap: .9rem; } .show-tbc .nav__list { gap: 0; } .show-tbc .nav__list :is(a, button), .show-tbc .nav__portal { font-size: .6875rem; letter-spacing: .08em; padding-inline: .3rem; } .show-tbc .nav__cta { font-size: .875rem; padding-inline: .7rem; } .show-tbc .header__logo img { height: 3.2rem; } }
 
-@media (max-width: 84.99rem) {
+@media (max-width: 68.74rem) {
   .header__menu { display: inline-flex; align-items: center; }
   .nav { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - var(--hh) - var(--bar-h)); max-height: calc(100dvh - var(--hh) - var(--bar-h)); overflow-y: auto; overscroll-behavior: contain; background: var(--green-800); flex-direction: column; align-items: stretch; gap: 1.5rem; padding: 1.25rem var(--gut) 2rem; border-top: 1px solid rgba(254, 252, 243, .25); }
   .js .nav:not(.is-open) { display: none; }
@@ -191,6 +207,19 @@ html.menu-open { overflow: hidden; }
   .nav__portal { background-image: none; text-decoration: underline; text-underline-offset: .3em; font-size: .9375rem; }
   .nav__extras { display: block; font-size: 1.0625rem; }
   .nav__extras a { display: inline-block; padding-block: .65rem; }
+}
+/* with the review switch on, the four extra menu items need the room, so the menu collapses at 85rem as before */
+@media (min-width: 68.75rem) and (max-width: 84.99rem) {
+  .show-tbc .header__menu { display: inline-flex; align-items: center; }
+  .show-tbc .nav { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - var(--hh) - var(--bar-h)); max-height: calc(100dvh - var(--hh) - var(--bar-h)); overflow-y: auto; overscroll-behavior: contain; background: var(--green-800); flex-direction: column; align-items: stretch; gap: 1.5rem; padding: 1.25rem var(--gut) 2rem; border-top: 1px solid rgba(254, 252, 243, .25); }
+  .js.show-tbc .nav:not(.is-open) { display: none; }
+  .show-tbc .nav__list { flex-direction: column; gap: 0; }
+  .show-tbc .nav__list li { border-bottom: 1px solid rgba(254, 252, 243, .2); }
+  .show-tbc .nav__list :is(a, .show-tbc button) { width: 100%; min-height: 3.25rem; font-size: .9375rem; background-image: none; }
+  .show-tbc .nav__util { flex-direction: column; align-items: stretch; gap: 1rem; }
+  .show-tbc .nav__portal { background-image: none; text-decoration: underline; text-underline-offset: .3em; font-size: .9375rem; }
+  .show-tbc .nav__extras { display: block; font-size: 1.0625rem; }
+  .show-tbc .nav__extras a { display: inline-block; padding-block: .65rem; }
 }
 
 /* ---------- hero ----------------------------------------------------------- */
