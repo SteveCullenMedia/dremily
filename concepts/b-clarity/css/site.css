@@ -12,6 +12,7 @@
   --sage-200: #C8D6C4; --sage-100: #DFE8DC; --sage-50: #ECF2EB;
   --cream-100: #FEFCF3; --cream-200: #F6F4E8; --cream-300: #EDEADB; --cream-400: #DFDBC9;
   --ink: #192217; --stone-700: #46493D; --stone-600: #595D50;
+  --clay-600: #9A5328;        /* [optional, approved "a little, for warmth"] used only for the "Sample" tag on cream and sage-tint */
   --mark: #E2BD45; /* [B] preview-only marker for "items to confirm"; not a site colour */
 
   --font-display: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -422,7 +423,7 @@ a:hover > .i, button:hover > .i { transform: translateX(5px); }
 .fee__t { font-size: clamp(1.9rem, 2.9vw, 2.7rem); line-height: 1.04; }
 .fee__for { margin-top: .9rem; color: var(--stone-700); max-width: 30rem; }
 .fee__main { container-type: inline-size; }
-.fee__tag { display: inline-block; vertical-align: middle; border: 1.5px solid currentColor; padding: .12rem .5rem .1rem; font-size: .6875rem; line-height: 1.4; letter-spacing: .18em; color: var(--lab); font-family: var(--font-sans); font-weight: 600; }
+.fee__tag { display: inline-block; vertical-align: middle; border: 1.5px solid currentColor; padding: .12rem .5rem .1rem; font-size: .6875rem; line-height: 1.4; letter-spacing: .18em; color: var(--clay-600); font-family: var(--font-sans); font-weight: 600; }
 .fee__range { font-family: var(--font-display); font-weight: var(--display-weight); font-variant-numeric: lining-nums; font-size: min(14.4cqw, 8.25rem); line-height: .92; letter-spacing: -0.035em; color: var(--green-700); white-space: nowrap; }
 .fee__range .fee__tag { display: table; margin-bottom: .9rem; letter-spacing: .18em; }
 .fee__to { font-style: italic; font-weight: 500; font-size: .42em; letter-spacing: 0; color: var(--sage-700); margin-inline: .1em; vertical-align: .32em; }

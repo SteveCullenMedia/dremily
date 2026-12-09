@@ -81,7 +81,8 @@ Other placeholders: all fee figures, and the two interim office photos (`img/off
 - **Sage-500 as a full band,** once, behind the moving word band (cream text there is display size only).
 - **Marker yellow `#E2BD45`** for the "items to confirm" highlight. It is a review tool and not a site colour.
 - **Sign plaque:** the door sign rebuilt as a tall cream panel for the hero slot.
-- No terracotta. No rounded corners.
+- **Terracotta, once:** the client approved the accent "a little, for warmth". It is used for one thing only, the small "Sample" tags on the Fees page, which sit on cream and sage tint (clay-600 on cream-100 5.61, cream-200 5.22, sage-100 4.58). It is not used on Home, where every candidate spot sits on deep green or added nothing.
+- No rounded corners.
 
 ## Contrast
 
