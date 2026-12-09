@@ -66,3 +66,20 @@ Kept. Seven small line icons in one 1.5 px stroke, sage, beside each stage name.
 ## Screenshots
 
 `screenshots/`, default view, JPEG, each under 1.5 MB: `hero-desktop.jpg`, `hero-mobile.jpg` (first screen at 2×), and full pages `home-desktop.jpg`, `fees-desktop.jpg`, `home-mobile.jpg`, `fees-mobile.jpg` at 1,440 and 390 px wide, captured with reduced motion and scaled to fit the size limit.
+
+## Addendum: persistent header
+
+REPORT: v0.1 header
+
+Built as the lead described, in `concepts/v0-1/` only.
+
+- **768 px and up:** the header stays at the top edge for the whole page. After about 200 px it becomes compact: 62 px high, the logo at 48 px, the same menu items and consultation button, a darker solid green and a hairline plus soft shadow. The change takes 0.3 s. It sits below the preview bar at the top of the page and takes the top edge once the preview bar has scrolled away.
+- **Under 768 px:** the header slides away on the way down and returns as soon as the visitor scrolls up (10 px threshold). It is always shown near the top of the page, while the menu is open, and while keyboard focus is inside it. The bottom bar is unchanged.
+- **No jump:** the header is a fixed-height sticky shell that keeps its full height in the page flow; only the visible bar inside it shrinks. Measured: the position of the next section is identical before and after the switch at all four widths.
+- **Links land below it:** `scroll-padding-top` is the compact height plus a margin, so in-page links, the selection cards and "See this fee card" stop about 20 px under the header.
+- **Focus not obscured:** tabbing through both views at 1440, 1024, 768 and 390 never leaves a focused control under the header or the bottom bar.
+- **Open menu:** the page behind does not scroll; the menu scrolls inside itself if it is taller than the screen and stops above the bottom bar.
+- **Reduced motion:** the states switch with no slide.
+- **Also adjusted:** the section headings that stay in view while their content scrolls now stop below the compact header instead of under it.
+
+Done differently: the menu still collapses behind the "Menu" button below 1,360 px, as before, so between 768 and 1,359 px the compact header shows the logo and the Menu button, not the full row of items and the consultation button (they do not fit at those widths). The six screenshots are unchanged because the header looks the same at the top of the page.

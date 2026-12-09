@@ -26,13 +26,15 @@
   --W: min(100vw - 2 * var(--gut), 82.5rem);
   --frame: clamp(6px, 0.7vw, 10px);   /* [brand] the sign's thick frame, scaled for screen */
   --bar-h: 4.25rem;
+  --hh: 5.25rem;              /* header height at the top of the page */
+  --hc: 3.9rem;               /* compact header height once the page has scrolled (48rem and up) */
   --lift: 0 1.4rem 2.6rem -1.1rem rgba(27, 44, 21, .42), 0 .2rem .5rem rgba(27, 44, 21, .1);   /* [B1] soft shadow under framed photos and cards */
   --ease: cubic-bezier(.2, .7, .2, 1);
   --small: 1.0625rem;         /* small print: 17 px on desktop, 16 px on phone */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; scroll-padding-bottom: calc(var(--bar-h) + 1.5rem); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--hc) + 1.25rem); scroll-padding-bottom: calc(var(--bar-h) + 1.5rem); }
 body { margin: 0; font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.6; color: var(--ink); background: var(--cream-100); overflow-x: clip; }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
@@ -145,8 +147,23 @@ a:hover > .i, button:hover > .i { transform: translateX(5px); }
 .show-tbc :is(.band--cream, .band--cream-alt, .band--sage, .band--sage-tint) .cta--primary .tbc { background: rgba(226, 189, 69, .16); outline-color: var(--mark); }
 
 /* ---------- header --------------------------------------------------------- */
-.header { background: var(--green-700); color: var(--cream-100); --focus: var(--cream-100); position: relative; z-index: 20; }
-.header__in { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 5.25rem; }
+/* The header stays reachable for the whole page.
+   .header is a fixed-height sticky shell that reserves the full header height in the flow, so nothing
+   jumps; .header__bar inside it is what is seen, and it shrinks to the compact height after about 200px.
+   Under 48rem the shell slides away on scroll down and back on scroll up (js/site.js sets the classes). */
+.header { position: sticky; top: 0; z-index: 30; height: var(--hh); color: var(--cream-100); --focus: var(--cream-100); pointer-events: none; transition: transform .35s var(--ease), visibility .35s; }
+.header__bar { position: relative; height: var(--hh); background: var(--green-700); pointer-events: auto; transition: height .3s var(--ease), background-color .3s, box-shadow .3s; }
+.header__in { height: 100%; }
+.header__logo img { transition: height .3s var(--ease); }
+.header.is-compact .header__bar { height: var(--hc); background: var(--green-800); box-shadow: 0 1px 0 rgba(254, 252, 243, .16), 0 .9rem 1.6rem -1rem rgba(10, 18, 8, .65); }
+.header.is-compact .header__logo img { height: 3rem; }
+.header.is-hidden { transform: translateY(-105%); visibility: hidden; }
+.header:focus-within { transform: none; visibility: visible; }
+html:not(.js) .header { position: static; height: auto; }
+html:not(.js) .header__bar { height: auto; }
+html.menu-open { overflow: hidden; }
+@media (max-width: 47.99rem) { html { scroll-padding-top: calc(var(--hh) + .75rem); } }
+.header__in { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .header__logo { display: block; margin-left: -1rem; flex: none; }
 .header__logo img { height: 4rem; width: auto; }
 .header__menu { display: none; min-height: 2.75rem; padding: 0 1.1rem; border: 2px solid var(--cream-100); font-weight: 500; font-size: .875rem; letter-spacing: var(--label-tracking); text-transform: uppercase; }
@@ -163,9 +180,9 @@ a:hover > .i, button:hover > .i { transform: translateX(5px); }
 
 @media (max-width: 84.99rem) {
   .header__menu { display: inline-flex; align-items: center; }
-  .nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--green-800); flex-direction: column; align-items: stretch; gap: 1.5rem; padding: 1.25rem var(--gut) 2rem; border-top: 1px solid rgba(254, 252, 243, .25); }
+  .nav { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - var(--hh) - var(--bar-h)); max-height: calc(100dvh - var(--hh) - var(--bar-h)); overflow-y: auto; overscroll-behavior: contain; background: var(--green-800); flex-direction: column; align-items: stretch; gap: 1.5rem; padding: 1.25rem var(--gut) 2rem; border-top: 1px solid rgba(254, 252, 243, .25); }
   .js .nav:not(.is-open) { display: none; }
-  html:not(.js) .nav { position: static; }
+  html:not(.js) .nav { position: static; max-height: none; }
   html:not(.js) .header__in { flex-wrap: wrap; }
   .nav__list { flex-direction: column; gap: 0; }
   .nav__list li { border-bottom: 1px solid rgba(254, 252, 243, .2); }
@@ -304,7 +321,7 @@ a:hover > .i, button:hover > .i { transform: translateX(5px); }
 .split { display: grid; gap: 2.5rem; }
 @media (min-width: 60rem) {
   .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(3rem, 6vw, 6.5rem); align-items: start; }
-  .split__aside { position: sticky; top: 2.5rem; }
+  .split__aside { position: sticky; top: calc(var(--hc) + 1.75rem); }
   .split--rev { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
@@ -672,7 +689,7 @@ html:not(.js) .thread::before { content: ""; position: absolute; left: var(--rai
 
 /* fee cards (C's cards, in B's language: thick top rule, big lining numerals, range bar) */
 .feegrid { display: grid; gap: 1.5rem; }
-.fee { position: relative; background: var(--cream-200); border-top: var(--frame) solid var(--green-700); padding: clamp(1.4rem, 2.6vw, 2.25rem); scroll-margin-top: 1.5rem; transition: background-color .4s, box-shadow .4s; }
+.fee { position: relative; background: var(--cream-200); border-top: var(--frame) solid var(--green-700); padding: clamp(1.4rem, 2.6vw, 2.25rem); transition: background-color .4s, box-shadow .4s; }
 .fee:focus { outline: none; }
 .fee.is-match { background: var(--sage-100); box-shadow: var(--lift), inset 0 0 0 2px var(--green-700); }
 .fee__top { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.1rem; }
@@ -836,7 +853,8 @@ html:not(.js) .thread::before { content: ""; position: absolute; left: var(--rai
   .hero__links { flex-direction: column; }
 }
 @media (max-width: 30rem) {
-  .header__in { min-height: 4.25rem; gap: .75rem; }
+  :root { --hh: 4.25rem; }
+  .header__in { gap: .75rem; }
   .header__logo { margin-left: -.8rem; }
   .header__logo img { height: 3.25rem; }
   .header__menu { padding-inline: .85rem; }
