@@ -42,6 +42,12 @@ Everything the page loads must be inside its own folder and referenced by relati
 
 - The logo, typefaces and colours in `brand/` are not to be changed. You may add to them (a tint, an accent, a secondary motif) where it makes the direction stronger, and say what you added in your README.
 - Copy the token values into your `css/site.css` as custom properties; do not link to `../../brand/`.
+- Copy the four woff2 files from `brand/fonts/` into your `fonts/` folder. Use the supplied Jost file; other builds of Jost drop the single-storey "a" that the signs use.
+- Copy the logo SVGs you use into your `img/` folder. They carry their own clear space, so allow for that padding when aligning the logo in a header.
+- The brand is square-cornered. Keep corners square or nearly so.
+- Small sage text uses `sage-700`, never `sage-500`; the contrast table is in `brand/contrast.json`.
+- The descriptor line reads "Psychological Evaluations • Therapy", as on the signs.
+- The terracotta accent (`clay-600`, `clay-100`) is not approved by the client. A and B do not use it. C may use it sparingly as a visible option and must say so in its README.
 - The marketing name is "Dr. Emily". The legal name "Dr. Emily Wojniak-Heselton, LLC" appears only in the footer.
 - The client's reference sites are analysed in `reference/inspiration/README.md`. The person is the brand: portrait-led, first-person, her name as the wordmark. The palette stays soft and muted in all three directions.
 
