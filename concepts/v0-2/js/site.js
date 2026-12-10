@@ -313,7 +313,13 @@
       obs.disconnect(); box.classList.add('is-in'); layout();
       tStart = performance.now(); start();
     }, { threshold: 0.55 }).observe(tangle);
-    new IntersectionObserver(function (en) { if (en[0].isIntersecting) { layout(); start(); } else running = false; }, { rootMargin: '10% 0px' }).observe(box);
+    new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) { running = false; return; }
+      /* arriving from below or by a jump, with the tangle already above the screen:
+         skip its drawing-in so the line, the sprig and its label are not left waiting for it */
+      if (!tStart && tangle.getBoundingClientRect().bottom < 0) { box.classList.add('is-in'); tp = 1; armed = true; tStart = performance.now() - 1900; }
+      layout(); start();
+    }, { rootMargin: '10% 0px' }).observe(box);
   })();
 
   /* ---- 9. Fee estimator (fees.md section 13), ported from concept C ------------- */

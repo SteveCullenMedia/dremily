@@ -49,3 +49,9 @@ Two things, both removed by the single path. The line's start was snapped to a w
 ## Checked
 
 All earlier checks still pass: no console errors, no horizontal scroll from 360 to 1,600 px, 256 estimator combinations by keyboard, "Dr. Emily" naming, the word searches, every mark has a note in its own section, and the header at all widths in both states. Plus the specific checks named in points 1, 2, 4, 5, 6, 7 and 8. The six screenshots in `screenshots/` are refreshed.
+
+## Coordinator review (after the build)
+
+- Checked all eight points at 1,024, 1,280, 1,440 and 390 px, plus width sweeps: the headline "g" clears the portrait from 768 to 2,400 px (smallest gap 9 px); no estimator option changes size when selected from 700 to 2,200 px (version 0.1 did at 820 to 830, 1,090 to 1,100 and from 1,470 px up); both process-line joins meet at all four widths.
+- One fix made in review, in `js/site.js`: a visitor who arrives in the process section from below or by a menu jump, with the tangle already above the screen, now gets the line, the sprig and "A clear path forward" at once. Before, they stayed hidden until the tangle had been scrolled into view.
+- Left as built: the desktop bottom bar keeps "Request a free 15-minute consultation / By phone, video or in person". The compact "Meet with Dr. Emily" pair is used everywhere else.
