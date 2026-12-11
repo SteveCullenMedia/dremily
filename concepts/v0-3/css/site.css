@@ -402,14 +402,22 @@ html.menu-open { overflow: hidden; }
 .framed-photo--inv .framed-photo__f::before { border-color: var(--cream-100); }
 .framed-photo--inv img { box-shadow: 0 1.6rem 3rem -1rem rgba(10, 18, 8, .6); filter: none; }
 .framed-photo--inv figcaption { color: var(--sage-200); }
-/* two photos side by side at the same height: a 3:2 landscape and a 2:3 portrait (v0.3) */
-.photo-pair { display: grid; gap: clamp(2rem, 3.5vw, 2.75rem) clamp(.75rem, 1.6vw, 1.5rem); margin-top: clamp(2.75rem, 5vw, 4rem); }
-.photo-pair .framed-photo { margin-top: 0; }
-.photo-pair__b img { aspect-ratio: 4 / 5; object-position: 50% 60%; }
+/* the three rooms in one row at the same height: 3:2, 2:3, 3:2 (v0.3) */
+.photo-trio { --off: clamp(.9rem, 1.6vw, 1.4rem); display: grid; gap: clamp(2rem, 3.5vw, 2.75rem) calc(var(--off) + clamp(.75rem, 1.6vw, 1.5rem)); margin-top: clamp(2.75rem, 5vw, 4rem); padding-right: var(--off); }
+.photo-trio .framed-photo { margin-top: 0; margin-right: 0; }
+.photo-trio__b img { aspect-ratio: 4 / 5; object-position: 50% 60%; }
+.photo-trio__c img { object-position: 50% 50%; }
 @media (min-width: 40rem) {
-  .photo-pair { grid-template-columns: minmax(0, 9fr) minmax(0, 4fr); align-items: start; }
-  .photo-pair__a img { object-position: 50% 50%; }
-  .photo-pair__b img { aspect-ratio: 2 / 3; object-position: 50% 50%; }
+  .photo-trio { grid-template-columns: minmax(0, 9fr) minmax(0, 4fr); align-items: start; }
+  .photo-trio__a img { object-position: 50% 50%; }
+  .photo-trio__b img { aspect-ratio: 2 / 3; object-position: 50% 50%; }
+  .photo-trio__c { grid-column: 1 / -1; }
+  .photo-trio__c img { aspect-ratio: 2 / 1; object-position: 50% 58%; }
+}
+@media (min-width: 64rem) {
+  .photo-trio { grid-template-columns: minmax(0, 9fr) minmax(0, 4fr) minmax(0, 9fr); }
+  .photo-trio__c { grid-column: auto; }
+  .photo-trio__c img { aspect-ratio: 3 / 2; object-position: 50% 50%; }
 }
 
 /* ---------- process -------------------------------------------------------- */
