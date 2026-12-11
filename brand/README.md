@@ -59,7 +59,7 @@ All logos are outlined SVG in `logo/`, built by `tools/build_logos.py`. They do 
 | `logo-wordmark.svg` | Wordmark and rule–sprig–rule, as in the current site header | brand |
 | `logo-horizontal.svg` | Sprig beside "DR. EMILY" on one line, for compact headers | addition (new arrangement of brand parts) |
 | `mark-sprig.svg` | Sprig alone | brand |
-| `sign-office-door.svg` | Full framed door sign including the web address; used for the fidelity check | brand |
+| `sign-office-door.svg` | Full framed door sign including the web address; used for the fidelity check. Since 11 December 2026 it carries the new address, dremilypsych.com, so it differs from the photographed sign (dremilywh.com) in that line. `compare/` still shows the original check. | brand |
 
 Variants of each logo: no suffix (deep green text, sage sprig and rules, as supplied), `-cream` (cream text with sage-300 sprig and rules, for deep green backgrounds), `-mono-green`, `-mono-cream`, and `-mono` (`currentColor`, for inlining). The sprig comes as sage, `-deep`, `-cream` and `-mono`.
 

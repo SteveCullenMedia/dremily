@@ -14,7 +14,7 @@
 
 Dr. Emily Wojniak-Heselton, LLC
 6055 Tain Dr., Suites 205-206, Dublin, OH 43017
-dremilywh.com · emily@dremilywh.com
+dremilypsych.com · emily@dremilywh.com
 
 **EFFECTIVE DATE OF THIS NOTICE:** This notice went into effect on 6/11/2025.
 

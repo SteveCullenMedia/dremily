@@ -1,6 +1,6 @@
 # dremily
 
-New website for Dr. Emily (Emily Wojniak-Heselton, PhD), www.dremilywh.com.
+New website for Dr. Emily (Emily Wojniak-Heselton, PhD), www.dremilypsych.com. (The current site is at www.dremilywh.com; the new address was set on 11 December 2026.)
 
 | Path | Contents |
 | --- | --- |

@@ -323,7 +323,7 @@ Moving the website off SimplePractice does not by itself lower the bill, because
 
 - The portal has its own permanent address that does not depend on the website: [emily-wojniak-heselton.clientsecure.me/sign-in](https://emily-wojniak-heselton.clientsecure.me/sign-in). The Client Portal button links there.
 - Request a 15-minute consultation links to SimplePractice's request page, set up to offer new clients only a free 15-minute consultation service. The request goes straight into SimplePractice, so no health information touches the website.
-- Old bookmarks such as www.dremilywh.com/sign-in are redirected, so existing clients notice no change.
+- The new site launches at www.dremilypsych.com. The old address, www.dremilywh.com, redirects to it, including old bookmarks such as www.dremilywh.com/sign-in, so existing clients notice no change.
 - Email Emily opens the visitor's email program, addressed to her practice mailbox, with a note not to include clinical details.
 
 ### What "fully integrated" can mean later
@@ -386,7 +386,7 @@ Nothing moves past a diamond without a decision from Emily and Steve. Time estim
 | 2. Concepts | Three design sessions, one per direction; copywriting for headline and home-page messaging; lead session for review and a side-by-side presentation page | Three clickable concepts, each a home page and one inner page, desktop and mobile, with motion, built from the supplied brand artwork | Choose one direction, or a blend | About 1 day after the brand system is ready |
 | 3. Build v0.1 | Site structure and build setup; design system and page templates; copywriting for every page; graphic design for icons, textures and image treatments; SEO for titles, structured data and redirects; SimplePractice links and consultation request | Version 0.1: the whole site on a private preview link, with draft copy and placeholders where photos, video or fees are still to come | Give feedback on v0.1 | 1 to 2 days after the direction is chosen |
 | 4. Refine | One session per review round for changes; separate checks for accessibility, mobile and browser testing, page speed, and compliance wording | Versions 0.2 to 0.9 on the same preview link, each with a short change list | Sign off v1.0 | About half a day per round; plan for 3 to 4 rounds |
-| 5. Launch v1.0 | Hosting and deployment setup; domain switch and redirects; SimplePractice plan change; post-launch checks | The live site at www.dremilywh.com, portal links verified, search engines notified, a rollback path kept for the first week | Confirm go-live date; provide hosting and domain access | 1 day, plus up to 48 hours for the domain change to spread |
+| 5. Launch v1.0 | Hosting and deployment setup; domain switch and redirects; SimplePractice plan change; post-launch checks | The live site at www.dremilypsych.com, the old www.dremilywh.com address redirecting to it, portal links verified, search engines notified, a rollback path kept for the first week | Confirm go-live date; provide hosting and domain access | 1 day, plus up to 48 hours for the domain change to spread |
 | 6. Grow | Blog, video and podcast sections switched on as content arrives; video segments placed; deeper SimplePractice integration; routine updates | New content published on request; a quarterly check of speed, search and broken links | Ongoing | As needed |
 
 ### How reviews work

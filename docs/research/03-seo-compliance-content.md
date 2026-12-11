@@ -10,7 +10,7 @@
 - **Verification tags:** [V] = primary page opened and read; [S] = secondary source or search snippet only; [U] = unverified. Pages were read through a fetch tool that sometimes summarises, so re-check any quote before publishing it verbatim.
 - **Hosts that blocked us:** hhs.gov (OCR tracking bulletin, email FAQ, model NPP), apa.org (Ethics Code HTML — quoted from an official-pamphlet scan hosted by DC Health and from the 2017 PDF), psychology.ohio.gov, cswmft.ohio.gov, psypact.gov HTML, ssa.gov. Everything depending on those is tagged.
 - **Search limits:** no paid keyword tools and no real Google rank positions, local pack, or "People also ask" boxes. "Who ranks" below means "domains that surfaced for the query"; competition levels are qualitative judgment.
-- **Assumptions:** the new site stays on `https://www.dremilywh.com`; SimplePractice remains the EHR/portal; she is a solo practitioner with no Medicare/Medicaid participation; licence types and PSYPACT status are unconfirmed (see Part B).
+- **Assumptions:** the new site launches on `https://www.dremilypsych.com` (changed on 11 December 2026; this report was written assuming it stayed on `https://www.dremilywh.com`, so the old domain now needs a site-wide 301 redirect to the new one); SimplePractice remains the EHR/portal; she is a solo practitioner with no Medicare/Medicaid participation; licence types and PSYPACT status are unconfirmed (see Part B).
 
 ## 0.1 Ten findings that change the build
 

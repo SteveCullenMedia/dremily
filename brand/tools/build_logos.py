@@ -44,7 +44,7 @@ SPRIG_ORIGIN = (630.0, 430.0)
 NAME = dict(text='Emily Wojniak-Heselton, PhD', wght=520, size=102.68, base=675.5, tracking=-0.0458, wordspace=0.053)
 # capscale: the artwork's capitals are as tall as its ascenders; Jost's are ~8 % shorter, so P, E, T are enlarged in the outlined logo only
 DESC = dict(text='Psychological Evaluations • Therapy', wght=385, size=64.5, base=790.4, tracking=0.1143, wordspace=0.016, capscale=1.08)
-URL = dict(text='dremilywh.com', wght=385, size=59.5, base=906.9, tracking=0.1079, wordspace=0.0)
+URL = dict(text='dremilypsych.com', wght=385, size=59.5, base=906.9, tracking=0.1079, wordspace=0.0)
 BULLET_D = 15.0                   # bullet diameter; centre sits 24.4 px above the descriptor baseline
 BULLET_RISE = 24.4
 FRAME = dict(x0=32.0, y0=56.9, x1=1416.0, y1=1028.1, t=24.5)
@@ -298,7 +298,7 @@ def main():
     fr = pathops.op(rect(inset, inset, 1200 - inset, 630 - inset), rect(inset + t, inset + t, 1200 - inset - t, 630 - inset - t),
                     pathops.PathOp.DIFFERENCE, fix_winding=True)
     write('icons/og-image.svg', svg((0, 0, 1200, 630), [(union(fr, T(wm), T(name), T(desc), T(url)), DEEP), (T(union(rules, sprig)), SAGE)],
-          'Dr. Emily — Emily Wojniak-Heselton, PhD. Psychological Evaluations • Therapy. dremilywh.com', bg=CREAM))
+          'Dr. Emily — Emily Wojniak-Heselton, PhD. Psychological Evaluations • Therapy. dremilypsych.com', bg=CREAM))
 
     json.dump(meta, open(os.path.join(HERE, 'logo-metrics.json'), 'w'), indent=1)
 

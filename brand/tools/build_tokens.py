@@ -54,7 +54,7 @@ TYPE_STYLES = {   # measured from the office-door sign unless marked addition
     'name': dict(family='display', weight=520, tracking='-0.046em', origin='brand', note='Name line "Emily Wojniak-Heselton, PhD". Tight tracking: use at 24 px and above.'),
     'descriptor': dict(family='sans', weight=385, tracking='0.114em', features='"ss01"', origin='brand',
                        note='"Psychological Evaluations • Therapy". ss01 = single-storey a, as in the artwork.'),
-    'url': dict(family='sans', weight=385, tracking='0.108em', features='"ss01"', origin='brand', note='dremilywh.com'),
+    'url': dict(family='sans', weight=385, tracking='0.108em', features='"ss01"', origin='brand', note='dremilypsych.com'),
     'heading': dict(family='display', weight=520, tracking='-0.02em', features='"lnum"', origin='addition', note='Page headings. Lining figures (the suite signs use them).'),
     'label': dict(family='sans', weight=500, tracking='0.16em', transform='uppercase', size='0.8125rem', origin='addition', note='Eyebrows / nav / buttons: wide-tracked capitals.'),
     'body': dict(family='body', weight=400, tracking='0', size='1.125rem', line_height=1.6, origin='addition', note='Body copy in Jost at 18 px (17 px minimum). Default double-storey a for reading.'),

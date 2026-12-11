@@ -16,7 +16,7 @@
 
 This website does not use cookies, advertising trackers, chat widgets or session recording, and it never asks for health information. The map and videos load only when you choose to open them.
 
-This page covers the website at www.dremilywh.com. How I protect health information as your psychologist is described in my [Notice of Privacy Practices](/notice-of-privacy-practices/).
+This page covers the website at www.dremilypsych.com. How I protect health information as your psychologist is described in my [Notice of Privacy Practices](/notice-of-privacy-practices/).
 
 ---
 
