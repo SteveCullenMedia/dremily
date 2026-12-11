@@ -405,7 +405,7 @@ html.menu-open { overflow: hidden; }
 /* two photos side by side at the same height: a 3:2 landscape and a 2:3 portrait (v0.3) */
 .photo-pair { display: grid; gap: clamp(2rem, 3.5vw, 2.75rem) clamp(.75rem, 1.6vw, 1.5rem); margin-top: clamp(2.75rem, 5vw, 4rem); }
 .photo-pair .framed-photo { margin-top: 0; }
-.photo-pair__b img { aspect-ratio: 4 / 5; object-position: 50% 30%; }
+.photo-pair__b img { aspect-ratio: 4 / 5; object-position: 50% 60%; }
 @media (min-width: 40rem) {
   .photo-pair { grid-template-columns: minmax(0, 9fr) minmax(0, 4fr); align-items: start; }
   .photo-pair__a img { object-position: 50% 50%; }
@@ -577,11 +577,11 @@ html:not(.js) .thread::before { content: ""; position: absolute; left: var(--rai
 .appt__h { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(1.75rem, 3.1vw, 2.75rem); line-height: 1.06; letter-spacing: var(--display-tracking); color: var(--green-700); text-wrap: balance; }
 .appt > p, .appt > button { margin: 0 !important; }
 .appt__photo { margin: 0 0 .5rem; }
-.appt__photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 30% 36%; filter: saturate(.85); }
+.appt__photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; filter: saturate(.85); }
 @media (min-width: 40rem) and (max-width: 59.99rem) {
   .appt--photo { grid-template-columns: 11rem minmax(0, 1fr); align-items: center; }
   .appt__photo { grid-row: span 3; margin: 0; }
-  .appt__photo img { aspect-ratio: 4 / 5; object-position: 50% 50%; }
+  .appt__photo img { aspect-ratio: 4 / 5; object-position: 4% 50%; }
 }
 @media (min-width: 60rem) {
   .svc { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(3rem, 6vw, 6.5rem); }
@@ -589,7 +589,7 @@ html:not(.js) .thread::before { content: ""; position: absolute; left: var(--rai
   .appt__h { grid-row: span 2; }
   .appt--photo { grid-template-columns: clamp(9rem, 15vw, 13.5rem) minmax(0, 1fr) minmax(0, 1fr); }
   .appt__photo { grid-row: span 2; margin: 0; }
-  .appt__photo img { aspect-ratio: 4 / 5; object-position: 50% 50%; }
+  .appt__photo img { aspect-ratio: 4 / 5; object-position: 4% 50%; }
 }
 
 /* private pay */
