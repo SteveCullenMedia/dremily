@@ -1,0 +1,227 @@
+/* Dr. Emily · version 0.3.1 · motion layer.
+   Loaded after site.css. Two kinds of rules:
+   1. Plain rules style the two new sections (Questions, the office walk-through) so they read
+      well with motion off, with reduced motion, and with scripts off.
+   2. Rules under html.fx switch on the motion build. js/fx.js adds .fx only when the visitor
+      has not asked for reduced motion; the "Motion effects" button in the preview bar removes it. */
+
+/* ============================================================================
+   1. New sections, at rest
+   ============================================================================ */
+
+/* ---- Questions ------------------------------------------------------------ */
+.qsc { overflow: clip; }
+.qsc__canvas, .qsc__hint { display: none; }
+.qsc__stage { width: min(100% - 2 * var(--gut), 82.5rem); margin-inline: auto; padding-block: clamp(4rem, 9vw, 8.5rem); }
+.qsc__list { margin-top: 2rem; display: grid; gap: 1rem 3rem; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(1.5rem, 2.6vw, 2.4rem); line-height: 1.15; letter-spacing: -0.015em; color: var(--sage-200); }
+@media (min-width: 48rem) { .qsc__list { grid-template-columns: 1fr 1fr; } }
+.qsc__end { margin-top: clamp(3rem, 6vw, 5rem); }
+.qsc__sprig { display: block; width: 4.6rem; height: 3.35rem; fill: var(--sage-300); }
+.qsc__h { margin-top: 1.1rem; font-size: clamp(2.6rem, 6.3vw, 5.9rem); line-height: .98; letter-spacing: -0.028em; max-width: 11.5em; }
+.qsc__h em { color: var(--sage-300); }
+.qsc__sub { margin-top: 1.4rem; font-size: clamp(1.15rem, 1.6vw, 1.45rem); color: var(--sage-100); }
+
+/* ---- The office walk-through ---------------------------------------------- */
+.tour { overflow: clip; padding-block: clamp(4rem, 9vw, 8.5rem) clamp(3rem, 6vw, 5rem); }
+.tour__hint, .tour__bar { display: none; }
+.tour__track { display: flex; align-items: flex-start; gap: clamp(1.75rem, 4.5vw, 5rem); margin-top: clamp(2rem, 4vw, 3.5rem); padding: .5rem var(--gut) 1.75rem; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
+.tour__track:focus-visible { outline: 3px solid var(--green-700); outline-offset: -3px; }
+.tour__p { --h: clamp(15rem, 46vh, 30rem); flex: none; scroll-snap-align: center; }
+.tour__f { position: relative; width: min(82vw, var(--h) * 1.5); aspect-ratio: 3 / 2; overflow: hidden; box-shadow: var(--lift); background: var(--cream-300); }
+.tour__p--tall .tour__f { width: min(58vw, var(--h) * .6667); aspect-ratio: 2 / 3; }
+@media (max-width: 47.99rem) and (orientation: portrait) {
+  .tour__f { width: min(78vw, 40vh); aspect-ratio: 4 / 5; }
+  .tour__p--tall .tour__f { width: min(64vw, 33vh); aspect-ratio: 2 / 3; }
+}
+.tour__f img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); }
+.tour__p:nth-child(3) .tour__f img { object-position: 30% 30%; }
+.tour__p figcaption { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; align-items: end; margin-top: 1.15rem; }
+.tour__n { grid-row: span 2; align-self: center; font-family: var(--font-display); font-weight: 600; font-variant-numeric: lining-nums; font-size: clamp(2.6rem, 4.2vw, 4.25rem); line-height: .85; letter-spacing: -0.03em; color: transparent; -webkit-text-stroke: 1.5px var(--sage-500); }
+.tour__t { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.4rem, 2vw, 1.95rem); line-height: 1.08; letter-spacing: -0.02em; color: var(--green-700); }
+.tour__d { color: var(--sage-700); margin-top: .3rem; }
+.tour__p--end { align-self: center; padding-right: var(--gut); }
+.tour__endb { width: min(78vw, 27rem); }
+.tour__sprig { display: block; width: 4.6rem; height: 3.35rem; fill: var(--sage-500); }
+.tour__endt { margin-top: 1rem; font-family: var(--font-display); font-weight: 600; font-size: clamp(2.5rem, 4.6vw, 4.5rem); line-height: .98; letter-spacing: -0.028em; color: var(--green-700); }
+.tour__endt em { color: var(--sage-500); }
+.tour__endb .ctas { margin-top: 1.6rem; }
+
+/* things that exist only for the motion build */
+html:not(.fx) .fx-only { display: none !important; }
+
+/* opening cover: shown from the first paint (set by the inline boot script) until fx.js takes over.
+   The animation is a safety net: if the script never runs, the cover leaves on its own. */
+html.fx-intro body::before { content: ""; position: fixed; inset: 0; z-index: 999; background: var(--green-800); animation: fx-safety .01s 6s forwards; }
+@keyframes fx-safety { to { opacity: 0; visibility: hidden; } }
+
+/* ============================================================================
+   2. Motion build
+   ============================================================================ */
+
+/* ---- 2.1 Opening sequence -------------------------------------------------- */
+.fxi { position: fixed; inset: 0; z-index: 1000; background: var(--green-800); color: var(--cream-100); display: grid; place-items: center; clip-path: inset(0 0 0 0); transition: clip-path 1s cubic-bezier(.76, 0, .24, 1); cursor: pointer; }
+.fxi canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fxi__in { position: relative; display: grid; justify-items: center; transition: transform 1s cubic-bezier(.76, 0, .24, 1), opacity .6s; }
+.fxi__word { font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 10.5vw, 8.25rem); line-height: 1; letter-spacing: .01em; white-space: nowrap; overflow: hidden; padding: .06em .04em .1em; }
+.fxi__word span { display: inline-block; transform: translateY(120%); transition: transform 1s cubic-bezier(.2, .75, .2, 1); transition-delay: calc(var(--i) * 45ms); }
+.fxi__word span.sp { width: .32em; }
+.fxi__rule { width: min(72vw, 46rem); height: clamp(3.2rem, 7vw, 5rem); display: grid; place-items: center; }
+.fxi__sprig { width: clamp(3.4rem, 7vw, 5.2rem); height: clamp(2.5rem, 5.1vw, 3.8rem); fill: var(--sage-300); padding-inline: .9rem; box-sizing: content-box; background: var(--green-800); transform: scale(0) rotate(-40deg); transform-origin: 20% 90%; transition: transform .9s cubic-bezier(.2, 1.3, .3, 1); }
+.fxi__tag { font-family: var(--font-sans); font-weight: 400; font-size: clamp(.8rem, 1.7vw, 1.2rem); letter-spacing: .14em; color: var(--sage-200); opacity: 0; transform: translateY(.6rem); transition: opacity .8s, transform .8s var(--ease); white-space: nowrap; }
+.fxi__skip { position: absolute; left: 50%; bottom: 2rem; transform: translateX(-50%); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--sage-300); opacity: .7; }
+.fxi.is-word .fxi__word span { transform: none; }
+.fxi.is-word .fxi__sprig { transform: none; }
+.fxi.is-word .fxi__tag { opacity: 1; transform: none; transition-delay: .35s; }
+.fxi.is-out { clip-path: inset(0 0 100% 0); pointer-events: none; }
+.fxi.is-out .fxi__in { transform: translateY(-9vh); opacity: 0; }
+
+/* ---- 2.2 Hero -------------------------------------------------------------- */
+html.fx .hero__l1, html.fx .hero__l2, html.fx .fhero__h1 { animation: none; }
+html.fx .hero__ph img, html.fx .hero__ph::before { animation: none; }
+.fx-field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 2s; }
+html.fx-ready .fx-field { opacity: 1; }
+
+/* letters rise out of a mask, word by word */
+.fx .fxwd { display: inline-block; white-space: nowrap; clip-path: inset(-.14em -.16em -.3em -.16em); }
+.fx .fxc { display: inline-block; transform: translateY(135%) rotate(7deg); transform-origin: 0 100%; transition: transform 1.15s cubic-bezier(.2, .75, .2, 1); transition-delay: calc(var(--i) * 26ms + var(--d, 0ms)); will-change: transform; }
+html.fx-ready .fxchars .fxc, .fx .fxchars.fx-in .fxc { transform: none; }
+.fx .hero__l2 { --d: 380ms; }
+
+/* the rest of the hero arrives in order */
+.fx .hero__eyebrow, .fx .hero__body > * { opacity: 0; transform: translateY(1.4rem); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+html.fx-ready .hero__eyebrow, html.fx-ready .hero__body > * { opacity: 1; transform: none; }
+html.fx-ready .hero__eyebrow { transition-delay: .1s; }
+html.fx-ready .hero__body > :nth-child(1) { transition-delay: .85s; }
+html.fx-ready .hero__body > :nth-child(2) { transition-delay: .97s; }
+html.fx-ready .hero__body > :nth-child(3) { transition-delay: 1.09s; }
+html.fx-ready .hero__body > :nth-child(4) { transition-delay: 1.21s; }
+html.fx-ready .hero__body > :nth-child(5) { transition-delay: 1.33s; }
+.fx .hero__portrait { perspective: 1100px; }
+.fx .hero__ph { transform-style: preserve-3d; transition: transform .5s var(--ease); will-change: transform; }
+.fx .hero__ph img { clip-path: inset(100% 0 0 0); transform: scale(1.18); transition: clip-path 1.3s cubic-bezier(.76, 0, .24, 1) .25s, transform 1.9s var(--ease) .25s; }
+.fx .hero__ph::before { opacity: 0; transform: translate(-1.2rem, -1.2rem); transition: opacity .9s .95s, transform 1.2s var(--ease) .95s; }
+html.fx-ready .hero__ph img { clip-path: inset(0 0 0 0); transform: none; }
+html.fx-ready .hero__ph::before { opacity: 1; transform: translateZ(-30px); }
+.fx .proof__list li { opacity: 0; transform: translateY(1rem); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(1.5s + var(--i, 0) * 90ms); }
+html.fx-ready .proof__list li { opacity: 1; transform: none; }
+
+/* drifting sprigs */
+.fx-leaf { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: calc(var(--s) * .726); fill: var(--sage-300); opacity: 0; pointer-events: none; animation: fx-drift var(--t) linear var(--dl) infinite; will-change: transform, opacity; }
+@keyframes fx-drift {
+  0%   { transform: translate3d(0, 0, 0) rotate(var(--r0)); opacity: 0; }
+  12%  { opacity: var(--o); }
+  50%  { transform: translate3d(calc(var(--dx) * .5), calc(var(--dy) * .55), 0) rotate(calc(var(--r0) + var(--rr) * .5)); }
+  85%  { opacity: var(--o); }
+  100% { transform: translate3d(var(--dx), var(--dy), 0) rotate(calc(var(--r0) + var(--rr))); opacity: 0; }
+}
+
+/* ---- 2.3 Headings: words rise out of a mask --------------------------------- */
+.fx .fxh .fxw { display: inline-block; clip-path: inset(-.14em -.16em -.32em -.16em); }
+.fx .fxh .fxw > span { display: inline-block; transform: translateY(140%) rotate(5deg); transform-origin: 0 100%; transition: transform 1.05s cubic-bezier(.2, .75, .2, 1); transition-delay: calc(var(--i) * 60ms); }
+.fx .fxh.fx-in .fxw > span { transform: none; }
+
+/* ---- 2.4 Lists that arrive in order ----------------------------------------- */
+.fx .four__i, .fx .svc__list li { opacity: 0; translate: 0 1.75rem; transition: opacity .85s var(--ease), translate .95s var(--ease); transition-delay: calc(var(--i, 0) * 95ms); }
+@media (min-width: 48rem) { .fx .four__i, .fx .svc__list li { translate: 2.5rem 0; } }   /* sideways only where there is room: on a phone it would widen the page */
+.fx .fx-in .four__i, .fx .fx-in.svc__list li, .fx .svc__list.fx-in li { opacity: 1; translate: 0 0; }
+/* fee figures: each amount rises into place, low figure first. The numbers themselves never change. */
+.fx .fee__range > * { display: inline-block; opacity: 0; translate: 0 .45em; transition: opacity .7s var(--ease), translate .9s var(--ease); }
+.fx .fee__range > :nth-child(2) { transition-delay: .12s; }
+.fx .fee__range > :nth-child(3) { transition-delay: .24s; }
+.fx .fee__range > :nth-child(n+4) { transition-delay: .4s; }
+.fx .fee__range.fx-in > * { opacity: 1; translate: 0 0; }
+.fx .route { transform-style: preserve-3d; will-change: transform; }
+.fx-glare { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 46%); mix-blend-mode: soft-light; }
+.route:hover .fx-glare { opacity: 1; }
+
+/* ---- 2.5 Questions scene ---------------------------------------------------- */
+.fx .qsc { height: 380vh; }
+.fx .qsc__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.fx .qsc__canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.fx .qsc__stage { position: absolute; inset: 0; width: auto; margin: 0; padding: 0; }
+.fx .qsc__eyebrow { position: absolute; left: var(--gut); top: calc(var(--hh) + 1.5rem); transition: opacity .6s; }
+.fx .qsc__list { position: absolute; inset: 0; margin: 0; display: block; font-size: clamp(1.15rem, 2.5vw, 2.5rem); color: var(--cream-100); }
+.fx .qsc__list li { position: absolute; left: 0; top: 0; max-width: 78vw; font-size: calc(var(--d, 1) * 1em); opacity: 0; will-change: transform, opacity; transform-origin: 0 50%; }
+.fx .qsc__list li.is-far { color: var(--sage-300); filter: blur(1.2px); }
+.fx .qsc__list li.is-near { text-shadow: 0 .5rem 2.2rem rgba(10, 18, 8, .55); }
+.fx .qsc__end { position: absolute; left: 0; right: 0; top: 50%; margin: 0; padding-inline: var(--gut); display: grid; justify-items: center; text-align: center; transform: translateY(-46%); }
+.fx .qsc__sprig { width: clamp(4rem, 6.4vw, 6rem); height: clamp(2.9rem, 4.65vw, 4.36rem); padding-inline: 1.1rem; box-sizing: content-box; background: var(--bg); transform: scale(0) rotate(-40deg); transform-origin: 20% 90%; transition: transform .9s cubic-bezier(.2, 1.3, .3, 1); }
+.fx .qsc__h { margin-inline: auto; margin-top: clamp(1.25rem, 3vw, 2.5rem); }
+.fx .qsc__sub { opacity: 0; transform: translateY(1rem); transition: opacity .8s .5s, transform .8s var(--ease) .5s; }
+.fx .qsc.is-end .qsc__sprig { transform: none; }
+.fx .qsc.is-end .qsc__sub { opacity: 1; transform: none; }
+.fx .qsc.is-end .qsc__eyebrow { opacity: 0; }
+.fx .qsc__hint { display: block; position: absolute; left: 50%; bottom: calc(var(--bar-h) + 1.4rem); transform: translateX(-50%); color: var(--sage-200); transition: opacity .5s; padding-bottom: 2.2rem; }
+.fx .qsc__hint::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 1.5px; height: 1.7rem; background: var(--sage-200); transform-origin: 50% 0; animation: fx-hint 1.8s cubic-bezier(.6, 0, .2, 1) infinite; }
+@keyframes fx-hint { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); transform-origin: 50% 0; } 56% { transform-origin: 50% 100%; } 100% { transform: scaleY(0); transform-origin: 50% 100%; } }
+.fx .qsc.is-late .qsc__hint { opacity: 0; }
+
+/* ---- 2.6 Office walk-through, pinned and sideways ---------------------------- */
+.fx .tour { padding-block: 0; height: calc(100vh + var(--tour-len, 250vh)); }
+.fx .tour__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; display: flex; flex-direction: column; justify-content: center; padding-top: var(--hc); padding-bottom: calc(var(--bar-h) + 2.5rem); }
+.fx .tour__head { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 2rem; }
+.fx .tour__head .label:first-child { grid-column: 1 / -1; }
+.fx .tour__head h2 { margin-top: .5rem; font-size: clamp(2.25rem, min(4.5vw, 7.5vh), 4.1rem); }
+.fx .tour__hint { display: block; padding-bottom: .5rem; padding-right: 2.6rem; position: relative; }
+.fx .tour__hint::after { content: ""; position: absolute; right: 0; top: 42%; width: 2rem; height: 1.5px; background: currentColor; transform-origin: 0 50%; animation: fx-hintx 1.8s cubic-bezier(.6, 0, .2, 1) infinite; }
+@keyframes fx-hintx { 0% { transform: scaleX(0); } 55% { transform: scaleX(1); transform-origin: 0 50%; } 56% { transform-origin: 100% 50%; } 100% { transform: scaleX(0); transform-origin: 100% 50%; } }
+.fx .tour__track { overflow: visible; width: max-content; margin-top: clamp(1.25rem, 3.5vh, 3rem); padding-bottom: 0; padding-right: 12vw; scroll-snap-type: none; will-change: transform; }
+.fx .tour__track:focus-visible { outline: none; }
+.fx .tour__p { --h: clamp(11rem, min(47vh, 100vh - 26rem), 31rem); translate: 0 calc(var(--ac, 0) * 3.5vh); rotate: calc(var(--c, 0) * 1.6deg); will-change: translate, rotate; }
+.fx .tour__f img { width: 120%; max-width: none; translate: calc(var(--px, .5) * -16.6%) 0; will-change: translate; }
+.fx .tour__p--end { rotate: none; translate: none; }
+.fx .tour__bar { display: block; position: absolute; left: var(--gut); right: var(--gut); bottom: calc(var(--bar-h) + 1.35rem); height: 2px; background: var(--cream-400); }
+.fx .tour__bar i { display: block; height: 100%; background: var(--green-700); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+@media (max-width: 47.99rem) { .fx .tour__hint { display: none; } }
+
+/* ---- 2.7 The quote lights up as it is read ----------------------------------- */
+.fx .fxq .fxw { opacity: .2; transition: opacity .35s linear; }
+.fx .fxq .fxw.is-lit { opacity: 1; }
+.fx-motes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.fx .vq { overflow: hidden; }
+.fx .vq__grid { position: relative; }
+
+/* ---- 2.8 Closing: the phone number rolls into place --------------------------- */
+.fx .fx-d { display: inline-block; height: 1.1em; line-height: 1.1; overflow: hidden; vertical-align: bottom; }
+.fx .fx-d > span { display: block; transition: transform 1.6s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i) * 70ms); }
+.fx .fx-d > span > i { display: block; height: 1.1em; font-style: normal; white-space: nowrap; }
+html:not(.fx) .fx-d { width: auto !important; }
+.fx .fx-in .fx-d > span, .fx .fx-d.fx-in > span { transform: translateY(calc(var(--n) * -1.1em)); }
+html:not(.fx) .fx-d > span > i:not(:last-child) { display: none; }
+
+/* ---- 2.9 Footer marquee ------------------------------------------------------ */
+.fx-mq { overflow: hidden; margin-bottom: clamp(2.5rem, 6vw, 5rem); padding-block: .2em; font-family: var(--font-display); font-weight: 500; font-size: clamp(3.2rem, 10vw, 10rem); line-height: 1.05; letter-spacing: -0.03em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px rgba(200, 214, 196, .5); user-select: none; }
+.fx-mq__in { display: inline-flex; will-change: transform; }
+.fx-mq__in span { display: inline-flex; align-items: center; padding-right: .35em; }
+.fx-mq__in b { font-weight: 500; font-style: italic; color: var(--sage-300); -webkit-text-stroke: 0; padding-left: .3em; }
+.fx-mq__in svg { width: .62em; height: .45em; margin-inline: .3em .05em; fill: var(--sage-400); }
+
+/* ---- 2.10 Pointer: a small frame that follows, and buttons that lean in ------- */
+.fx-cur { position: fixed; left: 0; top: 0; z-index: 990; width: 2.1rem; height: 2.1rem; margin: -1.05rem 0 0 -1.05rem; border: 1.5px solid #fff; mix-blend-mode: difference; pointer-events: none; opacity: 0; transition: opacity .3s, width .3s var(--ease), height .3s var(--ease), margin .3s var(--ease), background-color .3s; will-change: transform; }
+.fx-cur.is-on { opacity: 1; }
+.fx-cur.is-link { width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; background: rgba(255, 255, 255, .16); }
+.fx-cur.is-down { width: 1.4rem; height: 1.4rem; margin: -.7rem 0 0 -.7rem; }
+@media (hover: none), (pointer: coarse) { .fx-cur { display: none; } }
+
+.fx .cta--primary, .fx .header__cta { transition: translate .45s cubic-bezier(.2, .7, .2, 1), background-color .25s, color .25s, border-color .25s, box-shadow .25s; }
+html.fx-lock { overflow: hidden; }
+
+/* ---- 2.11 Page progress: a thread down the right edge ------------------------- */
+.fx-rail { display: none; }
+@media (min-width: 64rem) {
+  .fx-rail { display: block; position: fixed; right: 1.05rem; top: calc(var(--hc) + 1.25rem); bottom: calc(var(--bar-h) + 1.25rem); width: 2px; z-index: 28; pointer-events: none; mix-blend-mode: difference; background: rgba(255, 255, 255, .22); }
+  .fx-rail i { position: absolute; inset: 0; background: #fff; transform-origin: 50% 0; transform: scaleY(var(--p, 0)); }
+  .fx-rail svg { position: absolute; left: 50%; top: calc(var(--p, 0) * 100%); width: 1.5rem; height: 1.09rem; margin: -.2rem 0 0 -.3rem; fill: #fff; transform: rotate(118deg); transform-origin: 20% 50%; }
+}
+
+/* ---- 2.12 Moving between Home and Fees ---------------------------------------- */
+.fx-wipe { position: fixed; inset: 0; z-index: 995; background: var(--green-800); display: grid; place-items: center; transform: translateY(101%); pointer-events: none; }
+.fx-wipe svg { width: 7rem; height: 5.1rem; fill: var(--sage-300); transform: scale(.6) rotate(-20deg); opacity: 0; transition: transform .6s var(--ease), opacity .4s; }
+.fx-wipe.is-in { transform: translateY(0); transition: transform .55s cubic-bezier(.76, 0, .24, 1); }
+.fx-wipe.is-in svg { transform: none; opacity: 1; }
+.fx-wipe.is-out { transform: translateY(-101%); transition: transform .6s cubic-bezier(.76, 0, .24, 1); }
+
+/* ---- 2.13 A little texture over everything ------------------------------------ */
+.fx body::after { content: ""; position: fixed; inset: 0; z-index: 985; pointer-events: none; opacity: .055; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+@media print { .fxi, .fx-cur, .fx-rail, .fx-wipe, .fx-mq, .fx-field, .fx-leaf, .fx-motes { display: none !important; } }
