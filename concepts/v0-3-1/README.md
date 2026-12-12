@@ -6,7 +6,7 @@ Brand is unchanged: same type, colours, square corners and sprig. Existing copy 
 
 ## How it is built
 
-- `css/fx.css` and `js/fx.js` sit on top of the version 0.3 files. Everything in them applies only when the page has the class `fx`.
+- `css/fx.css` and `js/fx.js` sit on top of the version 0.3 files. Everything in them applies only when the page has the class `fx`. `js/fx-boot.js` is a few lines loaded in the head so the opening sequence starts without a flash of the page.
 - **"Motion effects" switch** in the preview bar turns the whole layer off and on, live. With it off, the page is version 0.3 plus the two new sections in a plain layout.
 - **Reduced motion**: if the visitor's device asks for reduced motion, the layer never starts. No opening sequence, no pinned scenes; the switch is shown as off.
 - No libraries and no remote files. Canvas 2D for the line work; CSS for the rest.

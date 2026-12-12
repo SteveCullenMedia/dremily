@@ -9,15 +9,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/fx.css">
-<script>
-/* Motion layer boot: runs before first paint so the opening sequence has no flash.
-   Skipped for visitors who ask for reduced motion; nothing is stored. */
-(function () {
-  var r = document.documentElement, h = location.hash;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  if (!h || h === '#home' || h === '#') r.classList.add('fx-intro');
-})();
-</script>
+<script src="js/fx-boot.js"></script>
 </head>
 <body>
 
