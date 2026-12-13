@@ -139,6 +139,28 @@
   $$('.four, .svc__list, .closing__tel, .fee__range, [data-fx-stagger], [data-fx-reel]').forEach(function (e) { inIO.observe(e); });
   win.addEventListener('beforeprint', function () { $$('.fxh, .four, .svc__list, .closing__tel, [data-fx-stagger], [data-fx-reel]').forEach(function (e) { e.classList.add('fx-in'); }); root.classList.add('fx-ready'); });
 
+  /* Get started: one line comes down from the heading and becomes two, one for each route.
+     Drawn in the section's own pixel space, so it is measured again whenever the layout changes. */
+  $$('.gs__fork').forEach(function (svg) {
+    var sec = svg.closest('.gs'), ways = $$('.gs__way', sec); if (ways.length < 2) return;
+    var mk = function (tag) { var n = doc.createElementNS(SVGNS, tag); svg.appendChild(n); return n; };
+    var paths = ways.map(function () { var p = mk('path'); p.setAttribute('pathLength', '1'); return p; });
+    var top = mk('circle'), dots = ways.map(function () { return mk('circle'); });
+    [top].concat(dots).forEach(function (c) { c.setAttribute('r', '5'); });
+    kit.onLayout(function () {
+      var r = svg.getBoundingClientRect(); if (!r.width || !r.height) return;
+      var W = r.width, H = r.height, c = W / 2;
+      svg.setAttribute('viewBox', '0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1));
+      top.setAttribute('cx', c.toFixed(1)); top.setAttribute('cy', '5');
+      ways.forEach(function (w, i) {
+        var x = w.offsetLeft - ways[0].offsetLeft + w.offsetWidth / 2;
+        paths[i].setAttribute('d', 'M' + c.toFixed(1) + ' 5V' + (H * .2).toFixed(1) + 'C' + c.toFixed(1) + ' ' + (H * .68).toFixed(1) + ' ' + x.toFixed(1) + ' ' + (H * .34).toFixed(1) + ' ' + x.toFixed(1) + ' ' + (H - 6).toFixed(1));
+        dots[i].setAttribute('cx', x.toFixed(1)); dots[i].setAttribute('cy', (H - 6).toFixed(1));
+      });
+    });
+    inIO.observe(svg);
+  });
+
   /* ---- 3. Thread field: a canvas of fine lines ------------------------------------
      hero: a skein at the left that settles into level, parallel lines toward the right, and
      calms wherever the pointer rests. closing: level lines that draw together into one path. */

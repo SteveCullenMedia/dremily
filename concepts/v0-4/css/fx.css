@@ -224,6 +224,27 @@ html.fx-lock { overflow: hidden; }
 /* ---- 2.13 A little texture over everything ------------------------------------ */
 .fx body::after { content: ""; position: fixed; inset: 0; z-index: 985; pointer-events: none; opacity: .055; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
+/* 2.15 Get started: one line comes down from the heading and becomes two, one for each route */
+@media (min-width: 60rem) {
+  .fx .gs__fork { display: block; width: 100%; height: clamp(5rem, 9vw, 8.5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); overflow: visible; }
+  .fx .gs__fork + .gs__ways { margin-top: 0; }
+}
+.gs__fork path { fill: none; stroke: var(--head); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.5s cubic-bezier(.6, 0, .2, 1); }
+.gs__fork path + path { transition-delay: .12s; }
+.gs__fork circle { fill: var(--head); transform-box: fill-box; transform-origin: 50% 50%; transform: scale(0); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1) 1.35s; }
+.gs__fork circle:first-of-type { transition-delay: 0s; }
+.gs__fork.fx-in path { stroke-dashoffset: 0; }
+.gs__fork.fx-in circle { transform: scale(1); }
+.fx .gs__ways[data-fx-stagger] > * { transition-delay: calc(.55s + var(--i, 0) * 160ms); }
+.fx .gs__or span { transition: rotate .8s var(--ease) 1.2s; rotate: -90deg; }
+.fx .gs__ways.fx-in .gs__or span { rotate: 0deg; }
+.fx .tour__cap .i { animation: fx-up 1.9s cubic-bezier(.5, 0, .2, 1) infinite; }
+@keyframes fx-up { 0%, 100% { translate: 0 .12em; } 50% { translate: 0 -.22em; } }
+
+.fx .tour__head h2 { grid-column: 1; grid-row: 2; }
+.fx .tour__cap { grid-column: 1; grid-row: 3; }
+.fx .tour__hint { grid-column: 2; grid-row: 2 / 4; align-self: end; }
+
 /* 2.14 Reusable hooks, for any page (see README, "Motion kit")
    data-fx-field="path|hero", data-fx-leaves, data-fx-motes: canvas or sprigs behind a band's content
    data-fx-stagger: direct children arrive in order      data-fx-tilt: leans toward the pointer, with a sheen

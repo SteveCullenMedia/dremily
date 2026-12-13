@@ -104,4 +104,32 @@ Each run prints console errors, the page width (it must equal the screen width) 
 
 ## What changed from 0.3.1
 
-To be completed.
+Everything not listed here is as it was in 0.3.1. The source for each item is `content/v0-4/change-list.md`.
+
+**Asked for by Dr. Emily**
+
+1. Four things you can expect, Depth: "4 to 8 hours" is now "3 to 6 hours".
+2. Four things you can expect, Speed: the heading is "No long waits". The text no longer promises a consultation within a week or a first appointment within two to three weeks. It says new clients are seen quickly, and keeps the report within two weeks of the last session.
+3. "You can reach me": "With your permission, I'll talk with your child's or your school, physician or therapist."
+4. Come on in: the eight photo captions are gone. One caption sits under the heading: "Come on up to the second floor".
+5. A new **Get started** section on Home, after the four steps: two cards, "Book your intake appointment" (email or call) and "Schedule a free 15-minute consultation". The button in the header now says "Get started" and goes to this section.
+6. "From first call to final report": "in four to six weeks" removed from the heading.
+7. Step 3, Testing: "in person, or by telehealth in some situations".
+8. About: the experience timeline, the three Ohio licenses and the education list are removed from Home. The welcome card uses a new line from her About text. A new About page (`src/views/about.html`) carries her text and ends with its own Get started section (`src/partials/get-started-about.html`).
+9. What I offer: therapy, consultation and training are set in the same size type as the evaluations, in two even columns.
+10. Navigation: "Evaluations" and "Therapy" are replaced by one "Services" link. "About" and "Media" link to the two new pages.
+11. A new page, Media & Professional Contributions (`src/views/media.html`).
+
+**Changed to keep the site consistent with the items above (not asked for line by line; to confirm)**
+
+- Fees page: "usually 3 to 6 hours" of assessment; "Seen sooner" no longer gives a number of weeks; assessment is "usually in person in Dublin".
+- Home, step 3 body and the appointment line: testing is "usually" at the office, to match item 7.
+- Home, "At a glance" strip: "More than 20 years in mental health" now links to the About block, because the timeline it pointed to is gone.
+- Welcome card: the line runs across the card with the two buttons under it, because the new line is longer.
+- The placeholder sections for Media and Workshops on Home are no longer linked from the navigation. They were hidden already and are still in the file.
+
+**New motion**
+
+- Get started: a line drops from the heading and forks to the two cards as they arrive; the "or" square turns in.
+- The arrow beside "Come on up to the second floor" bobs upward.
+- A motion kit (data attributes and `window.fxKit`, described above) that the About and Media pages build on.

@@ -48,6 +48,15 @@
     firstRoute = false;
     window.dispatchEvent(new Event('scroll'));
   }
+  /* "Get started" in the header goes to the Get started section of the page you are on, when it
+     has one of its own (About does); otherwise to the one on Home. */
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#get-started"]'); if (!a) return;
+    var now = views.filter(function (v) { return !v.hidden; })[0], own = now && now.querySelector('[data-get-started]');
+    if (!own || own.id === 'get-started') return;
+    e.preventDefault(); e.stopPropagation();
+    own.scrollIntoView(); own.focus({ preventScroll: true });
+  }, true);
   window.addEventListener('hashchange', route);
   /* a bare #home or #fees means "top of that view": undo the browser's own jump past the header */
   window.addEventListener('load', function () {
