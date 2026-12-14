@@ -19,6 +19,7 @@ import siteJs from '../scripts/site.js?url';
 import fxJs from '../scripts/fx.js?url';
 import aboutJs from '../scripts/about.js?url';
 import mediaJs from '../scripts/media.js?url';
+import measureJs from '../scripts/measure.js?url';   /* anonymous counting: notes/analytics.md */
 
 interface Props {
   /** id of the page's wrapper: "home", "fees", "about-me", "media-contributions", "not-found", or a
@@ -95,5 +96,6 @@ const imageAlt = 'Dr. Emily. Emily Wojniak-Heselton, PhD. Psychological Evaluati
 {page === 'about-me' && <script is:inline src={aboutJs}></script>}
 {page === 'media-contributions' && <script is:inline src={mediaJs}></script>}
 <slot name="scripts" />
+<script is:inline async src={measureJs}></script>
 </body>
 </html>

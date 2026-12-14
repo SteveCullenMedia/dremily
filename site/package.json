@@ -9,12 +9,15 @@
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "build:launch": "ASTRO_TELEMETRY_DISABLED=1 SITE_NOINDEX=false astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
-    "check": "node tools/dom.mjs && node tools/layout.mjs && node tools/audit.mjs && node tools/motion.mjs && node tools/behaviour.mjs"
+    "check": "node tools/dom.mjs && node tools/layout.mjs && node tools/audit.mjs && node tools/motion.mjs && node tools/behaviour.mjs",
+    "stats:dev": "ASTRO_TELEMETRY_DISABLED=1 WRANGLER_SEND_METRICS=false node tools/stats-dev.mjs",
+    "stats:test": "ASTRO_TELEMETRY_DISABLED=1 WRANGLER_SEND_METRICS=false node tools/stats-e2e.mjs"
   },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
-    "astro": "^7.5.1"
+    "astro": "^7.5.1",
+    "wrangler": "^4.173.1"
   }
 }
