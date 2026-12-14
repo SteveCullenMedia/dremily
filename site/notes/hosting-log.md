@@ -165,3 +165,7 @@ Steve allowed the deploy command in this session. `wrangler pages deploy` (launc
 Cause, as far as it can be read from the tool's log: uploading files to Pages happens in two stages. The tool first fetches a short-lived upload pass using the account key (that step worked), then must present that pass, not the key, on the upload requests. In this environment every request to `api.cloudflare.com` has its authorisation replaced with the stored key, so the upload pass never arrives and Cloudflare refuses. The key itself is fine: reading zones, DNS, Pages and D1 all work, and zone changes (rules, records) are single-stage and should work. Only Pages file uploads are affected, and they cannot be done from this environment as it is set up.
 
 No redirect rule was added and no record was proxied: those wait for the launch build, so the old domain is never pointed at a site that search engines are told to ignore.
+
+### 14 December 2026, 3:02 pm: the Cloudflare key in this environment stopped working. This session changed nothing.
+
+Between 19:59 and 20:02 UTC the stored key began to be refused ("Invalid API Token"). The cause is not known from here; it is consistent with the token having been rolled, deleted or replaced somewhere else. Until a working key is entered, this session cannot read or change anything in the Cloudflare account. Checks from outside continue and are clean: mail lookups correct, records unchanged on two resolvers, the old site loading, the new site unchanged and still `noindex`.
