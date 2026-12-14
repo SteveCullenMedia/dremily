@@ -258,3 +258,17 @@ Approved by Steve (through the coordinator, then directly in this session).
 Statement run once through the Cloudflare D1 interface: `DELETE FROM counts WHERE day = '2026-12-14'` (45 rows changed). No table dropped; schema, migrations table and other tables untouched. A backup of the 45 rows was saved first in this session's scratchpad (not in the repository, not committed). Real visitors counted since the launch (about 20:19 UTC) were included, as accepted.
 
 Checked afterwards: `/stats/` 401 without credentials; an empty `POST /api/m` 204 (dropped, nothing stored); `counts` still 0 rows.
+
+### 14 December 2026: pointer update deployed (small leaf sprig with a trail)
+
+Approved by Steve (through the coordinator, then directly in the operations session).
+
+| What | Old | New | When |
+|---|---|---|---|
+| Pages production deployment, project `dremilypsych`, branch `main` | `f9adbd27` (commit `06229ec`) | `a67c646c` (commit `451bff3`, launch build) | December 14, 2026 |
+
+Only `site/src/scripts/fx.js` and `site/src/styles/fx.css` differ from the previous build.
+
+Rollback: `f9adbd27` (commit `06229ec`); redeploy the build of that commit if needed.
+
+Verified live: home 200; `robots.txt` "Allow: /" with the sitemap line; no robots meta on Home (the 404 page and the private `/stats/` page keep theirs, as designed); `/stats/` and `/api/stats` 401 without credentials; a made-up path 404 with noindex; empty `POST /api/m` 204; `www.dremilywh.com/` ends at `https://www.dremilypsych.com/` (200); the live `_astro/fx.CReiFMi0.css` is byte-identical to the build (24302 bytes) and contains `fx-breeze`. Cloudflare reports `a67c646c` as the current production deployment.
