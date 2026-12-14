@@ -157,3 +157,11 @@ The outgoing coordinator's check at 19:46 UTC: public resolvers still answer wit
 - Steve's "Launch when ready" was confirmed to the new coordinator directly at about 19:50 UTC. Scope: the launch build with search on, the two redirect rules on `dremilywh.com`, the two website records proxied, an independent check. Not the rate-limit rule, SimplePractice, Namecheap or any mail record.
 - 19:53 UTC: the Universal edge certificate for `dremilywh.com` and `*.dremilywh.com` is **active** (a backup certificate is also issued). Zone active. Mail lookups unchanged: MX correct on 6 of 6 samples, all seven records match on both resolvers, the old DS record no longer seen in 6 samples.
 - The production deploy of the launch build was attempted and stopped by this session's permission system before anything was sent. It waits for Steve to allow it in the operations session. No rule and no record has been changed.
+
+### 14 December 2026, 2:58 pm: launch deploy attempted and failed before upload. Live site unchanged.
+
+Steve allowed the deploy command in this session. `wrangler pages deploy` (launch build of `06229ec`, project `dremilypsych`, branch `main`) stopped with "Authorization failed [code: 8000013]" at its first upload step (`/pages/assets/check-missing`). Nothing was uploaded and no deployment was created: the latest production deployment is still `649a08ba` (commit `42662f5`), and the live site is still `noindex` with `Disallow: /`.
+
+Cause, as far as it can be read from the tool's log: uploading files to Pages happens in two stages. The tool first fetches a short-lived upload pass using the account key (that step worked), then must present that pass, not the key, on the upload requests. In this environment every request to `api.cloudflare.com` has its authorisation replaced with the stored key, so the upload pass never arrives and Cloudflare refuses. The key itself is fine: reading zones, DNS, Pages and D1 all work, and zone changes (rules, records) are single-stage and should work. Only Pages file uploads are affected, and they cannot be done from this environment as it is set up.
+
+No redirect rule was added and no record was proxied: those wait for the launch build, so the old domain is never pointed at a site that search engines are told to ignore.
