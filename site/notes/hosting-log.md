@@ -185,3 +185,9 @@ State handed over, all from this log:
 - `dremilypsych.com`: live deployment `649a08ba` (commit `42662f5`), still `noindex`.
 - Launch build: `npm run build:launch` on `06229ec`; it differs from the live build only in the search switch (nine pages lose the robots tag; `robots.txt` allows crawling and names the sitemap; the 404 page and `/stats/` keep `noindex`).
 - This session's two scheduled check-ins were cancelled (their purpose, the DNSSEC wait, is over). Its outside watch on mail lookups and the old site runs until about 3:45 pm Eastern and is clean so far.
+
+### 14 December 2026, 3:46 pm: this session's outside watch ended. Seen from outside only; nothing changed by this session.
+
+- About 20:19 UTC: the launch session's changes became visible. The new site's home page has no robots tag and `robots.txt` allows crawling and names the sitemap. `www.dremilywh.com/` and `/home` answer 302 to `https://www.dremilypsych.com/`; `/sign-in`, `/request` (query kept) and a made-up path answer 302 to the same path on `emily-wojniak-heselton.clientsecure.me`; the portal's own home address ends at the new site in two hops, with no loop. The launch session's own log is the record of what it changed.
+- Mail lookups were correct on every sample from the nameserver change to the end of the watch (six samples of Google's resolver every three to five minutes, plus Cloudflare's resolver): MX, SPF, site verification, DMARC and DKIM unchanged. No SERVFAIL was seen at any point. The old DS record was last seen in a resolver's cache at 19:50 UTC.
+- The watch is not re-armed. The launch session and the coordinator have the site from here.
