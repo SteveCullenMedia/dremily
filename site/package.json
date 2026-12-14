@@ -1,0 +1,20 @@
+{
+  "name": "dremily-site",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Production build of the Dr. Emily website (static, Astro).",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "build:launch": "ASTRO_TELEMETRY_DISABLED=1 SITE_NOINDEX=false astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "check": "node tools/dom.mjs && node tools/layout.mjs && node tools/audit.mjs && node tools/motion.mjs && node tools/behaviour.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "astro": "^7.5.1"
+  }
+}

@@ -1,0 +1,95 @@
+---
+/* The one shared layout: <head>, header, <main>, footer, contact bar, scripts.
+   Styles and scripts are the 0.4.2 preview's own files (src/styles, src/scripts). They are linked
+   as files, in the preview's order, not bundled: `?url` gives each a hashed address under /_astro/. */
+import Symbols from '../components/Symbols.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactBar from '../components/ContactBar.astro';
+import StructuredData from '../components/StructuredData.astro';
+import { SITE_URL, NOINDEX, practice } from '../data/site';
+
+import siteCss from '../styles/site.css?url';
+import fxCss from '../styles/fx.css?url';
+import productionCss from '../styles/production.css?url';
+import aboutCss from '../styles/about.css?url';
+import mediaCss from '../styles/media.css?url';
+import bootJs from '../scripts/fx-boot.js?url';
+import siteJs from '../scripts/site.js?url';
+import fxJs from '../scripts/fx.js?url';
+import aboutJs from '../scripts/about.js?url';
+import mediaJs from '../scripts/media.js?url';
+
+interface Props {
+  /** id of the page's wrapper: "home", "fees", "about-me", "media-contributions", or "not-found" */
+  page: string;
+  /** address of the page, with slashes: "/", "/fees/" */
+  path: string;
+  title: string;
+  description: string;
+  /** never index this page, whatever the build flag says (the 404 page) */
+  noindex?: boolean;
+}
+const { page, path, title, description, noindex = false } = Astro.props;
+const canonical = SITE_URL + path;
+const image = SITE_URL + '/img/og-image.png';
+const imageAlt = 'Dr. Emily. Emily Wojniak-Heselton, PhD. Psychological Evaluations, Therapy.';
+---
+<!doctype html>
+<html lang="en" data-page={page}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{(NOINDEX || noindex) && <meta name="robots" content="noindex">}
+{!noindex && <link rel="canonical" href={canonical}>}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={practice.shortName}>
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+{!noindex && <meta property="og:url" content={canonical}>}
+<meta property="og:image" content={image}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={imageAlt}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={image}>
+<meta name="twitter:image:alt" content={imageAlt}>
+<meta name="theme-color" content="#384E31">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href={siteCss}>
+<link rel="stylesheet" href={fxCss}>
+{page === 'about-me' && <link rel="stylesheet" href={aboutCss}>}
+{page === 'media-contributions' && <link rel="stylesheet" href={mediaCss}>}
+<link rel="stylesheet" href={productionCss}>
+<script is:inline src={bootJs}></script>
+{!noindex && <StructuredData />}
+</head>
+<body>
+
+<Symbols />
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<Header page={page} />
+
+<main id="main" tabindex="-1">
+<slot />
+</main>
+
+<Footer />
+
+<ContactBar />
+
+<script is:inline src={siteJs}></script>
+<script is:inline src={fxJs}></script>
+{page === 'about-me' && <script is:inline src={aboutJs}></script>}
+{page === 'media-contributions' && <script is:inline src={mediaJs}></script>}
+</body>
+</html>

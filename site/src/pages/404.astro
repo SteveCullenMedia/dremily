@@ -1,0 +1,16 @@
+---
+/* Shown by Cloudflare Pages for any address that is not a page (it serves /404.html). */
+import Base from '../layouts/Base.astro';
+---
+<Base page="not-found" path="/404.html" title="Page not found | Dr. Emily" description="This page could not be found." noindex>
+<div class="view" id="not-found">
+  <section class="band band--green sec nf" aria-labelledby="nf-title">
+    <div class="wrap">
+      <p class="label">Page not found</p>
+      <h1 class="h-huge" id="nf-title">This page <em>isn't here</em></h1>
+      <p class="lede">The address may have changed, or the link may be out of date.</p>
+      <p><a class="tlink tlink--arrow" href="/">Go to the home page <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+    </div>
+  </section>
+</div>
+</Base>
