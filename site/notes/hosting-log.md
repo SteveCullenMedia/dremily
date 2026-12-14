@@ -169,3 +169,7 @@ No redirect rule was added and no record was proxied: those wait for the launch 
 ### 14 December 2026, 3:02 pm: the Cloudflare key in this environment stopped working. This session changed nothing.
 
 Between 19:59 and 20:02 UTC the stored key began to be refused ("Invalid API Token"). The cause is not known from here; it is consistent with the token having been rolled, deleted or replaced somewhere else. Until a working key is entered, this session cannot read or change anything in the Cloudflare account. Checks from outside continue and are clean: mail lookups correct, records unchanged on two resolvers, the old site loading, the new site unchanged and still `noindex`.
+
+### 14 December 2026, 3:04 pm: cause of the key failure: Steve rolled the token
+
+Reported by the outgoing coordinator: Steve rolled the Cloudflare token (same name and permissions, new value), so the value stored in this environment is invalid until he saves the new one under Network secrets for `api.cloudflare.com`. API failures since 20:02 UTC are this, not a fault in the zone. No launch step starts until the key verifies again and the three conditions have been re-confirmed. Note: a new value stored the same way will not fix Pages file uploads from this environment (entry at 2:58 pm); it restores everything else.
