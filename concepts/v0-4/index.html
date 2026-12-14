@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Psychological Evaluations in Dublin, Ohio: ADHD, Autism, Learning and Mental Health | Dr. Emily</title>
-<meta name="claude:search" content="Version 0.4.0 of the website for Dr. Emily, a private-pay psychology practice in Dublin, Ohio, built from design concept B1 Deep. It contains Home, Fees, About and Media pages for comprehensive psychological evaluations (ADHD, autism, learning and mental health) and therapy, in a cream, sage and deep green palette with large serif headlines. This version adds an opening animation, scroll-driven scenes and animated line work, with a switch to turn the motion off. Some facts are still marked for the client to confirm.">
+<meta name="claude:search" content="Version 0.4.0 of the website for Dr. Emily, a private-pay psychology practice in Dublin, Ohio, built from design concept B1 Deep. It contains Home, Fees, About and Media pages for comprehensive psychological evaluations (ADHD, autism, learning and mental health) and therapy, in a cream, sage and deep green palette with large serif headlines. This version adds a Get started section with two clear routes, a new About page in Dr. Emily's own words, and a Media and Professional Contributions page covering her interview, conference presentations, research and community workshops. It keeps the opening animation and scroll-driven scenes, with a switch to turn the motion off. Some facts are still marked for the client to confirm.">
 <meta name="description" content="Comprehensive psychological evaluations for children, teens and adults in Dublin, Ohio, with a licensed psychologist who has more than 20 years in mental health. Free 15-minute consultation.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
@@ -1267,14 +1267,273 @@
 
 <!-- =====================================================================
      MEDIA & PROFESSIONAL CONTRIBUTIONS
+     One page, four sections in Dr. Emily's order. Styles: css/media.css (prefix md-). Script: js/media.js.
+     Notes, assumptions and the list of things to confirm: notes/media.md.
+     Photo places: each .md-plate__art (and each .md-fr__mat on the gallery wall) is a finished
+     typographic plate. To use a photo, replace that one element with
+       <img class="md-plate__img" src="img/media-….jpg" width="…" height="…" alt="…">
+     and delete the .slot__note beside it.
      ===================================================================== -->
 <div class="view" id="media-contributions" data-title="Media &amp; Professional Contributions | Dr. Emily" hidden>
 
-  <section class="band band--cream sec" aria-labelledby="media-title">
+  <!-- 0. Opening -->
+  <section class="band band--cream md-open" aria-labelledby="md-title">
+    <svg class="md-open__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap md-open__grid">
+      <p class="label md-open__label">Dr. Emily <span class="sep" aria-hidden="true"></span> Beyond the practice</p>
+      <h1 class="md-open__h1" id="md-title" data-fx-words><span class="md-l">Media &amp; <br class="md-br">Professional</span> <em class="md-l">Contributions</em></h1>
+      <div class="md-open__body rv">
+        <p class="lede"><span class="tbc">Alongside my clinical work, I present, do research and teach in the community. These are some of the conversations in psychology, education, mental health and neurodiversity that I've been part of.</span></p>
+      </div>
+      <nav class="md-toc" aria-label="On this page">
+        <ol data-fx-stagger>
+          <li><a href="#md-media"><span class="md-toc__n" aria-hidden="true">01</span><span class="md-toc__t">In the Media</span></a></li>
+          <li><a href="#md-speaking"><span class="md-toc__n" aria-hidden="true">02</span><span class="md-toc__t">Speaking &amp; Presentations</span></a></li>
+          <li><a href="#md-research"><span class="md-toc__n" aria-hidden="true">03</span><span class="md-toc__t">Research &amp; Scholarship</span></a></li>
+          <li><a href="#md-community"><span class="md-toc__n" aria-hidden="true">04</span><span class="md-toc__t">Community Engagement</span></a></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- a slim index that follows the reader through the four sections (64rem and wider; js/media.js shows it) -->
+  <nav class="md-index" id="md-index" aria-label="Jump to a section">
+    <ol>
+      <li><a href="#md-media"><span class="md-index__n">01</span><span class="md-index__t">In the Media</span></a></li>
+      <li><a href="#md-speaking"><span class="md-index__n">02</span><span class="md-index__t">Speaking &amp; Presentations</span></a></li>
+      <li><a href="#md-research"><span class="md-index__n">03</span><span class="md-index__t">Research &amp; Scholarship</span></a></li>
+      <li><a href="#md-community"><span class="md-index__n">04</span><span class="md-index__t">Community Engagement</span></a></li>
+    </ol>
+  </nav>
+
+  <div class="md-body" id="md-body">
+
+  <!-- 1. In the Media: the Voyage Ohio interview, set as a magazine page -->
+  <section class="band band--green sec md-media" id="md-media" aria-labelledby="md-media-h" data-fx-field="path" data-md-sec>
+    <div class="wrap md-feature">
+      <div class="md-head md-feature__head">
+        <span class="md-num" aria-hidden="true">01</span>
+        <div>
+          <p class="label">Press <span class="sep" aria-hidden="true"></span> Interview</p>
+          <h2 class="h-xxl" id="md-media-h">In the <em>Media</em></h2>
+          <p class="lede md-feature__deck rv"><span class="tbc">A published interview about how I came to this work and what I do now.</span></p>
+        </div>
+      </div>
+
+      <article class="md-page band band--cream" data-fx-tilt>
+        <svg class="md-page__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+        <header class="md-page__top">
+          <p class="md-page__pub">Voyage Ohio</p>
+          <p class="label">Interview <span class="sep" aria-hidden="true"></span> <span class="tbc">March 5, 2026</span></p>
+        </header>
+        <h3 class="md-page__t">Inspiring Conversations with <em>Emily Wojniak-Heselton</em></h3>
+        <div class="md-page__cols">
+          <p><span class="tbc">A conversation about my path from mental health counseling to a PhD in School Psychology, and about my practice today: evaluations, therapy, and consultation for schools and organizations.</span></p>
+          <p class="md-links"><a class="tlink tlink--arrow md-link" href="https://voyageohio.com/interview/inspiring-conversations-with-emily-wojniak-heselton-of-dr-emily-wojniak-heselton-llc/" rel="noopener" aria-label="Read the Interview: Inspiring Conversations with Emily Wojniak-Heselton, on the Voyage Ohio website">Read the Interview <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a><span class="label md-src">voyageohio.com</span></p>
+        </div>
+        <div class="md-page__lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. Speaking & Presentations: three stops joined by a route line (drawn by js/media.js) -->
+  <section class="band band--cream sec md-speak" id="md-speaking" aria-labelledby="md-speaking-h" data-md-sec>
     <div class="wrap">
-      <p class="label">Media</p>
-      <h1 class="h-xxl" id="media-title">Media &amp; Professional <em>Contributions</em></h1>
-      <p class="lede">This page is being built.</p>
+      <div class="md-head">
+        <span class="md-num" aria-hidden="true">02</span>
+        <div>
+          <p class="label">Three presentations <span class="sep" aria-hidden="true"></span> 2025</p>
+          <h2 class="h-xxl" id="md-speaking-h">Speaking &amp; <em>Presentations</em></h2>
+        </div>
+      </div>
+
+      <div class="md-routebox" id="md-talks">
+      <ol class="md-talks">
+        <li class="md-talk">
+          <div class="md-plate slot" data-fx-tilt>
+            <div class="md-plate__f">
+              <div class="md-plate__art md-plate__art--arcs" aria-hidden="true">
+                <span class="md-plate__k">Stop 01</span>
+                <span class="md-plate__place">Coimbra</span>
+                <span class="md-plate__sub">Portugal</span>
+                <span class="md-plate__yr">2025</span>
+              </div>
+            </div>
+            <p class="slot__note"><span>Photo wanted</span><small>Dr. Emily presenting at, or attending, the ISPA conference in Coimbra. It replaces this plate.</small></p>
+          </div>
+          <div class="md-talk__b rv">
+            <p class="label md-org">International School Psychology Association (ISPA) <span class="sep" aria-hidden="true"></span> 2025</p>
+            <h3 class="md-t">Developing Inclusive and Affirming Schools: Supporting Neurodivergent &amp; Gender-Diverse Youth</h3>
+            <p class="label md-d">July 18, 2025 <span class="sep" aria-hidden="true"></span> Coimbra, Portugal</p>
+            <p>A workshop presentation with Chanon Viriyasatien at the 46th Annual ISPA Conference in Coimbra, Portugal.</p>
+            <p class="md-links"><a class="tlink tlink--arrow md-link" href="https://2025.ispaweb.org/wp-content/uploads/2025/07/ISPA-2025-Book-of-Abstracts-1.pdf" rel="noopener" aria-label="View Conference Abstract: ISPA 2025 Book of Abstracts (PDF, page 164)">View Conference Abstract <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a><span class="label md-src">PDF, <span class="tbc">page 164</span></span></p>
+            <p class="md-note only-tbc"><b>To confirm</b> The brief says page 163. In the PDF as published today, the abstract is on the page numbered 164 (also the 164th page of the file), so the page says 164. Please check and tell us which to print.</p>
+          </div>
+        </li>
+
+        <li class="md-talk">
+          <div class="md-plate slot" data-fx-tilt>
+            <div class="md-plate__f">
+              <div class="md-plate__art md-plate__art--rain" aria-hidden="true">
+                <span class="md-plate__k">Stop 02</span>
+                <span class="md-plate__place">Seattle</span>
+                <span class="md-plate__sub">Washington</span>
+                <span class="md-plate__yr">2025</span>
+              </div>
+            </div>
+            <p class="slot__note"><span>Photo wanted</span><small>Dr. Emily at the NASP 2025 Annual Convention in Seattle (at the podium or with the poster or slides). It replaces this plate.</small></p>
+          </div>
+          <div class="md-talk__b rv">
+            <p class="label md-org">National Association of School Psychologists (NASP) <span class="sep" aria-hidden="true"></span> National Conference <span class="sep" aria-hidden="true"></span> 2025</p>
+            <h3 class="md-t">Research on the Intersection of Gender Diversity and Neurodivergence in High School Students</h3>
+            <p class="label md-d">2025 Annual Convention <span class="sep" aria-hidden="true"></span> Seattle, Washington</p>
+            <p>A presentation exploring the lived experiences of neurodivergent and gender-diverse youth, using photovoice methodology to center student perspectives and inform more inclusive school practices.</p>
+            <p class="md-links"><a class="tlink tlink--arrow md-link" href="https://www.linkedin.com/posts/dremilywh_nasp2025-share-7300189396052455426-2FTB/" rel="noopener" aria-label="Read Presentation Highlights: NASP 2025 presentation, on LinkedIn">Read Presentation Highlights <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a><span class="label md-src">LinkedIn</span></p>
+          </div>
+        </li>
+
+        <li class="md-talk">
+          <div class="md-plate slot" data-fx-tilt>
+            <div class="md-plate__f">
+              <div class="md-plate__art md-plate__art--rays" aria-hidden="true">
+                <span class="md-plate__k">Stop 03</span>
+                <span class="md-plate__place">Rising <em>Minds</em></span>
+                <span class="md-plate__sub">Education Summit</span>
+                <span class="md-plate__yr">2025</span>
+              </div>
+            </div>
+            <p class="slot__note"><span>Photo wanted</span><small>Dr. Emily at the Rising Minds education summit, May 2025. It replaces this plate. Also to confirm: the city, so it can be added to the details.</small></p>
+          </div>
+          <div class="md-talk__b rv">
+            <p class="label md-org">Mental Health America of Northern Kentucky &amp; Southwest Ohio <span class="sep" aria-hidden="true"></span> Invited Presentation <span class="sep" aria-hidden="true"></span> 2025</p>
+            <h3 class="md-t">Supporting Neurodivergent and Gender-Diverse Youth</h3>
+            <p class="label md-d">Rising Minds: Shaping the Future of Youth Wellness <span class="sep" aria-hidden="true"></span> 8th Annual Education Summit <span class="sep" aria-hidden="true"></span> May 2025</p>
+            <p>An invited presentation exploring how schools and mental health professionals can better support neurodivergent and gender-diverse youth through inclusive practices, policy awareness, and community advocacy.</p>
+            <p class="md-links"><a class="tlink tlink--arrow md-link" href="https://www.linkedin.com/posts/dremilywh_neurodiversity-genderinclusivity-schoolpsychology-share-7330409983894835200-vFbZ/" rel="noopener" aria-label="Read Presentation Announcement: Rising Minds education summit, on LinkedIn">Read Presentation Announcement <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a><span class="label md-src">LinkedIn</span></p>
+          </div>
+        </li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Research & Scholarship: the exhibition as a gallery wall, then the manuscript -->
+  <section class="band band--green-900 sec md-research" id="md-research" aria-labelledby="md-research-h" data-fx-motes data-md-sec>
+    <div class="wrap">
+      <div class="md-head">
+        <span class="md-num" aria-hidden="true">03</span>
+        <div>
+          <p class="label">Exhibition <span class="sep" aria-hidden="true"></span> Writing</p>
+          <h2 class="h-xxl" id="md-research-h">Research &amp; <em>Scholarship</em></h2>
+        </div>
+      </div>
+
+      <!-- the gallery wall: four frames hung from a picture rail. Each mat is a place for an exhibition photo. -->
+      <div class="md-wall slot" id="md-wall">
+        <div class="md-wall__rail" aria-hidden="true"></div>
+        <div class="md-wall__frames" aria-hidden="true">
+          <div class="md-fr md-fr--a" data-md-depth="14"><div class="md-fr__mat md-fr__mat--title">
+            <span class="md-fr__k">Research gallery exhibition</span>
+            <span class="md-fr__big">Franklinton <em>Fridays</em></span>
+            <span class="md-fr__k">Columbus, Ohio</span>
+          </div></div>
+          <div class="md-fr md-fr--b" data-md-depth="34"><div class="md-fr__mat md-fr__mat--sprig"><svg><use href="#sprig"/></svg></div></div>
+          <div class="md-fr md-fr--c" data-md-depth="52"><div class="md-fr__mat md-fr__mat--lines"></div></div>
+          <div class="md-fr md-fr--d" data-md-depth="24"><div class="md-fr__mat md-fr__mat--thread"><svg viewBox="0 0 200 250" preserveAspectRatio="none"><path d="M100 0C100 30 40 38 46 70S150 80 142 112 52 110 60 142s84 12 76 40-36 18-36 40v28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div></div>
+        </div>
+        <p class="slot__note"><span>Photos wanted</span><small>Three or four photographs of the exhibition (the wall, a close view of the work, visitors from behind, Dr. Emily with the work). Each one replaces a frame's contents.</small></p>
+      </div>
+
+      <div class="md-exh">
+        <div class="md-exh__h rv">
+          <p class="label md-org">Research gallery exhibition <span class="sep" aria-hidden="true"></span> Columbus, Ohio</p>
+          <h3 class="md-t md-t--xl">Franklinton Fridays</h3>
+        </div>
+        <div class="md-exh__b rv">
+          <p class="lede" data-fx-lit>I shared my doctoral research with the wider community as a gallery exhibition at Franklinton Fridays in Columbus, Ohio.</p>
+          <p><span class="tbc">The research used photovoice to center the perspectives of neurodivergent and gender-diverse high school students.</span></p>
+          <p class="md-note only-tbc"><b>To confirm</b> The date of the exhibition, the title of the research, what was shown on the wall, and a sentence or two in your own words about what the evening was like. The highlighted sentence is our assumption, drawn from the NASP description.</p>
+        </div>
+      </div>
+
+      <div class="md-ms">
+        <div class="md-sheet" id="md-sheet" aria-hidden="true">
+          <svg class="md-sheet__sprig"><use href="#sprig"/></svg>
+          <span class="md-sheet__k">In preparation</span>
+          <i style="--w:78%"></i><i style="--w:54%"></i>
+          <i class="md-sheet__gap" style="--w:30%"></i>
+          <i style="--w:100%"></i><i style="--w:96%"></i><i style="--w:100%"></i><i style="--w:91%"></i><i style="--w:98%"></i><i style="--w:62%"></i>
+        </div>
+        <div class="md-ms__b rv">
+          <p class="label md-org">Scholarly journal article</p>
+          <h3 class="md-t md-t--xl">Manuscript in <em>Preparation</em></h3>
+          <p>I am currently preparing a scholarly journal article. The title, the journal and a link will be added here as they become available.</p>
+          <dl class="md-slots only-tbc">
+            <div><dt class="label">Article title</dt><dd><span class="tbc">To be supplied</span></dd></div>
+            <div><dt class="label">Journal</dt><dd><span class="tbc">To be supplied, once accepted</span></dd></div>
+            <div><dt class="label">Link</dt><dd><span class="tbc">To be supplied, once published</span></dd></div>
+          </dl>
+          <p class="md-note only-tbc"><b>Room kept</b> These three lines appear on the public page only when you send them. Until then the page says "Manuscript in Preparation" and nothing more.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Community Engagement -->
+  <section class="band band--sage-tint sec md-comm" id="md-community" aria-labelledby="md-community-h" data-md-sec>
+    <svg class="md-comm__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap">
+      <div class="md-head">
+        <span class="md-num" aria-hidden="true">04</span>
+        <div>
+          <p class="label">Community education <span class="sep" aria-hidden="true"></span> 2026</p>
+          <h2 class="h-xxl" id="md-community-h">Community <em>Engagement</em></h2>
+        </div>
+      </div>
+
+      <div class="md-ws">
+        <div class="md-ws__b rv">
+          <p class="label md-org">Cityview Church <span class="sep" aria-hidden="true"></span> 2026</p>
+          <h3 class="md-t md-t--xl">Supporting Neurodivergent Kids</h3>
+          <p class="label md-d">August 30, 2026 <span class="sep" aria-hidden="true"></span> Columbus, Ohio</p>
+          <p>An educational workshop focused on practical, neurodiversity-affirming strategies to help children feel seen, understood, and successful across home, school, church, and community settings.</p>
+          <p class="md-links"><span class="tbc"><a class="tlink tlink--arrow md-link" href="https://cityviewcolumbus.churchcenter.com/registrations/events/3754626" rel="noopener" aria-label="View Workshop Details: Supporting Neurodivergent Kids, on the Cityview Church events website">View Workshop Details <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></span><span class="label md-src">Cityview Church events</span></p>
+          <p class="md-note only-tbc"><b>To confirm</b> The workshop has taken place, so this link goes to a registration page that may have closed or may be taken down. Is there a lasting page (a recap, a recording, a post) to link to instead?</p>
+        </div>
+        <div class="md-plate md-plate--wide slot" data-fx-tilt>
+          <div class="md-plate__f">
+            <div class="md-plate__art md-plate__art--four" aria-hidden="true">
+              <span class="md-plate__k">Seen, understood and successful at</span>
+              <span class="md-four"><span>Home</span><span>School</span><span>Church</span><span><em>Community</em></span></span>
+            </div>
+          </div>
+          <p class="slot__note"><span>Photo wanted</span><small>The image sent with the brief (file 04237BB2…JPG) did not reach us. Please send it again, or a photo from the workshop. It replaces this plate.</small></p>
+        </div>
+      </div>
+
+      <div class="md-next rv">
+        <svg class="md-next__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+        <p class="md-next__t"><span class="tbc">Would a workshop like this one help <em>your community?</em></span></p>
+        <p class="md-next__a"><a class="tlink tlink--arrow" href="#md-contact">Ask about a workshop <svg class="i md-down" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+        <p class="md-note only-tbc"><b>Room for more</b> Further community workshops and outreach are added above this line, each in the same layout as the Cityview workshop.</p>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- 5. Closing band -->
+  <section class="band band--green sec closing" id="md-contact" aria-labelledby="md-contact-h">
+    <svg class="closing__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap closing__grid" data-cta-zone>
+      <h2 class="h-huge" id="md-contact-h"><span class="tbc">Planning a talk, a workshop or a <em>training?</em></span></h2>
+      <div class="closing__body">
+        <p class="lede"><span class="tbc">I work with schools and organizations that want to better support neurodivergent and gender-diverse young people. Email me a little about your audience and what you have in mind, and I'll tell you what I'd suggest.</span></p>
+        <div class="ctas">
+          <a class="cta cta--primary" href="mailto:emily@dremilywh.com?subject=A%20talk%2C%20workshop%20or%20training&amp;body=Hi%20Dr.%20Emily%2C%0A%0AOur%20school%20or%20organization%3A%0AWhat%20we%20have%20in%20mind%20(a%20talk%20%2F%20a%20workshop%20%2F%20a%20training)%3A%0AWho%20it%20is%20for%2C%20and%20roughly%20when%3A%0A%0AMy%20name%3A%0AA%20good%20way%20to%20reach%20me%3A" aria-label="Email me about a talk, workshop or training: emily@dremilywh.com"><span class="cta__main">Email me</span><span class="cta__sub">emily@dremilywh.com</span></a>
+        </div>
+        <p class="fine">I reply within <span class="tbc">one business day</span>.</p>
+      </div>
     </div>
   </section>
 

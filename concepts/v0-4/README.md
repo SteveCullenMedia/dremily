@@ -128,6 +128,18 @@ Everything not listed here is as it was in 0.3.1. The source for each item is `c
 - Welcome card: the line runs across the card with the two buttons under it, because the new line is longer.
 - The placeholder sections for Media and Workshops on Home are no longer linked from the navigation. They were hidden already and are still in the file.
 
+**Merged from the page sessions**
+
+- About page: built on branch `claude/v0-4-about`; its notes are in `notes/about.md`.
+- Media & Professional Contributions page: built on branch `claude/v0-4-media`; its notes, with the list of things for Dr. Emily to confirm and the photos wanted, are in `notes/media.md`. One change after merging: the description of the interview no longer names the university.
+
+**Checked** (Chromium only; Safari, Firefox and real phones are not yet tested)
+
+- All four views at 1440 x 900 and 390 x 800: no console errors, page width equal to screen width.
+- Home's edited sections also at 1280 x 680, 1024 x 768 and 768 x 1024.
+- Motion on, switched off, and reduced motion: navigation between the four views, the current-page mark in the header, and the Get started button (Home's section from Home, Fees and Media; About's own section from About).
+- No in-page link points at a missing id.
+
 **New motion**
 
 - Get started: a line drops from the heading and forks to the two cards as they arrive; the "or" square turns in.
