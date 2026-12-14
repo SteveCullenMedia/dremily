@@ -137,3 +137,11 @@ Relayed by the outgoing coordinator in Steve's words, "Change nameservers today"
 This session watches, read-only, every three minutes: the zone's status at Cloudflare, public NS and DS answers, every record in the zone against two public resolvers, and whether the old site still loads.
 
 Baseline just before the change (19:44 UTC): zone pending; public NS still `dns1` and `dns2.registrar-servers.com`; DS gone on both resolvers; all seven records match; `https://www.dremilywh.com/` and `/sign-in` answer 200; no edge certificate issued yet.
+
+### 14 December 2026, 2:45 pm: nameservers for `dremilywh.com` changed at Namecheap (by Steve's browser session)
+
+| What | Old | New | When |
+|---|---|---|---|
+| Nameservers for `dremilywh.com` at Namecheap | Namecheap BasicDNS (`dns1` and `dns2.registrar-servers.com`) | Custom DNS: `piper.ns.cloudflare.com`, `yoxall.ns.cloudflare.com` | About 2:45 pm Eastern (19:45 UTC), as reported by Steve through the outgoing coordinator |
+
+The outgoing coordinator's check at 19:46 UTC: public resolvers still answer with the two Namecheap servers (expected so soon), no DS record, zone still pending; MX, SPF, site verification, DMARC, DKIM, A and `www` CNAME unchanged on both resolvers; the old site's home page and `/sign-in` answer 200, and the bare domain still redirects to `www`. This session's watch continues.
