@@ -95,3 +95,12 @@ New facts recorded there, read from public DNS and the old site today:
 - The old site is one marketing page (`/`); every other address on it is the SimplePractice portal and answers identically at `emily-wojniak-heselton.clientsecure.me`.
 - `clientsecure.me/` answers 302 to `https://www.dremilywh.com/` while the custom domain is on.
 - Only `dremilywh.com` and `www.dremilywh.com` resolve; no wildcard. TTLs are 30 minutes.
+
+### 14 December 2026, 2:19 pm: waiting on two things. Nothing changed.
+
+The coordinator reports that Dr. Emily has approved the live site, that Steve is having the Cloudflare key widened to cover both zones, and that he is being asked to switch DNSSEC off for `dremilywh.com` at Namecheap. This session now checks for both, read-only: first at about 5:20 pm today, then once a day.
+
+State at 2:19 pm:
+
+- The key still lists no zones (Pages and D1 only, as before).
+- The DS record for `dremilywh.com` is still published (key tag 23492), seen through two public resolvers. DNSSEC is still on.
