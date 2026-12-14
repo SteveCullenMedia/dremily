@@ -186,6 +186,61 @@ State handed over, all from this log:
 - Launch build: `npm run build:launch` on `06229ec`; it differs from the live build only in the search switch (nine pages lose the robots tag; `robots.txt` allows crawling and names the sitemap; the 404 page and `/stats/` keep `noindex`).
 - This session's two scheduled check-ins were cancelled (their purpose, the DNSSEC wait, is over). Its outside watch on mail lookups and the old site runs until about 3:45 pm Eastern and is clean so far.
 
+### 14 December 2026, 3:20 pm: operations session restarted in an environment with a plain token; step 0 checks clean. Nothing changed on Cloudflare.
+
+- The Cloudflare key (now a plain environment variable here) verifies as active, checked without printing it.
+- `dremilywh.com`: zone **active** on `piper` and `yoxall`; Universal edge certificate **active** for `dremilywh.com` and `*.dremilywh.com`. No redirect rules on the zone yet. The two website records (A `@`, CNAME `www`) are still DNS only.
+- All seven records match Cloudflare's copy on both `dns.google` and `cloudflare-dns.com` (MX, SPF, site verification, DMARC, DKIM, A, CNAME); no DS record on either resolver.
+- The old site's home page and `/sign-in` answer 200.
+- Launch build of `06229ec` made locally (`npm ci`, `npm run build:launch`): `robots.txt` allows crawling and lists the sitemap, no robots tag on pages, `404.html` is `noindex`. The production deploy command was then refused by this session's permission check before anything was sent. No deployment was created; production is still `649a08ba` (`42662f5`), `noindex`. Redirect rules and proxying wait for the deploy.
+
+### 14 December 2026, 3:20 to 3:25 pm: launch build deployed, redirect rules added, website records proxied
+
+All by the operations session, with Steve's allowance for the deploy command. Times Eastern (UTC in brackets).
+
+| # | What | Old | New | When |
+|---|---|---|---|---|
+| 1 | Pages production deployment, project `dremilypsych`, branch `main` | `649a08ba`, commit `42662f5`, `noindex` build | `09477c2a`, commit `06229ec`, launch build (search on) | about 3:17 pm (20:17 UTC) |
+| 2 | Redirect rules on `dremilywh.com` (phase `http_request_dynamic_redirect`) | none | Rule 1: hosts `dremilywh.com` and `www.dremilywh.com`, paths `/`, `/home`, `/home/` to `https://www.dremilypsych.com/`, 302, query kept. Rule 2: same hosts, everything else to `https://emily-wojniak-heselton.clientsecure.me` plus the same path, 302, query kept. Exactly as in `cutover-plan.md` 3.2. | 3:18 pm (20:18 UTC) |
+| 3 | A `dremilywh.com` (`99.83.227.95`) | DNS only | **Proxied** | 3:18 pm (20:18 UTC) |
+| 3 | CNAME `www` (`website.simplepractice.com`) | DNS only | **Proxied** | 3:18 pm (20:18 UTC) |
+
+No MX, SPF, DKIM, DMARC, site-verification or other TXT record was touched.
+
+Checks after the deploy: home 200; `robots.txt` allows crawling and lists the sitemap; no robots meta on the eight indexable pages; 404 page still `noindex`; `/stats/` 401; `POST /api/m` 204 (one test post, which counts as one anonymous daily total); security headers present; `sitemap.xml` 200.
+
+Checks after the rules and proxying: `/` and `/home` on both hosts, HTTP and HTTPS, go to the new home page. `/sign-in`, `/request/service`, `/widget/service`, `/messaging`, `/privacy` and a made-up path go to the same path on `clientsecure.me`, query kept; the made-up path ends on SimplePractice's 404. Public resolvers (Google, Cloudflare) answer for both website names with Cloudflare addresses only. MX and all TXT records unchanged on both resolvers; no DS record.
+
+One thing seen: from this session's network, roughly 1 request in 10 to `https://www.dremilywh.com/` still reached the old origin and got 200 (the answer carries SimplePractice's two-year HSTS header). That is this environment's egress resolvers still holding the old DNS-only address (the records had a 30 minute lifetime), not the rules failing; Cloudflare's own resolvers show no old address. To re-check after about 3:50 pm (20:50 UTC).
+
+Rollback if needed: set both records back to DNS only (rules can stay). Old build rollback: redeploy `649a08ba`.
+
+### 14 December 2026, 3:35 pm: rate-limit rule added on `dremilypsych.com`; `/stats/` password checked (read-only)
+
+Approved by Steve through the coordinator; `analytics.md` step 6.
+
+| What | Old | New | When |
+|---|---|---|---|
+| Rate limiting rule, zone `dremilypsych.com`, phase `http_ratelimit` | none | "Rate limit /api/m (stats counter)": when the path equals `/api/m`, count per IP address (and Cloudflare data centre), more than 30 requests in 10 seconds, block that IP for 10 seconds (answers 429) | 3:34 pm (20:34 UTC) |
+
+Verified: it took about 40 seconds to apply; then a burst of 100 posts returned 97 x 204 and 3 x 429, and a single post after the 10 second pause returned 204 again. `/stats/` still 401, home 200. The test used empty messages, which the counter drops without storing, so no numbers were added.
+
+Statistics password, read-only: deployment `09477c2a` is production with `STATS_PASSWORD` present as an encrypted production secret (name only; value not read), the `DB` D1 binding present, and Functions in use (`uses_functions` true). So `wrangler.toml` and `functions/` were in the bundle. `/stats/`, `/api/stats` and `/stats/data` answer 401 with a Basic challenge without credentials and with a wrong one, as designed. The secret's value cannot be compared from here; if the right password is refused, the stored value differs from the one Steve holds and it should be set again with `wrangler pages secret put STATS_PASSWORD` (a new value, shared privately). A changed Pages secret takes effect on the next deployment, so one redeploy follows.
+
+DNSSEC for `dremilywh.com`: not changed. Plan sent to the coordinator as text.
+
+### 14 December 2026, 3:45 pm: launch build redeployed so the new statistics password takes effect
+
+Steve set a new `STATS_PASSWORD` (Production) in the Pages dashboard; this session did not see or handle the value. Same build, no other change; Steve allowed the deploy command again.
+
+| What | Old | New | When |
+|---|---|---|---|
+| Pages production deployment, project `dremilypsych`, branch `main` | `09477c2a` (commit `06229ec`) | `f9adbd27` (commit `06229ec`, the same launch build) | about 3:43 pm (20:43 UTC) |
+
+Rollback: `09477c2a` (same build, previous secret value) or `649a08ba` (`42662f5`, `noindex`).
+
+Verified: home 200; `robots.txt` allows crawling; no robots meta on Home; `/stats/` and `/api/stats` 401 without credentials, `/stats/` 401 with a wrong password; `POST /api/m` 204; missing page 404; `STATS_PASSWORD` present as a production secret (name only). A correct-password login was not tested from here, because this session does not hold the password; Steve should try it.
+
 ### 14 December 2026, 3:46 pm: this session's outside watch ended. Seen from outside only; nothing changed by this session.
 
 - About 20:19 UTC: the launch session's changes became visible. The new site's home page has no robots tag and `robots.txt` allows crawling and names the sitemap. `www.dremilywh.com/` and `/home` answer 302 to `https://www.dremilypsych.com/`; `/sign-in`, `/request` (query kept) and a made-up path answer 302 to the same path on `emily-wojniak-heselton.clientsecure.me`; the portal's own home address ends at the new site in two hops, with no loop. The launch session's own log is the record of what it changed.
