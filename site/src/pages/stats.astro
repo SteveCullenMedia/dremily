@@ -1,0 +1,121 @@
+---
+/* The private statistics page for Dr. Emily: /stats/. Not linked from any page, not in the sitemap,
+   never indexed, and served only with the password (functions/stats/_middleware.js).
+   The numbers are drawn by src/scripts/stats.js from /stats/data. See notes/analytics.md. */
+import Base from '../layouts/Base.astro';
+import statsCss from '../styles/stats.css?url';
+import statsJs from '../scripts/stats.js?url';
+---
+<Base page="stats" path="/stats/" title="Site statistics | Dr. Emily" description="Private statistics for the practice." noindex>
+<link slot="head" rel="stylesheet" href={statsCss}>
+<div class="view st" id="stats">
+
+  <section class="band band--green st-top" aria-labelledby="st-title">
+    <div class="wrap">
+      <p class="label">Private page for Dr. Emily</p>
+      <h1 class="st-h1" id="st-title">Site statistics</h1>
+      <p class="st-top__lede">How many visits the website had, where they came from, and which buttons were pressed. Everything here is an anonymous daily total. Nothing identifies anyone.</p>
+    </div>
+  </section>
+
+  <section class="band band--cream st-body" aria-label="Statistics">
+    <div class="wrap">
+
+      <noscript><p class="st-msg">This page needs JavaScript to show the numbers.</p></noscript>
+
+      <div class="st-controls">
+        <fieldset class="st-range">
+          <legend>Show the last</legend>
+          <div class="st-range__opts">
+            <label><input type="radio" name="range" value="7"><span>7 days</span></label>
+            <label><input type="radio" name="range" value="30" checked><span>30 days</span></label>
+            <label><input type="radio" name="range" value="90"><span>90 days</span></label>
+            <label><input type="radio" name="range" value="365"><span>12 months</span></label>
+          </div>
+        </fieldset>
+        <p class="st-period" id="st-period" role="status" aria-live="polite">Loading the numbers…</p>
+      </div>
+
+      <div class="st-msg" id="st-msg" hidden></div>
+
+      <div id="st-content" hidden>
+
+        <div class="st-msg st-msg--quiet" id="st-empty" hidden>
+          <p><strong>Nothing has been counted in this period yet.</strong> Counting starts with the first visit after the site goes live. Until then every number below is zero.</p>
+        </div>
+
+        <!-- headline numbers -->
+        <section class="st-sec" aria-labelledby="st-h-headline">
+          <h2 class="vh" id="st-h-headline">Headline numbers</h2>
+          <ul class="st-tiles" id="st-tiles"></ul>
+        </section>
+
+        <aside class="st-notes" aria-labelledby="st-h-notes">
+          <h2 class="st-h3" id="st-h-notes">How to read these numbers</h2>
+          <ul>
+            <li><strong>Visits are not people.</strong> A visit is one browser tab opening the site. The same person coming back tomorrow, or on their phone, is a new visit. The site deliberately cannot tell.</li>
+            <li><strong>A button press is not a booking.</strong> The site sees that “Request a free 15-minute consultation” was pressed. What happens next, inside SimplePractice or in someone's email, is not visible here.</li>
+            <li><strong>The real numbers are a little higher.</strong> Browsers that ask not to be tracked (Global Privacy Control or Do Not Track) are not counted at all.</li>
+            <li><strong>Nothing here identifies anyone.</strong> No cookies, no IP addresses, no names. Only daily totals are kept. Places are approximate and come from the network a visitor is on.</li>
+          </ul>
+        </aside>
+
+        <!-- visits over time -->
+        <section class="st-sec" aria-labelledby="st-h-time">
+          <h2 class="st-h2" id="st-h-time">Visits over time</h2>
+          <p class="st-sub" id="st-time-sub"></p>
+          <div class="st-chart" id="st-chart"></div>
+          <details class="st-details">
+            <summary>Show these numbers as a table</summary>
+            <div class="st-scroll" id="st-time-table" tabindex="0" role="region" aria-label="Visits and page views over time, as a table"></div>
+          </details>
+        </section>
+
+        <div class="st-cols">
+          <section class="st-sec" aria-labelledby="st-h-pages">
+            <h2 class="st-h2" id="st-h-pages">Most-read pages</h2>
+            <p class="st-sub">Page views count every time a page is opened. “Visits began here” is how many visits started on that page.</p>
+            <div id="st-pages"></div>
+          </section>
+          <section class="st-sec" aria-labelledby="st-h-sources">
+            <h2 class="st-h2" id="st-h-sources">Where visits come from</h2>
+            <p class="st-sub">The website a visitor was on just before. Only the site's name is kept, never the page or what was searched for.</p>
+            <div id="st-sources"></div>
+          </section>
+        </div>
+
+        <section class="st-sec" aria-labelledby="st-h-places">
+          <h2 class="st-h2" id="st-h-places">Where visitors are</h2>
+          <p class="st-sub">Approximate, from the network each visit came through. A phone on mobile data often shows a nearby larger city.</p>
+          <div class="st-cols st-cols--3">
+            <div><h3 class="st-h3">Ohio cities</h3><div id="st-cities"></div></div>
+            <div><h3 class="st-h3">States</h3><div id="st-states"></div></div>
+            <div><h3 class="st-h3">Countries</h3><div id="st-countries"></div></div>
+          </div>
+        </section>
+
+        <section class="st-sec" aria-labelledby="st-h-buttons">
+          <h2 class="st-h2" id="st-h-buttons">Buttons pressed, and where</h2>
+          <p class="st-sub">Each button appears in several places on the site. This shows which placements people actually use.</p>
+          <div class="st-cols st-cols--3" id="st-buttons"></div>
+        </section>
+
+        <div class="st-cols">
+          <section class="st-sec" aria-labelledby="st-h-devices">
+            <h2 class="st-h2" id="st-h-devices">Phone, tablet or computer</h2>
+            <p class="st-sub">The kind of device each visit was made on. Some iPads describe themselves as computers.</p>
+            <div id="st-devices"></div>
+          </section>
+          <section class="st-sec" aria-labelledby="st-h-out">
+            <h2 class="st-h2" id="st-h-out">Other links followed</h2>
+            <p class="st-sub">Links to other websites, by the site they lead to.</p>
+            <div id="st-outbound"></div>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+<script slot="scripts" is:inline src={statsJs}></script>
+</Base>
