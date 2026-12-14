@@ -14,7 +14,7 @@ const { page } = Astro.props;
     <button type="button" class="header__menu" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
       <ul class="nav__list">
-        <li><a href="/#services">Services</a></li>
+        <li><a href="/services/" aria-current={page === 'services' ? 'page' : undefined}>Services</a></li>
         <li><a href="/#process">How It Works</a></li>
         <li><a href="/fees/" aria-current={page === 'fees' ? 'page' : undefined}>Fees</a></li>
         <li><a href="/about/" aria-current={page === 'about-me' ? 'page' : undefined}>About</a></li>
