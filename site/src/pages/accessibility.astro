@@ -1,0 +1,80 @@
+---
+/* Accessibility Statement. Every claim here is one the build can back up (notes/legal-pages.md).
+   It does not claim full conformance and says nothing about the office building, which is not yet
+   known. If an independent audit is done, say so here. */
+import Base from '../layouts/Base.astro';
+import DocToc from '../components/DocToc.astro';
+import DocEnd from '../components/DocEnd.astro';
+import docCss from '../styles/doc.css?url';
+import docJs from '../scripts/doc.js?url';
+
+const title = 'Accessibility Statement | Dr. Emily';
+const description = 'How this website is built to be usable by everyone, what has and has not been checked, and how to tell Dr. Emily about a problem.';
+
+const toc = [
+  { id: 'ac-aim', text: 'What I aim for' },
+  { id: 'ac-built', text: 'How the site is built' },
+  { id: 'ac-motion', text: 'Motion' },
+  { id: 'ac-checked', text: 'What has been checked' },
+  { id: 'ac-others', text: 'Parts run by others' },
+  { id: 'ac-problem', text: 'Tell me about a problem' },
+];
+---
+<Base page="accessibility" path="/accessibility/" title={title} description={description}>
+<link slot="head" rel="stylesheet" href={docCss}>
+<div class="view doc" id="accessibility">
+
+  <section class="band band--green doc-open" aria-labelledby="ac-title">
+    <svg class="doc-open__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap">
+      <p><a class="tlink doc-back" href="/"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg> Back to the home page</a></p>
+      <p class="label">Dr. Emily Wojniak-Heselton, LLC</p>
+      <h1 class="h-xl" id="ac-title">Accessibility <em>Statement</em></h1>
+      <p class="lede">I want everyone to be able to use this website, whatever device, software or settings they rely on.</p>
+    </div>
+  </section>
+
+  <section class="band band--cream doc-body" aria-label="Accessibility statement">
+    <div class="wrap doc-grid">
+      <DocToc items={toc} />
+
+      <div class="doc-text">
+        <h2 id="ac-aim">What I aim for</h2>
+        <p class="doc-first">This website is designed to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA.</p>
+
+        <h2 id="ac-built">How the site is built</h2>
+        <ul>
+          <li><span class="doc-term">Keyboard.</span> Every page can be used with a keyboard alone. The first Tab on each page offers “Skip to main content”, and the item that has focus is always outlined.</li>
+          <li><span class="doc-term">Photos.</span> Every photo has a text description.</li>
+          <li><span class="doc-term">Text size and small screens.</span> You can enlarge the text, and the pages rearrange themselves down to the width of a phone without sideways scrolling.</li>
+          <li><span class="doc-term">Structure.</span> Headings and page regions are marked up in order, so a screen reader can move through a page by its outline.</li>
+          <li><span class="doc-term">Sound and video.</span> Nothing plays sound or video on its own.</li>
+          <li><span class="doc-term">Time.</span> Nothing on the site has a time limit.</li>
+        </ul>
+
+        <h2 id="ac-motion">Motion</h2>
+        <p>Some pages move as you read them. If your device is set to reduce motion, the site respects that and stays still. You can also switch the movement off yourself with “Motion effects” at the foot of any page.</p>
+
+        <h2 id="ac-checked">What has been checked</h2>
+        <p>The site has been checked against the guidelines by the people who built it. It has not yet had an independent audit, so I do not claim that every page fully conforms. If you find something that does not work for you, I would like to know.</p>
+
+        <h2 id="ac-others">Parts run by others</h2>
+        <p>The client portal is run by SimplePractice, and the sites this website links to are run by their own owners. Their accessibility may differ from this website's.</p>
+
+        <h2 id="ac-problem">Tell me about a problem</h2>
+        <p>If any part of this website is hard to use, or you cannot get to something you need, call or email me. It helps to know which page you were on and what you were using.</p>
+        <address class="doc-contact">
+          <strong>Dr. Emily Wojniak-Heselton, LLC</strong><br>
+          <a href="tel:+16142857511">6<span class="k14">1</span>4.285.7511</a><br>
+          <a href="mailto:emily@dremilywh.com?subject=Website%20accessibility">emily@dremilywh.com</a>
+        </address>
+        <p>Email is not a secure channel, so please leave sensitive health details out of your message.</p>
+
+        <DocEnd current="accessibility" />
+      </div>
+    </div>
+  </section>
+
+</div>
+<script slot="scripts" is:inline src={docJs}></script>
+</Base>

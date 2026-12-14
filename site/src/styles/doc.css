@@ -1,0 +1,112 @@
+/* Dr. Emily · the three reading pages: Notice of Privacy Practices, Website Privacy and the
+   Accessibility Statement. Calm, well-set documents in the site's own design language: the bands,
+   .wrap, .label, the heading and link classes all come from site.css; this file only adds the
+   reading column, the "On this page" index, and a print stylesheet. Classes start with doc-.
+   Nothing here animates beyond what the standard classes already do. */
+
+/* ---------- opening band --------------------------------------------------- */
+.doc-open { padding-block: clamp(2rem, 4vw, 3.25rem) clamp(3rem, 6vw, 5rem); overflow: hidden; }
+.doc-open__sprig { position: absolute; right: calc(var(--gut) - 1rem); bottom: -1.5rem; width: clamp(9rem, 24vw, 21rem); height: auto; aspect-ratio: 187 / 136; fill: var(--green-600); opacity: .55; pointer-events: none; }
+.doc-open .wrap { position: relative; }
+.doc-open .label { margin-top: clamp(2rem, 4vw, 3.25rem); }
+.doc-open h1 { max-width: 16ch; }
+.doc-open .lede { margin-top: 1.6rem; max-width: 40rem; }
+.doc-open__date { margin-top: 1.25rem; font-size: var(--small); color: var(--muted); }
+.doc-open .doc-print { margin-top: 2rem; }
+
+/* "Back to the home page": the site's arrow link with the arrow turned round */
+.doc-back { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding-block: 0; }
+.doc-back > .i { transform: scaleX(-1); }
+.doc-back:hover > .i { transform: scaleX(-1) translateX(5px); }
+
+/* ---------- body: index beside a reading column ------------------------------ */
+.doc-body { padding-block: clamp(3rem, 6vw, 5.5rem) clamp(4rem, 8vw, 7rem); }
+.doc-grid { display: grid; gap: 2.5rem; }
+.doc-text { max-width: 41rem; min-width: 0; font-size: 1.125rem; line-height: 1.68; overflow-wrap: break-word; }
+
+.doc-toc { align-self: start; border-top: var(--frame) solid var(--green-700); background: var(--cream-200); padding: 1.25rem 1.4rem 1.1rem; }
+.doc-toc ol { margin-top: .6rem; }
+.doc-toc li + li { border-top: 1px solid var(--rule); }
+.doc-toc a { display: block; padding: .7rem 0; font-size: 1rem; line-height: 1.35; font-weight: 500; color: var(--green-800); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: .22em; transition: text-decoration-color .2s; }
+.doc-toc a:hover { text-decoration-color: var(--sage-500); }
+.doc-toc a[aria-current] { text-decoration-color: var(--green-700); }
+@media (min-width: 64rem) {
+  .doc-grid { grid-template-columns: 17rem minmax(0, 41rem); gap: clamp(3rem, 6vw, 6.5rem); }
+  .doc-toc { position: sticky; top: calc(var(--hc) + 1.75rem); max-height: calc(100vh - var(--hc) - var(--bar-h) - 3.5rem); overflow-y: auto; }
+}
+
+/* ---------- the text itself -------------------------------------------------- */
+.doc-text h2 { font-size: clamp(1.6rem, 2.4vw, 2.05rem); line-height: 1.16; margin-top: 3.25rem; padding-top: 2.25rem; border-top: 1px solid var(--rule); }
+.doc-text > :first-child, .doc-text > section:first-child > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.doc-text h3 { font-size: 1.3rem; line-height: 1.25; margin-top: 2.25rem; }
+.doc-text :is(h2, h3) + * { margin-top: 1.1rem; }
+.doc-text p + p, .doc-text p + ul, .doc-text ul + p, .doc-text p + .doc-box, .doc-text .doc-box + p, .doc-text ul + .doc-box, .doc-text p + address, .doc-text address + p { margin-top: 1.1em; }
+.doc-text a { font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; text-decoration-color: var(--sage-500); transition: text-decoration-color .2s; }
+.doc-text a:hover { text-decoration-color: currentColor; }
+.doc-text a[href^="tel:"] { white-space: nowrap; }
+
+.doc-text ul > li { position: relative; padding-left: 1.6rem; }
+.doc-text ul > li + li { margin-top: .7em; }
+.doc-text ul > li::before { content: ""; position: absolute; left: .15rem; top: .62em; width: .44rem; height: .44rem; background: var(--sage-500); }
+.doc-text ul ul { margin-top: .7em; }
+.doc-text ul ul > li + li { margin-top: .4em; }
+.doc-text ul ul > li::before { background: none; border: 1.5px solid var(--sage-700); }
+.doc-text li > p + p { margin-top: .7em; }
+
+/* a line that introduces a list ("We are required by law to:") and the run-in title of a list item */
+.doc-lead { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.2rem; line-height: 1.35; color: var(--green-700); }
+.doc-term { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.08em; color: var(--green-700); }
+.doc-first { font-size: clamp(1.2rem, 1.55vw, 1.36rem); line-height: 1.5; color: var(--green-800); }
+
+/* a set-off block: the summary of another company's policy, a contact card */
+.doc-box { background: var(--cream-200); border-left: var(--frame) solid var(--green-700); padding: 1.4rem 1.5rem 1.5rem; }
+.doc-box > .label + * { margin-top: .75rem; }
+.doc-contact { line-height: 1.75; }
+.doc-contact strong { color: var(--green-800); }
+
+/* ---------- end of the page -------------------------------------------------- */
+.doc-end { margin-top: 3.5rem; padding-top: 1.75rem; border-top: var(--frame) solid var(--green-700); display: grid; gap: 1rem; }
+.doc-end__more { font-size: var(--small); color: var(--muted); }
+.doc-end__more a { margin-right: 1.25rem; white-space: nowrap; display: inline-block; padding-block: .55rem; }
+
+/* the print button needs the script; without it the button stays hidden (it carries [hidden]) */
+.doc-print .i { width: 1.2rem; height: 1.2rem; }
+.doc-print:hover > .i { transform: none; }
+
+/* ---------- on paper ---------------------------------------------------------
+   Only the document: no header, navigation, contact bar, footer, index, buttons or decoration.
+   Black on white, in the site's own typefaces, sized for a letter or A4 sheet. */
+@media print {
+  @page { margin: 18mm 17mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  body { font-size: 11pt; }
+  .header, .footer, .cbar, .soon, .skip, .doc-toc, .doc-back, .doc-print, .doc-open__sprig, .doc-end, .fx-only { display: none !important; }
+  html::before, html::after, body::before, body::after { display: none !important; content: none !important; }
+  .band { background: none !important; color: #000 !important; --fg: #000; --head: #000; --acc: #000; --muted: #000; --lab: #000; --rule: #777; }
+  .wrap { width: 100% !important; }
+  .doc-open { padding: 0 0 12pt; border-bottom: 1.5pt solid #000; overflow: visible; }
+  .doc-open .label { margin-top: 0; font-size: 9pt; }
+  .doc-open h1 { font-size: 24pt; line-height: 1.1; max-width: none; letter-spacing: -.01em; }
+  .doc-open h1 em { color: #000; }
+  .doc-open .lede { font-size: 12pt; margin-top: 8pt; max-width: none; }
+  .doc-open__date { font-size: 10pt; margin-top: 6pt; }
+  .doc-body { padding: 14pt 0 0; }
+  .doc-grid { display: block; }
+  .doc-text { max-width: none; font-size: 11pt; line-height: 1.45; }
+  .doc-text h2 { font-size: 15pt; margin-top: 16pt; padding-top: 0; border-top: 0; break-after: avoid; }
+  .doc-text h3 { font-size: 12.5pt; margin-top: 12pt; break-after: avoid; }
+  .doc-text :is(h2, h3) + * { margin-top: 6pt; }
+  .doc-lead { font-size: 11.5pt; color: #000; break-after: avoid; }
+  .doc-term, .doc-first, .doc-contact strong { color: #000; }
+  .doc-first { font-size: 11.5pt; }
+  .doc-text p { orphans: 3; widows: 3; }
+  .doc-text ul > li + li { margin-top: 5pt; }
+  .doc-text ul > li::before { background: #000; top: .55em; width: 4pt; height: 4pt; }
+  .doc-text ul ul > li::before { background: none; border: .75pt solid #000; }
+  .doc-text ul ul > li { break-inside: avoid; }
+  .doc-text a { color: #000; text-decoration: none; font-weight: inherit; }
+  .doc-box { background: none; border-left: 2pt solid #000; padding: 0 0 0 10pt; break-inside: avoid; }
+  /* the title's word-by-word rise must not leave words hidden on paper */
+  .fx .fxh .fxw { display: inline !important; clip-path: none !important; }
+  .fx .fxh .fxw > span { display: inline !important; transform: none !important; transition: none !important; }
+}

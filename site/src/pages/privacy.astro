@@ -1,0 +1,129 @@
+---
+/* Website Privacy: how this website handles information, and a summary of the privacy policy of
+   the client portal (SimplePractice). Every statement about the website here is a fact of the
+   launch build (see notes/legal-pages.md for the list and where each comes from). If the site
+   changes (a form, a new script, a different host, different counting), this page must change. */
+import Base from '../layouts/Base.astro';
+import DocToc from '../components/DocToc.astro';
+import DocEnd from '../components/DocEnd.astro';
+import docCss from '../styles/doc.css?url';
+import docJs from '../scripts/doc.js?url';
+
+/* The date this page was last changed, as it should read, for example 'January 4, 2027'. While it
+   is null the line is not shown. To be set at launch: see notes/legal-pages.md. */
+const lastUpdated: string | null = null;
+
+const title = 'Website Privacy | Dr. Emily';
+const description = 'How this website handles information: no forms, no accounts, no cookies and no advertising trackers. Anything personal goes through the secure client portal, which is run by SimplePractice.';
+
+const PORTAL_POLICY = 'https://emily-wojniak-heselton.clientsecure.me/privacy';
+
+const toc = [
+  { id: 'wp-short', text: 'The short version' },
+  { id: 'wp-not', text: 'What this website does not do' },
+  { id: 'wp-tab', text: 'What your browser keeps while the tab is open' },
+  { id: 'wp-count', text: 'Anonymous counting' },
+  { id: 'wp-host', text: 'Hosting' },
+  { id: 'wp-email', text: 'Email' },
+  { id: 'wp-portal', text: 'The client portal and SimplePractice' },
+  { id: 'wp-links', text: 'Links to other sites' },
+  { id: 'wp-questions', text: 'Questions' },
+];
+---
+<Base page="website-privacy" path="/privacy/" title={title} description={description}>
+<link slot="head" rel="stylesheet" href={docCss}>
+<div class="view doc" id="website-privacy">
+
+  <section class="band band--green doc-open" aria-labelledby="wp-title">
+    <svg class="doc-open__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap">
+      <p><a class="tlink doc-back" href="/"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg> Back to the home page</a></p>
+      <p class="label">Dr. Emily Wojniak-Heselton, LLC</p>
+      <h1 class="h-xl" id="wp-title">Website <em>Privacy</em></h1>
+      <p class="lede">This website does not collect private information. Anything personal goes through the secure client portal, which is run by SimplePractice.</p>
+      {lastUpdated && <p class="doc-open__date">Last updated: {lastUpdated}</p>}
+    </div>
+  </section>
+
+  <section class="band band--cream doc-body" aria-label="Website privacy">
+    <div class="wrap doc-grid">
+      <DocToc items={toc} />
+
+      <div class="doc-text">
+        <h2 id="wp-short">The short version</h2>
+        <p class="doc-first">You can read every page of this website without telling me who you are. There are no forms to fill in and no accounts, no cookies and no advertising trackers.</p>
+        <p>This page covers the website only. How I protect the health information of the people I work with is described in my <a href="/privacy-practices/">Notice of Privacy Practices</a>.</p>
+
+        <h2 id="wp-not">What this website does not do</h2>
+        <ul>
+          <li><span class="doc-term">No forms and no accounts.</span> Nothing you type on this site is sent anywhere.</li>
+          <li><span class="doc-term">The fee estimator stays with you.</span> It runs in your own browser. Your answers are not stored and are not sent to me or to anyone else.</li>
+          <li><span class="doc-term">No cookies.</span> This site does not set any.</li>
+          <li><span class="doc-term">No advertising trackers.</span></li>
+          <li><span class="doc-term">Nothing loaded from other companies.</span> The fonts, images, scripts and the map on the Contact page are all served by this site, so reading a page does not tell another company's servers that you were here.</li>
+        </ul>
+
+        <h2 id="wp-tab">What your browser keeps while the tab is open</h2>
+        <p>Your browser gives each tab a small storage area of its own, called session storage. It is cleared when you close the tab, and what is in it is never sent anywhere. This site keeps three small markers there:</p>
+        <ul>
+          <li>your choice, if you switch “Motion effects” off at the foot of a page, so that it stays off from page to page;</li>
+          <li>a marker for the transition between one page and the next; and</li>
+          <li>a marker that this visit has already been counted (see the next section).</li>
+        </ul>
+
+        <h2 id="wp-count">Anonymous counting</h2>
+        <p>So that I can see how the site is used, it counts page views and presses of a few buttons: request a consultation, email, phone, client portal, the map links, “Get started”, and whether the fee estimator was used (never its answers).</p>
+        <p>With each count the site keeps only:</p>
+        <ul>
+          <li>which page;</li>
+          <li>the day;</li>
+          <li>the domain of the site that referred you, if there was one;</li>
+          <li>the approximate place: country, state and city. The host works this out from your network address, and the address itself is not stored; and</li>
+          <li>the type of device: phone, tablet or computer.</li>
+        </ul>
+        <p>There are no cookies, no identifiers and no fingerprinting, and no IP addresses are stored. Only daily totals are kept.</p>
+        <p>If your browser sends Global Privacy Control or Do Not Track, your visit is not counted.</p>
+        <p>The totals stay in the practice's own hosting account. They are not sold or shared, and they go to no advertising network.</p>
+
+        <h2 id="wp-host">Hosting</h2>
+        <p>Cloudflare delivers these pages. Like any web host, it processes the network address of each request in order to deliver the page and to protect against abuse.</p>
+
+        <h2 id="wp-email">Email</h2>
+        <p>The email links on this site open your own mail app; the site itself sends nothing. Email is not a secure channel, so sensitive health details are better kept for the client portal or a phone call.</p>
+
+        <h2 id="wp-portal">The client portal and SimplePractice</h2>
+        <p>Anything personal, such as appointment requests, forms, messages and payments, is entered in the client portal and not on this website. The portal is run by SimplePractice. What you enter there is covered by SimplePractice's own privacy policy and by my <a href="/privacy-practices/">Notice of Privacy Practices</a>.</p>
+        <div class="doc-box">
+          <p class="label">SimplePractice's Client Portal Privacy Policy, in summary</p>
+          <p>This is my summary of the policy SimplePractice publishes for the client portal, which gives its date as September 2, 2022. The policy itself is what applies; please read it in full before relying on any point here.</p>
+          <ul>
+            <li><span class="doc-term">Who it covers.</span> People who use the client web portal and mobile app, including telehealth, of a provider who uses SimplePractice.</li>
+            <li><span class="doc-term">What SimplePractice collects.</span> Depending on how you use the portal: identifiers and contact details; billing information; audio, electronic and visual information, for telehealth and file attachments; appointment information; and sensitive personal information it holds on your provider's behalf, such as health status, card numbers, identification and the secure messages you exchange with your provider. It also collects internet and device activity and draws inferences about preferences, which it says it does in an anonymized format. If you choose to sign in through a service such as Google, it receives information from that service.</li>
+            <li><span class="doc-term">How it says it uses it.</span> To provide the portal and support, process billing, verify your identity and let you sign documents, measure and improve its services, detect security incidents, and meet its legal obligations.</li>
+            <li><span class="doc-term">Who it may share it with.</span> Your provider; companies that provide services to SimplePractice, under contract; its parent and affiliate companies, for analytics and internal business purposes; third parties where a legal process or the protection of rights and safety requires it, or where you have consented; and a successor in a corporate transaction. The policy says SimplePractice does not sell your personal information.</li>
+            <li><span class="doc-term">Cookies.</span> Unlike this website, the portal uses cookies and similar technologies, and the policy says it does not respond to Do Not Track signals.</li>
+            <li><span class="doc-term">Your choices.</span> To change or delete what is in the portal, the policy asks you to contact your provider, which here means me. It also sets out rights for residents of California and Virginia, and gives <a href="mailto:privacy@simplepractice.com">privacy@simplepractice.com</a> for requests to SimplePractice itself.</li>
+            <li><span class="doc-term">Keeping and securing it.</span> The policy says information is kept for as long as it remains in your provider's client list and as needed for the services and legal obligations, that sensitive information is encrypted in transmission, and that no method of transmission or storage is completely secure.</li>
+          </ul>
+          <p><a href={PORTAL_POLICY} rel="noopener">Read SimplePractice's Client Portal Privacy Policy in full</a></p>
+        </div>
+
+        <h2 id="wp-links">Links to other sites</h2>
+        <p>This site links to other sites: SimplePractice, LinkedIn, Google Maps, Apple Maps, cms.gov and the pages listed on <a href="/media/">Media</a>. Once you follow a link, that site's own privacy policy applies.</p>
+
+        <h2 id="wp-questions">Questions</h2>
+        <p>If you have a question about privacy on this website, call or email me.</p>
+        <address class="doc-contact">
+          <strong>Dr. Emily Wojniak-Heselton, LLC</strong><br>
+          <a href="tel:+16142857511">6<span class="k14">1</span>4.285.7511</a><br>
+          <a href="mailto:emily@dremilywh.com">emily@dremilywh.com</a>
+        </address>
+
+        <DocEnd current="privacy" />
+      </div>
+    </div>
+  </section>
+
+</div>
+<script slot="scripts" is:inline src={docJs}></script>
+</Base>

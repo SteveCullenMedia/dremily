@@ -1,0 +1,14 @@
+---
+/* The foot of a reading page: the way back to the home page, and the other two reading pages. */
+interface Props { current: 'privacy-practices' | 'privacy' | 'accessibility' }
+const { current } = Astro.props;
+const pages = [
+  { id: 'privacy-practices', href: '/privacy-practices/', text: 'Notice of Privacy Practices' },
+  { id: 'privacy', href: '/privacy/', text: 'Website Privacy' },
+  { id: 'accessibility', href: '/accessibility/', text: 'Accessibility Statement' },
+].filter((p) => p.id !== current);
+---
+<div class="doc-end">
+  <p><a class="tlink doc-back" href="/"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg> Back to the home page</a></p>
+  <p class="doc-end__more">Also on this site: {pages.map((p) => <a href={p.href}>{p.text}</a>)}</p>
+</div>

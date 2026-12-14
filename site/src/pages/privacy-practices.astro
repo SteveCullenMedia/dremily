@@ -1,0 +1,168 @@
+---
+/* Notice of Privacy Practices.
+   A legal notice. The words are the supplied template's (source-material/notice-of-privacy-practices-template.pdf),
+   word for word, except for the substitutions listed in notes/legal-pages.md (the practice's legal
+   name, address and phone number in place of the other organization's; "our practice" for "our
+   service center" and "our clinic"). Do not reword, shorten or reorder anything here without the
+   practice's lawyer. */
+import Base from '../layouts/Base.astro';
+import DocToc from '../components/DocToc.astro';
+import DocEnd from '../components/DocEnd.astro';
+import docCss from '../styles/doc.css?url';
+import docJs from '../scripts/doc.js?url';
+
+/* The notice says "The effective date of the Notice will be posted on the first page." No date has
+   been given yet. Set it here as it should read, for example 'January 4, 2027'. While it is null the
+   line is not shown. LAUNCH BLOCKER: see notes/legal-pages.md. */
+const effectiveDate: string | null = null;
+
+const title = 'Notice of Privacy Practices | Dr. Emily';
+const description = 'Notice of Privacy Practices of Dr. Emily Wojniak-Heselton, LLC: how medical information about you may be used and disclosed and how you can get access to this information.';
+
+/* where written requests go: the practice's legal name and business address */
+const ADDR = 'Dr. Emily Wojniak-Heselton, LLC, 6055 Tain Drive, Suites 205-206, Dublin, Ohio 43017';
+
+const toc = [
+  { id: 'npp-pledge', text: 'Our Pledge Regarding Protected Health Information' },
+  { id: 'npp-rights', text: 'Your Privacy Rights with Respect to PHI' },
+  { id: 'npp-uses', text: 'The Ways We May Use and Disclose Your PHI' },
+  { id: 'npp-additional', text: 'Additional uses and disclosures for which authorization or opportunity to agree or object is not required by HIPAA.' },
+  { id: 'npp-other', text: 'Other Uses and Disclosures Made Only with your Written Permission' },
+  { id: 'npp-duties', text: 'Our Duties' },
+  { id: 'npp-complaints', text: 'Complaints' },
+];
+---
+<Base page="privacy-practices" path="/privacy-practices/" title={title} description={description}>
+<link slot="head" rel="stylesheet" href={docCss}>
+<div class="view doc" id="privacy-practices">
+
+  <section class="band band--green doc-open" aria-labelledby="npp-title">
+    <svg class="doc-open__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap">
+      <p><a class="tlink doc-back" href="/"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg> Back to the home page</a></p>
+      <p class="label">Dr. Emily Wojniak-Heselton, LLC</p>
+      <h1 class="h-xl" id="npp-title">Notice of <em>Privacy Practices</em></h1>
+      <p class="lede"><strong>This Notice describes how medical information about you may be used and disclosed and how you can get access to this information. Please review it carefully.</strong></p>
+      {effectiveDate && <p class="doc-open__date">Effective date: {effectiveDate}</p>}
+      <button type="button" class="btn btn--light btn--sm doc-print" data-doc-print hidden>Print this notice</button>
+    </div>
+  </section>
+
+  <section class="band band--cream doc-body" aria-label="The notice">
+    <div class="wrap doc-grid">
+      <DocToc items={toc} />
+
+      <div class="doc-text">
+        <h2 id="npp-pledge">Our Pledge Regarding Protected Health Information</h2>
+        <p>We understand that your health information is personal. We are committed to keeping your PHI safe.</p>
+        <p class="doc-lead">This Notice will tell you about:</p>
+        <ul>
+          <li>the ways we may use and disclose your PHI;</li>
+          <li>your privacy rights; and</li>
+          <li>our duties regarding PHI.</li>
+        </ul>
+        <p class="doc-lead">We are required by law to:</p>
+        <ul>
+          <li>make sure that your PHI is kept private;</li>
+          <li>give you this Notice of our legal duties and privacy practices;</li>
+          <li>notify you of a breach of unsecured PHI; and</li>
+          <li>follow the terms of the Notice that is currently in effect.</li>
+        </ul>
+
+        <h2 id="npp-rights">Your Privacy Rights with Respect to PHI</h2>
+        <p>The following is a list of your rights and how you may exercise these rights.</p>
+        <ul>
+          <li><span class="doc-term">Right to Request Restrictions.</span> You have the right to request a restriction or limitation on the PHI we use or disclose about you for treatment, payment, or healthcare operations. We are required to honor your request to restrict disclosures of PHI to a health plan where you have paid out of pocket in full for the health care item or service you have received. Otherwise, although we will consider your request, we are not required to agree to or abide by your request. You must make your request for any restrictions or limitations in writing to {ADDR}. In your request, you must tell us:
+            <ul>
+              <li>what PHI you want to limit;</li>
+              <li>whether you want to limit our use, disclosure, or both; and</li>
+              <li>to whom you want the limits to apply (for example, disclosures to your spouse).</li>
+            </ul>
+          </li>
+          <li><span class="doc-term">Right to Request Confidential Communications.</span> You have the right to request that we communicate with you in a confidential manner. You have the right to request that we communicate with you about your PHI in a certain way or at a certain location. For example, you may ask that we only contact you at work or by mail. You must make your request for confidential communications in writing to {ADDR}. We will accommodate reasonable requests. Your request must specify how or where you wish to be contacted. For example, if you wish to be contacted by telephone, then be sure to provide an appropriate telephone number.</li>
+          <li><span class="doc-term">Right to Review and Copy.</span> You have the right to review and obtain a copy of PHI that may be used to make decisions about your care. You must submit your request for your PHI in writing to {ADDR}. If you request a copy of the PHI, then we may charge a reasonable fee for the costs of copying, mailing, or other supplies associated with your request. Under very limited situations, you may not be allowed to review or obtain a copy of parts of your health information. For example, our health care provider may decide for clear treatment reasons that sharing your PHI with you will likely have an adverse effect on you. If your request is denied, you will be notified of this decision in writing and you may appeal this decision in writing to Dr. Emily Wojniak-Heselton, LLC.</li>
+          <li><span class="doc-term">Right to Amend.</span> If you feel that PHI we have about you is incorrect or incomplete, then you may ask us to change the PHI. You have the right to request a change for as long as the PHI is maintained by us. Submit your request to {ADDR}. Your request must be made in writing and include a reason that supports your request. We may deny your request if you ask us to change PHI that:
+            <ul>
+              <li>was not created by us;</li>
+              <li>is not part of our records;</li>
+              <li>is not part of the PHI which you would be permitted to see and get a copy of; or</li>
+              <li>we believe is accurate and complete.</li>
+            </ul>
+          </li>
+          <li><span class="doc-term">Right to an Accounting of Disclosures.</span> You have the right to request an accounting of disclosures of PHI. This is a list of certain disclosures of PHI we made in special situations listed below. These disclosures are not related to treatment, payment, or healthcare operations. When we make these disclosures, we are not required to obtain your authorization before we disclose your PHI to others. You must submit your request for an accounting of disclosures in writing to {ADDR}. Your request must tell us the calendar dates you want to see (the time period may include up to six years of information prior to the date of the request). Charges: There will be no charge for the first list you request within a 12-month period. We may charge you for the costs of providing any additional lists. We will tell you about any cost involved. You may choose to withdraw or modify your request before any costs are incurred.</li>
+          <li><span class="doc-term">Right to a Paper Copy of This Notice.</span> You have a right to receive a paper copy of this Notice at any time, even if you have received this Notice previously. To obtain a paper copy, please contact {ADDR}.</li>
+        </ul>
+
+        <h2 id="npp-uses">The Ways We May Use and Disclose Your PHI</h2>
+        <p>Federal law allows us to use or disclose your PHI without your permission for the following purposes:</p>
+        <ul>
+          <li><span class="doc-term">For Treatment.</span> For example, treatment may include:
+            <ul>
+              <li>Disclosing your PHI to doctors, nurses, technicians, student trainees, and other people who help with your care.</li>
+              <li>Coordinating services you need, such as prescriptions, lab work, and X-rays.</li>
+              <li>Contacting you for appointment reminders.</li>
+              <li>Contacting you about health related benefits and services.</li>
+              <li>Disclosing to a doctor or therapist outside of our practice for your treatment. For example, a cardiologist treating you for a heart condition may need to know that you have an anxiety disorder because increased stress and anxiety may exacerbate your hypertension and increase the risk for another heart attack.</li>
+              <li>Updating your health care providers about care you received.</li>
+            </ul>
+          </li>
+          <li><span class="doc-term">For Payment.</span> For example, payment may include:
+            <ul>
+              <li>Determining eligibility for health care services and pre-certifying benefits.</li>
+              <li>Coordinating benefits with insurance payers.</li>
+              <li>Billing and collecting for health care services provided.</li>
+              <li>Facilitating payment to another provider who has participated in your care.</li>
+            </ul>
+          </li>
+          <li><span class="doc-term">For Healthcare Operations.</span> For example, health care operations may include:
+            <ul>
+              <li>Improving quality of care.</li>
+              <li>Accrediting, certifying, licensing or credentialing health care providers.</li>
+              <li>Reviewing competence or qualifications of health care professionals.</li>
+              <li>Developing, maintaining and supporting computer systems.</li>
+              <li>Managing, budgeting and planning activities and reports.</li>
+              <li>Improving health care processes, reducing health care costs and assessing organizational performance for us and other health care providers and health plans that care for you.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="npp-additional">Additional uses and disclosures for which authorization or opportunity to agree or object is not required by HIPAA.</h2>
+        <ul>
+          <li>
+            <p><span class="doc-term">Research.</span> Research is one of the missions of our practice. All research projects are subject to a special approval process before we use or disclose PHI. We may contact you about research studies you may qualify for so that you can decide if you want to participate. If you qualify to participate in a research study, then you will be asked to sign a separate consent form to participate in the project that includes an authorization for use and possible disclosure of your information outside our practice.</p>
+            <p>There are other times when we may use your health information for research without authorization, such as, when a researcher is preparing a plan for a research project. For example, a researcher needs to examine patient medical records to identify patients with specific medical needs. The researcher must agree to use this information only to prepare a plan for a research study and may not use the information to contact you or conduct the study. These activities are considered to be preparatory to research. A researcher may review your records without your authorization after obtaining appropriate approvals from a specialized internal review board or privacy board.</p>
+          </li>
+          <li><span class="doc-term">As Required by Law.</span> We will disclose PHI about you when required to do so by federal, state, or local law.</li>
+          <li><span class="doc-term">Public Health Risks.</span> As required by law, we may disclose your PHI with public health authorities to prevent or control disease, injury, or disability.</li>
+          <li><span class="doc-term">Victims of Abuse, Neglect, or Domestic Violence.</span> We may disclose your PHI with government agencies authorized by law to receive reports of suspected child or elder abuse, neglect, or domestic violence if we believe that you have been a victim.</li>
+          <li><span class="doc-term">Health Oversight Activities.</span> We may disclose your PHI with a health oversight agency for activities permitted by law. For example, these activities may include audits, investigations, inspections, or licensure. Health care oversight agencies include government agencies that oversee the health care system, government benefit programs, and agencies that enforce civil rights laws.</li>
+          <li><span class="doc-term">Judicial and Administrative Proceedings.</span> We may disclose your PHI in the course of administrative or judicial proceedings, such as in response to a court order or subpoena as permitted by federal and state law.</li>
+          <li><span class="doc-term">Law Enforcement.</span> We may disclose your PHI to a law enforcement official if required or permitted by law for reasons such as reporting crimes occurring at our practice.</li>
+          <li><span class="doc-term">To Avert a Serious Threat to Health or Safety.</span> We may use and disclose your PHI when necessary to prevent a serious threat to your health and safety, the public’s health and safety, or another person’s health and safety.</li>
+          <li><span class="doc-term">Specialized Government Functions.</span> We may disclose your PHI to authorized federal officials for national security and intelligence, military, or veterans’ activities required by law.</li>
+          <li><span class="doc-term">Workers’ Compensation.</span> We may disclose your PHI to Workers' Compensation, as required by workers’ compensation laws or other similar programs. These programs provide benefits for work-related injuries or illnesses.</li>
+          <li><span class="doc-term">Disaster Relief Efforts.</span> We may use or disclose your PHI to a public or private entity authorized by law or by its charter to assist in disaster relief efforts, for the purpose of coordinating with such entity in the notification of your family member, personal representative or another person responsible for your care.</li>
+        </ul>
+
+        <h2 id="npp-other">Other Uses and Disclosures Made Only with your Written Permission</h2>
+        <p>All other uses and disclosures not described in the Notice will be made only with your written authorization. For example, we would not release your PHI to your supervisor for employment purposes without your permission as described in this Notice. You may revoke your permission, in writing, at any time. If you revoke your permission, then we will no longer use or disclose PHI about you for the reasons covered by your written permission, except to the extent that we have already used or disclosed your PHI. Most uses and disclosures of psychotherapy notes, uses and disclosure of PHI for marketing purposes, and disclosures that constitute a sale of PHI require your authorization. Other uses and disclosures not described in the Notice will be made only with your authorization.</p>
+
+        <h2 id="npp-duties">Our Duties</h2>
+        <ul>
+          <li><span class="doc-term">Notice Changes:</span> We reserve the right to change this Notice. We reserve the right to make the revised or changed Notice effective for PHI we already have about you and any PHI we receive in the future. Current copies of this Notice will be available at registration locations. The current Notice will also be posted at our web site. The effective date of the Notice will be posted on the first page.</li>
+          <li><span class="doc-term">Email:</span> We ask you not to use your personal email in contacting our Health Care Providers. Emails sent to and from your personal email address are not secure and could be read by a third party.</li>
+        </ul>
+
+        <h2 id="npp-complaints">Complaints</h2>
+        <p>If you believe your privacy rights have been violated, then you have the right to submit a complaint to us. Any complaints shall be made in writing or by telephone to {ADDR} or <a href="tel:+16142857511">6<span class="k14">1</span>4.285.7511</a>.</p>
+        <p>We encourage you to express any concerns you may have regarding the privacy of your information. You will not be retaliated against or penalized in any way for filing a complaint.</p>
+        <p>You may also file a written complaint with the Secretary of the U.S. Department of Health and Human Services, 200 Independence Avenue SW, Washington, D.C., 20201 or call toll free (877) 696-6775, by email to OCRComplaint@hhs.gov, or to Region V, Office for Civil Rights, U.S. Department of Health and Human Services, 233 N. Michigan Ave., Suite 240, Chicago, IL 60601, Voice Phone (312) 886-2359, FAX (312) 886-1807, or TDD (312) 353-5693.</p>
+
+        <DocEnd current="privacy-practices" />
+      </div>
+    </div>
+  </section>
+
+</div>
+<script slot="scripts" is:inline src={docJs}></script>
+</Base>
