@@ -129,3 +129,11 @@ Checked from here at 2:40 pm:
 - Measured by the outgoing coordinator at about 19:50 UTC, not by this session: Namecheap's servers already answer for `dremilywh.com` without signatures (no DNSKEY, no RRSIG); the registry no longer publishes the DS record; some of Google's public resolver nodes still held the old DS record with under six hours left, while answering lookups normally.
 - Agreed: the catch-all redirect to the client portal stays 302 for good.
 - Open with Steve: whether to change the nameservers today or keep to 2:40 pm Eastern on 15 December. This session's position is unchanged: the later time is the one with no risk to mail. Resolvers that fetched the DS record shortly before it was removed may hold it until then, and once the nameservers move, those resolvers would reject every answer for the domain, mail lookups included, until their copy expires.
+
+### 14 December 2026, 2:45 pm: Steve's decision: change the nameservers today. This session changed nothing.
+
+Relayed by the outgoing coordinator in Steve's words, "Change nameservers today", after he was given both views on the DNSSEC timing. His browser session on the Mac mini makes the change at Namecheap: confirm DNSSEC is still off, then Custom DNS with `piper.ns.cloudflare.com` and `yoxall.ns.cloudflare.com`, nothing else. The rollback, if mail lookups fail, is setting Nameservers back to "Namecheap BasicDNS"; that is Steve's to do.
+
+This session watches, read-only, every three minutes: the zone's status at Cloudflare, public NS and DS answers, every record in the zone against two public resolvers, and whether the old site still loads.
+
+Baseline just before the change (19:44 UTC): zone pending; public NS still `dns1` and `dns2.registrar-servers.com`; DS gone on both resolvers; all seven records match; `https://www.dremilywh.com/` and `/sign-in` answer 200; no edge certificate issued yet.
