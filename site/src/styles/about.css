@@ -1,0 +1,94 @@
+/* Dr. Emily · version 0.4.0 · styles for the About page only. Prefix every class with "ab-".
+   Plain rules are the page at rest (motion off, reduced motion, no script). Rules under html.fx
+   add the motion; js/about.js drives the parts that follow the scroll. */
+
+/* ---------- 1. Welcome ------------------------------------------------------- */
+.ab-hi { overflow: clip; padding-block: clamp(1.75rem, 3.6vw, 3.25rem) clamp(3.5rem, 7vw, 6.5rem); }
+.ab-hi__sprig { position: absolute; left: -11vw; bottom: -13vw; width: 56vw; height: 40.7vw; max-width: 58rem; max-height: 42.1rem; fill: var(--green-600); opacity: .45; transform: rotate(-14deg); pointer-events: none; }
+.ab-hi__grid { position: relative; display: grid; gap: clamp(2rem, 6vw, 2.75rem); }
+.ab-hi__head { container-type: inline-size; min-width: 0; }
+.ab-hi__eyebrow { margin-bottom: clamp(1rem, 2vw, 1.75rem); }
+.ab-hi__h1 { font-size: min(23.6cqw, 12.5rem); line-height: .9; letter-spacing: -0.038em; color: var(--cream-100); margin-top: 0 !important; margin-left: -.035em; white-space: nowrap; }
+.ab-hi__line { margin-top: clamp(1.1rem, 2.2vw, 1.9rem); font-family: var(--font-display); font-weight: 500; font-size: clamp(1.9rem, 6.6cqw, 3.5rem); line-height: 1.06; letter-spacing: -0.025em; color: var(--cream-100); text-wrap: balance; }
+.ab-hi__line em { font-style: italic; color: var(--sage-300); }
+.ab-hi__portrait { width: min(100% - 1.4rem, 24rem); margin-top: 0; }
+.ab-hi__portrait img { object-position: 42% 30%; }
+.ab-hi__body { max-width: 37rem; font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.55; }
+.ab-hi__body p + p { margin-top: .95em; }
+.ab-hi__next { margin-top: 1.5rem !important; font-size: var(--small); }
+.ab-down { transform: rotate(90deg); }
+a:hover > .ab-down { transform: rotate(90deg) translateX(5px); }
+@media (min-width: 60rem) {
+  .ab-hi__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr); grid-template-areas: "head pic" "body pic"; gap: clamp(1.75rem, 3vw, 2.75rem) clamp(3rem, 6vw, 6.5rem); align-items: start; }
+  .ab-hi__head { grid-area: head; align-self: end; }
+  .ab-hi__body { grid-area: body; }
+  .ab-hi__portrait { grid-area: pic; width: auto; align-self: center; max-width: min(100%, 62vh); justify-self: end; }
+}
+@media (min-width: 60rem) and (max-height: 46rem) { .ab-hi__portrait { max-width: min(100%, 58vh); } .ab-hi__h1 { font-size: min(19cqw, 11.5rem); } }
+
+/* ---------- 2a. A little about me: opening ------------------------------------ */
+.ab-me { display: block; }
+.ab-open__grid { display: grid; gap: clamp(2rem, 5vw, 3rem); }
+.ab-open__p { padding-top: clamp(1.25rem, 2.4vw, 2rem); border-top: var(--frame) solid var(--green-700); font-size: clamp(1.3rem, 2.05vw, 1.8rem); line-height: 1.45; max-width: 31em; color: var(--ink); text-wrap: pretty; }
+@media (min-width: 60rem) {
+  .ab-open__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(3rem, 6vw, 6.5rem); align-items: start; }
+  .ab-open__p { margin-top: .5rem; }
+}
+
+/* ---------- 2b. Deep roots ----------------------------------------------------- */
+.ab-roots { --rh: clamp(11rem, 15vw, 18rem); --x0: clamp(1.75rem, 6vw, 7rem); overflow: clip; padding-top: clamp(4rem, 8vw, 7.5rem); }
+.ab-roots__q { margin-top: 1.1rem; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.3rem, 6.6vw, 6.4rem); line-height: 1; letter-spacing: -0.03em; color: var(--cream-100); max-width: 12.5em; text-wrap: balance; }
+.ab-roots__q em { font-style: italic; color: var(--sage-300); }
+.ab-roots__ground { position: relative; margin-top: clamp(7.5rem, 13vw, 12rem); }
+.ab-roots__ground::before { content: ""; position: absolute; left: -100vw; right: -100vw; top: -1px; height: 2px; background: var(--sage-300); opacity: .75; }
+/* the foot of the sprig's stem sits exactly on the point the roots grow from (8% across and 89% down its artwork) */
+.ab-roots__sprig { --sw: clamp(6rem, 10.5vw, 10rem); position: absolute; left: var(--x0); bottom: 100%; width: var(--sw); height: auto; aspect-ratio: 186.98 / 135.82; margin: 0 0 calc(var(--sw) * -.088) calc(var(--sw) * -.082); fill: var(--cream-100); overflow: visible; transform-origin: 8% 89%; }
+.ab-roots__svg { display: block; height: var(--rh); width: calc(var(--rh) * 6.66667); max-width: none; margin-left: calc(var(--x0) - var(--rh) * .416667); fill: none; stroke: var(--sage-300); stroke-linecap: round; stroke-linejoin: round; }
+.ab-r0 { stroke-width: 3.2; }
+.ab-r1 { stroke-width: 2.1; opacity: .7; }
+.ab-r2 { stroke-width: 1.5; opacity: .5; }
+
+/* ---------- 2c. The long read -------------------------------------------------- */
+.ab-story__grid { display: grid; gap: clamp(2.75rem, 6vw, 4rem); }
+.ab-story__text { max-width: 39rem; }
+.ab-p { font-size: clamp(1.125rem, 1.4vw, 1.25rem); line-height: 1.7; text-wrap: pretty; }
+.ab-story .ab-p + .ab-p { margin-top: 1.35em; }
+.ab-lead { display: block; margin-bottom: .55em; padding-top: clamp(1.1rem, 2vw, 1.6rem); border-top: var(--frame) solid var(--green-700); font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(1.9rem, 3.5vw, 3.1rem); line-height: 1.05; letter-spacing: -0.028em; color: var(--green-700); text-wrap: balance; }
+.ab-lead em { font-style: italic; font-weight: 500; color: var(--sage-700); }
+.ab-story .ab-p + .ab-p:has(.ab-lead) { margin-top: clamp(2.75rem, 5vw, 4.25rem); }
+.ab-story__photo { width: min(100% - 1.4rem, 26rem); margin-top: 0; }
+.ab-story__photo img { object-position: 50% 60%; }
+@media (min-width: 60rem) {
+  .ab-story__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4.6fr); gap: clamp(3.5rem, 7vw, 7.5rem); align-items: start; }
+  .ab-story__photo { width: auto; position: sticky; top: calc(var(--hc) + 2.25rem); max-width: min(100%, 60vh); justify-self: end; }
+}
+
+/* ---------- 2d. Closing lines --------------------------------------------------- */
+.ab-end { overflow: clip; padding-bottom: clamp(7rem, 13vw, 11.5rem); }
+.ab-end__sprig { position: absolute; right: -8vw; top: -8vw; width: 46vw; height: 33.5vw; fill: var(--sage-300); opacity: .55; transform: rotate(10deg); pointer-events: none; }
+.ab-end__in { position: relative; }
+.ab-end__p { font-size: clamp(1.2rem, 1.7vw, 1.5rem); line-height: 1.5; max-width: 34em; text-wrap: pretty; }
+.ab-end__line { margin-top: clamp(1.75rem, 3.5vw, 3rem) !important; max-width: 9.5em; color: var(--green-800); }
+.ab-end__line em { color: var(--green-700); }
+.ab-end__sig { display: flex; align-items: center; gap: .9rem; margin-top: clamp(1.5rem, 3vw, 2.5rem) !important; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(1.6rem, 2.4vw, 2.1rem); color: var(--green-800); }
+.ab-end__sig span { width: 3rem; height: 3px; background: var(--green-800); }
+.ab-end__stem { position: absolute; left: 0; top: calc(100% + clamp(1.75rem, 3vw, 2.5rem)); width: 3px; height: clamp(5.25rem, 10vw, 9rem); background: var(--green-700); transform-origin: 50% 0; }
+
+/* ============================================================================
+   Motion (only while html has the class fx)
+   ============================================================================ */
+/* the portrait is uncovered from the bottom and its frame slides in behind it */
+.fx .ab-hi__portrait img { clip-path: inset(100% -3rem -4rem -3rem); transform: scale(1.16); transition: clip-path 1.3s cubic-bezier(.76, 0, .24, 1) .2s, transform 1.9s var(--ease) .2s; }
+.fx .ab-hi__portrait .framed-photo__f::before { opacity: 0; transform: translate(-1.2rem, -1.2rem); transition: opacity .9s .9s, transform 1.2s var(--ease) .9s; }
+.fx .ab-hi__portrait.ab-in img { clip-path: inset(0 -3rem -4rem -3rem); transform: none; }
+.fx .ab-hi__portrait.ab-in .framed-photo__f::before { opacity: 1; transform: none; }
+
+/* deep roots: --p runs 0 to 1 as the ground line climbs the screen (set by js/about.js).
+   The line is laid, the sprig comes up, and each root draws out in its turn (--a start, --b length of its turn). */
+.fx .ab-roots__ground::before { transform: scaleX(clamp(0, calc(var(--p, 0) * 2.4), 1)); transform-origin: calc(100vw + var(--x0)) 50%; }
+.fx .ab-roots__sprig { transform: scale(clamp(.12, calc(var(--p, 0) * 2.6 - .15), 1)) rotate(calc((1 - clamp(0, calc(var(--p, 0) * 2.6 - .15), 1)) * -24deg)); opacity: clamp(0, calc(var(--p, 0) * 9 - .6), 1); }
+.fx .ab-roots__svg { stroke-linecap: butt; }
+.fx .ab-roots__svg path { stroke-dasharray: 1 2; stroke-dashoffset: clamp(0, calc(1.004 - (var(--p, 0) - var(--a)) / var(--b) * 1.004), 1.004); }
+
+/* the stem grows toward Get started */
+.fx .ab-end__stem { transform: scaleY(var(--p, 0)); }

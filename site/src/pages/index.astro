@@ -1,0 +1,522 @@
+---
+import Base from '../layouts/Base.astro';
+import GetStartedHome from '../components/GetStartedHome.astro';
+import { schedulingMonth } from '../data/scheduling';
+
+/* Home. Title and description are the 0.4.2 preview's own. */
+const title = "Psychological Evaluations in Dublin, Ohio: ADHD, Autism, Learning and Mental Health | Dr. Emily";
+const description = "Comprehensive psychological evaluations for children, teens and adults in Dublin, Ohio, with a licensed psychologist who has more than 20 years in mental health. Free 15-minute consultation.";
+---
+<Base page="home" path="/" title={title} description={description}>
+<!-- =====================================================================
+     HOME
+     ===================================================================== -->
+<div class="view" id="home">
+
+  <!-- 1. Hero -->
+  <section class="hero band band--green" aria-labelledby="home-title">
+    <svg class="hero__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap hero__grid">
+      <p class="label hero__eyebrow">Dr. Emily <span class="sep" aria-hidden="true"></span> Dublin, Ohio</p>
+      <h1 class="hero__h1" id="home-title"><span class="hero__l1">Thoughtful <br class="br-m">answers.</span> <em class="hero__l2">A clear path <br class="br-m">forward.</em></h1>
+
+      <figure class="hero__portrait">
+        <div class="hero__ph"><img src="/img/dr-emily-seated.jpg" srcset="/img/w/dr-emily-seated-240.jpg 240w, /img/w/dr-emily-seated-320.jpg 320w, /img/w/dr-emily-seated-400.jpg 400w, /img/w/dr-emily-seated-480.jpg 480w, /img/w/dr-emily-seated-560.jpg 560w, /img/w/dr-emily-seated-640.jpg 640w, /img/w/dr-emily-seated-720.jpg 720w, /img/w/dr-emily-seated-900.jpg 900w, /img/dr-emily-seated.jpg 1067w" sizes="(min-width: 44em) 29rem, (min-width: 31em) 31.2rem, 101vw" width="1067" height="1600" alt="Dr. Emily, seated at a table, smiling."></div>
+      </figure>
+
+      <div class="hero__body" data-cta-zone>
+        <p class="hero__kw label">Comprehensive Psychological Evaluations</p>
+        <p class="hero__sub">An evaluation helps you make sense of what you've been noticing at school, at work or at home, and decide what to do next. I'm Dr.&nbsp;Emily, a licensed psychologist with more than 20 years in mental health.</p>
+        <p class="avail"><span class="avail__dot" aria-hidden="true"></span><span>Now scheduling <span data-sched>{schedulingMonth()}</span> evaluations for children, teens and adults.</span></p>
+        <div class="ctas">
+          <a class="cta cta--primary" href="https://emily-wojniak-heselton.clientsecure.me/request/service" rel="noopener" aria-label="Meet with Dr. Emily: request a free 15-minute consultation"><span class="cta__main">Meet with Dr. Emily</span><span class="cta__sub">A free 15-minute consultation</span></a>
+          <a class="cta cta--ghost" href="mailto:emily@dremilywh.com?subject=A%20question%20for%20Dr.%20Emily&amp;body=Hi%20Dr.%20Emily%2C%0A%0AI%27m%20asking%20about%3A%20(an%20evaluation%20for%20my%20child%20%2F%20my%20teen%20%2F%20myself%2C%20therapy%2C%20or%20training)%0A%0AMy%20name%3A%0APhone%20number%3A%0AA%20good%20time%20to%20reach%20me%3A"><span class="cta__main">Email me</span><span class="cta__sub">emily@dremilywh.com</span></a>
+        </div>
+        <p class="hero__links"><a class="tlink" href="#process">See how an evaluation works</a> <a class="tlink" href="https://www.cms.gov/nosurprises" rel="noopener">Your right to a Good Faith Estimate</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- proof strip: experience first, then who and where -->
+  <div class="proof band band--sage">
+    <ul class="wrap proof__list" aria-label="At a glance">
+      <li class="proof__lead"><a href="/about/">More than 20 years in mental&nbsp;health</a></li>
+      <li>Licensed Psychologist</li>
+      <li>Children, teens and adults</li>
+      <li>In person in Dublin</li>
+      <li>Telehealth across Ohio</li>
+    </ul>
+  </div>
+
+  <!-- 1b. Questions (v0.3.1): floating questions that pull straight into one line -->
+  <section class="band band--green-dark qsc" id="questions" aria-labelledby="qs-h">
+    <div class="qsc__pin">
+      <canvas class="qsc__canvas" aria-hidden="true"></canvas>
+      <div class="qsc__stage">
+        <p class="label qsc__eyebrow">It usually starts with a question</p>
+        <ul class="qsc__list" aria-label="Questions people bring to an evaluation">
+          <li>Why is reading still so hard?</li>
+          <li>Is it ADHD, anxiety, or both?</li>
+          <li>Why does school take so much out of her?</li>
+          <li>Have I always been this way?</li>
+          <li>Is he bored, or is something in the way?</li>
+          <li>Why do small things feel so big?</li>
+          <li>What would actually help?</li>
+          <li>Am I missing something?</li>
+          <li>Where do we even start?</li>
+        </ul>
+        <div class="qsc__end">
+          <svg class="qsc__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+          <h2 class="qsc__h" id="qs-h">Every question deserves a <em>thoughtful answer.</em></h2>
+          <p class="qsc__sub">That is what an evaluation is for.</p>
+        </div>
+      </div>
+      <p class="label qsc__hint" aria-hidden="true">Keep scrolling</p>
+    </div>
+  </section>
+
+  <!-- 2. Who it is for: three whole-card links into the fee estimator -->
+  <section class="band band--cream sec" id="who" aria-labelledby="who-h">
+    <div class="wrap">
+      <div class="sec__head sec__head--split rv">
+        <div>
+          <p class="label">Who I see</p>
+          <h2 class="h-xl" id="who-h">Who is the evaluation <em>for?</em></h2>
+        </div>
+        <p class="lede">Choose one to see what an evaluation involves and what it is likely to cost.</p>
+      </div>
+      <ul class="routes" id="routes">
+        <li><a class="route" href="/fees/?who=child#estimator" data-who="child">
+          <svg class="route__mark" aria-hidden="true"><use href="#sprig"/></svg>
+          <h3 class="route__t">My child</h3>
+          <p>You see your child's strengths and how hard they try. You may also notice that certain parts of school, friendships, or everyday routines take a lot out of them. An evaluation can help you make sense of what you and others are noticing and decide what support might help at home or at school.</p>
+          <span class="route__go">See what's involved <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a></li>
+        <li><a class="route" href="/fees/?who=teen#estimator" data-who="teen">
+          <svg class="route__mark" aria-hidden="true"><use href="#sprig"/></svg>
+          <h3 class="route__t">My teen</h3>
+          <p>Your teen may be putting a lot of energy into keeping up with school, managing stress, or finding where they fit. They may also have questions about themselves that are hard to put into words. An evaluation gives them a chance to share their perspective and helps you both understand what could make daily life more manageable.</p>
+          <span class="route__go">See what's involved <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a></li>
+        <li><a class="route" href="/fees/?who=self#estimator" data-who="self">
+          <svg class="route__mark" aria-hidden="true"><use href="#sprig"/></svg>
+          <h3 class="route__t">Myself</h3>
+          <p>Maybe you've had questions about how you learn, focus, relate to others, or handle the demands of daily life. Some of those questions may go back years. Others may have come up with a change at work, in college, or at home. An evaluation can help you make sense of your experiences and decide which supports or strategies are worth trying.</p>
+          <span class="route__go">See what's involved <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a></li>
+      </ul>
+      <p class="routes__after">Looking for therapy, caregiver consultation or training for a school? <a class="tlink" href="#services">See all services</a>.</p>
+    </div>
+  </section>
+
+  <!-- the changing word: the last word cross-fades and is underlined by hand each time; runs once, rests on the last phrase -->
+  <section class="swap band band--sage-solid" id="swap" aria-label="What I evaluate">
+    <svg class="swap__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap swap__wrap">
+      <p class="vh">Evaluations for ADHD, autism, dyslexia, learning differences, mental health, and the whole picture.</p>
+      <div class="swap__in" aria-hidden="true">
+        <p class="swap__lead">Evaluations for</p>
+        <ul class="swap__words">
+          <li class="swap__w is-on"><span>ADHD</span></li>
+          <li class="swap__w"><span>autism</span></li>
+          <li class="swap__w"><span>dyslexia</span></li>
+          <li class="swap__w"><span>learning differences</span></li>
+          <li class="swap__w"><span>mental health</span></li>
+          <li class="swap__w swap__w--last"><span>the whole picture</span></li>
+        </ul>
+        <p class="swap__ticks"><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i></p>
+      </div>
+    </div>
+    <button type="button" class="swap__pause" id="swap-pause" aria-pressed="false" aria-label="Pause the changing words"><span aria-hidden="true"></span></button>
+  </section>
+
+  <!-- 3. What is different here -->
+  <section class="band band--cream-alt sec" id="practice" aria-labelledby="practice-h">
+    <div class="wrap split">
+      <div class="split__aside rv">
+        <p class="label">How I practice</p>
+        <h2 class="h-xl" id="practice-h">Four things you can <em>expect</em></h2>
+        <p>You may have already spent months waiting for an evaluation, on top of the time you've spent wondering what might help you or your child. I opened my practice so I could give each person the time a careful evaluation takes. That means listening to what brought you in, choosing assessments that fit your questions, and talking through what the findings mean and what you can do next.</p>
+      </div>
+      <div class="split__main">
+        <dl class="four rv">
+          <div class="four__i">
+            <dt><span class="label">Depth</span><span class="four__h">Enough time to be right</span></dt>
+            <dd>A typical evaluation includes 3 to 6 hours&#8288;<a class="ast" href="#note-practice" tabindex="-1" aria-label="Typical. See the note below.">*</a> of one-to-one assessment, an interview about history, a review of school and medical records, and input from the people who know you or your child well. I choose the assessments for your questions. No insurer sets the hours or the list.</dd>
+          </div>
+          <div class="four__i">
+            <dt><span class="label">Speed</span><span class="four__h">No long waits</span></dt>
+            <dd>You won't spend months on a waiting list. New clients are seen quickly, and you receive the written report within two weeks of the last session.&#8288;<a class="ast" href="#note-practice" tabindex="-1" aria-label="Typical. See the note below.">*</a></dd>
+          </div>
+          <div class="four__i">
+            <dt><span class="label">Privacy</span><span class="four__h">Your results go to you</span></dt>
+            <dd>I don't send a diagnosis or a report to an insurance company. You decide who reads it: a school, a physician, a college disability office, or no one. This website runs no advertising trackers and asks for no health information.</dd>
+          </div>
+          <div class="four__i">
+            <dt><span class="label">Direct access</span><span class="four__h">You can reach me</span></dt>
+            <dd>After your evaluation you can email me with questions, and I reply within <span class="tbc">one business day</span>.&#8288;<a class="ast" href="#note-practice" tabindex="-1" aria-label="Typical. See the note below.">*</a> With your permission, I'll talk with your child's or your school, physician or therapist.</dd>
+          </div>
+        </dl>
+        <p class="note" id="note-practice"><span class="note__m" aria-hidden="true">*</span>Typical time frames. Yours may differ depending on your situation and scheduling.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3b. The office, as a walk-through (v0.3.1). With motion: pinned, moves sideways as the page scrolls.
+       Without: a strip that scrolls sideways on its own. -->
+  <section class="band band--cream tour" id="tour" aria-labelledby="tour-h">
+    <div class="tour__pin">
+      <div class="wrap tour__head">
+        <p class="label">The office</p>
+        <h2 class="h-xl" id="tour-h">Come on <em>in</em></h2>
+        <p class="label tour__hint" aria-hidden="true">Scroll to walk through</p>
+      </div>
+      <ol class="tour__track" id="tour-track" tabindex="0" aria-label="Photos of the office, in the order you would see them">
+        <li class="tour__p">
+          <figure>
+            <div class="tour__f"><img src="/img/office-lobby.jpg" srcset="/img/w/office-lobby-240.jpg 240w, /img/w/office-lobby-320.jpg 320w, /img/w/office-lobby-400.jpg 400w, /img/w/office-lobby-480.jpg 480w, /img/w/office-lobby-560.jpg 560w, /img/w/office-lobby-640.jpg 640w, /img/w/office-lobby-720.jpg 720w, /img/w/office-lobby-800.jpg 800w, /img/w/office-lobby-900.jpg 900w, /img/w/office-lobby-1000.jpg 1000w, /img/w/office-lobby-1200.jpg 1200w, /img/office-lobby.jpg 1600w" sizes="(max-width: 47.99em) and (orientation: portrait) 190.2vw, (min-width: 1px) min(128vw, clamp(29.3rem, 110vh, 72.6rem)), 128vw" width="1600" height="1067" loading="lazy" alt="The lobby: a wood-panelled reception desk with a welcome sign, white armchairs by the windows and a wall clock."></div>
+          </figure>
+        </li>
+        <li class="tour__p">
+          <figure>
+            <div class="tour__f"><img src="/img/tour-signs.jpg" srcset="/img/w/tour-signs-240.jpg 240w, /img/w/tour-signs-320.jpg 320w, /img/w/tour-signs-400.jpg 400w, /img/w/tour-signs-480.jpg 480w, /img/w/tour-signs-560.jpg 560w, /img/w/tour-signs-640.jpg 640w, /img/w/tour-signs-720.jpg 720w, /img/w/tour-signs-800.jpg 800w, /img/w/tour-signs-1000.jpg 1000w, /img/tour-signs.jpg 1500w" sizes="(max-width: 47.99em) and (orientation: portrait) 190.2vw, (min-width: 1px) min(128vw, clamp(29.3rem, 110vh, 72.6rem)), 128vw" width="1500" height="1000" loading="lazy" alt="Three wall signs above a small table with a plant: Dr. Emily, Brainwork Healing Center, and directions to Suites 201 to 206 and 207 to 213."></div>
+          </figure>
+        </li>
+        <li class="tour__p">
+          <figure>
+            <div class="tour__f"><img src="/img/office-door.jpg" srcset="/img/w/office-door-240.jpg 240w, /img/w/office-door-320.jpg 320w, /img/w/office-door-400.jpg 400w, /img/w/office-door-480.jpg 480w, /img/w/office-door-560.jpg 560w, /img/w/office-door-640.jpg 640w, /img/w/office-door-720.jpg 720w, /img/w/office-door-1100.jpg 1100w" sizes="(max-width: 47.99em) and (orientation: portrait) 140vw, (min-width: 1px) min(128vw, clamp(29.3rem, 110vh, 72.6rem)), 128vw" width="1100" height="996" loading="lazy" alt="A white door with a sign reading Dr. Emily, Emily Wojniak-Heselton, PhD, Psychological Evaluations and Therapy, beside a plate for Suite 205."></div>
+          </figure>
+        </li>
+        <li class="tour__p">
+          <figure>
+            <div class="tour__f"><img src="/img/office-therapy-room.jpg" srcset="/img/w/office-therapy-room-240.jpg 240w, /img/w/office-therapy-room-320.jpg 320w, /img/w/office-therapy-room-400.jpg 400w, /img/w/office-therapy-room-480.jpg 480w, /img/w/office-therapy-room-560.jpg 560w, /img/w/office-therapy-room-640.jpg 640w, /img/w/office-therapy-room-720.jpg 720w, /img/w/office-therapy-room-900.jpg 900w, /img/w/office-therapy-room-1000.jpg 1000w, /img/w/office-therapy-room-1200.jpg 1200w, /img/office-therapy-room.jpg 1600w" sizes="(max-width: 47.99em) and (orientation: portrait) 190.2vw, (min-width: 1px) min(128vw, clamp(29.3rem, 110vh, 72.6rem)), 128vw" width="1600" height="1067" loading="lazy" alt="Dr. Emily's office: a cream sofa, a tan leather armchair and a tufted cream chair around a small table, with a desk beside a row of sunlit windows."></div>
+          </figure>
+        </li>
+        <li class="tour__p">
+          <figure>
+            <div class="tour__f"><img src="/img/tour-sofa.jpg" srcset="/img/w/tour-sofa-240.jpg 240w, /img/w/tour-sofa-320.jpg 320w, /img/w/tour-sofa-400.jpg 400w, /img/w/tour-sofa-480.jpg 480w, /img/w/tour-sofa-560.jpg 560w, /img/w/tour-sofa-640.jpg 640w, /img/w/tour-sofa-720.jpg 720w, /img/w/tour-sofa-900.jpg 900w, /img/w/tour-sofa-1000.jpg 1000w, /img/tour-sofa.jpg 1500w" sizes="(max-width: 47.99em) and (orientation: portrait) 190.2vw, (min-width: 1px) min(128vw, clamp(29.3rem, 110vh, 72.6rem)), 128vw" width="1500" height="1000" loading="lazy" alt="A cream sofa with a green knitted throw, in front of a shelf with plants, a clock and a vase of olive branches."></div>
+          </figure>
+        </li>
+        <li class="tour__p tour__p--tall">
+          <figure>
+            <div class="tour__f"><img src="/img/office-testing-room.jpg" srcset="/img/w/office-testing-room-240.jpg 240w, /img/w/office-testing-room-320.jpg 320w, /img/w/office-testing-room-400.jpg 400w, /img/w/office-testing-room-480.jpg 480w, /img/w/office-testing-room-560.jpg 560w, /img/w/office-testing-room-640.jpg 640w, /img/office-testing-room.jpg 800w" sizes="(max-width: 47.99em) and (orientation: portrait) 100vw, (min-width: 1px) min(90.5vw, clamp(13rem, 48.9vh, 32.3rem)), 90.5vw" width="800" height="1200" loading="lazy" alt="A wooden table with sage green chairs and a basket of pencils and fidget toys, beside a window with a lamp and plants."></div>
+          </figure>
+        </li>
+        <li class="tour__p">
+          <figure>
+            <div class="tour__f"><img src="/img/tour-basket.jpg" srcset="/img/w/tour-basket-240.jpg 240w, /img/w/tour-basket-320.jpg 320w, /img/w/tour-basket-400.jpg 400w, /img/w/tour-basket-480.jpg 480w, /img/w/tour-basket-560.jpg 560w, /img/w/tour-basket-640.jpg 640w, /img/w/tour-basket-800.jpg 800w, /img/w/tour-basket-1000.jpg 1000w, /img/w/tour-basket-1200.jpg 1200w, /img/tour-basket.jpg 1500w" sizes="(max-width: 47.99em) and (orientation: portrait) 190.2vw, (min-width: 1px) min(128vw, clamp(29.3rem, 110vh, 72.6rem)), 128vw" width="1500" height="1000" loading="lazy" alt="A woven basket of pencils and colourful fidget toys on a wooden table, with a lamp and a window behind."></div>
+          </figure>
+        </li>
+        <li class="tour__p">
+          <figure>
+            <div class="tour__f"><img src="/img/tour-moss.jpg" srcset="/img/w/tour-moss-240.jpg 240w, /img/w/tour-moss-320.jpg 320w, /img/w/tour-moss-400.jpg 400w, /img/w/tour-moss-480.jpg 480w, /img/w/tour-moss-560.jpg 560w, /img/w/tour-moss-640.jpg 640w, /img/w/tour-moss-720.jpg 720w, /img/w/tour-moss-800.jpg 800w, /img/w/tour-moss-900.jpg 900w, /img/w/tour-moss-1000.jpg 1000w, /img/w/tour-moss-1200.jpg 1200w, /img/w/tour-moss-1350.jpg 1350w, /img/tour-moss.jpg 1500w" sizes="(max-width: 47.99em) and (orientation: portrait) 190.2vw, (min-width: 1px) min(128vw, clamp(29.3rem, 110vh, 72.6rem)), 128vw" width="1500" height="1000" loading="lazy" alt="Five hexagonal wooden frames of green moss, pale lichen and dried flowers on a cream wall."></div>
+          </figure>
+        </li>
+        <li class="tour__p tour__p--end">
+          <div class="tour__endb" data-cta-zone>
+            <svg class="tour__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+            <p class="tour__endt">Ready when <em>you are.</em></p>
+            <div class="ctas"><a class="cta cta--primary" href="https://emily-wojniak-heselton.clientsecure.me/request/service" rel="noopener" aria-label="Meet with Dr. Emily: request a free 15-minute consultation"><span class="cta__main">Meet with Dr. Emily</span><span class="cta__sub">A free 15-minute consultation</span></a></div>
+          </div>
+        </li>
+      </ol>
+      <div class="tour__bar" aria-hidden="true"><i id="tour-bar"></i></div>
+    </div>
+  </section>
+
+  <!-- 4. How an evaluation works: a tangle that pulls straight -->
+  <section class="band band--green sec process" id="process" aria-labelledby="process-h">
+    <div class="wrap">
+      <div class="sec__head rv">
+        <p class="label">The process</p>
+        <h2 class="h-xxl" id="process-h">From first call to <em>final report</em></h2>
+      </div>
+      <div class="thread" id="thread">
+        <svg class="thread__rail" id="thread-rail" aria-hidden="true" focusable="false"></svg>
+        <i class="thread__mark" id="thread-mark" aria-hidden="true"></i>
+        <div class="thread__top">
+          <div class="thread__knot" aria-hidden="true">
+            <p class="label thread__lab">Questions</p>
+            <svg class="thread__tangle" id="thread-tangle" viewBox="0 0 320 200" focusable="false"><path pathLength="1" d="M18.0 30.0Q20.1 31.7 21.5 32.6Q23.0 33.6 24.8 34.7Q26.7 35.7 28.9 36.9Q31.1 38.1 33.6 39.4Q36.1 40.7 39.0 42.1Q41.8 43.5 45.0 45.0Q48.2 46.5 51.6 48.1Q55.1 49.7 58.8 51.4Q62.5 53.0 66.4 54.7Q70.2 56.4 74.3 58.2Q78.3 59.9 82.4 61.6Q86.5 63.2 90.6 64.9Q94.7 66.5 98.6 68.0Q102.6 69.6 106.3 71.0Q110.0 72.4 113.4 73.7Q116.8 75.0 119.8 76.1Q122.8 77.2 125.3 78.2Q127.8 79.2 129.7 80.0Q131.6 80.9 132.9 81.6Q134.1 82.3 134.7 82.9Q135.3 83.5 135.3 84.1Q135.2 84.6 134.6 85.1Q133.9 85.6 132.6 86.0Q131.3 86.5 129.6 87.0Q127.8 87.4 125.6 87.9Q123.4 88.3 120.9 88.8Q118.5 89.2 115.8 89.7Q113.2 90.1 110.5 90.6Q107.8 91.0 105.2 91.3Q102.6 91.7 100.2 91.9Q97.8 92.2 95.7 92.3Q93.7 92.3 92.0 92.2Q90.3 92.1 89.1 91.8Q87.8 91.4 87.1 90.8Q86.4 90.2 86.2 89.3Q85.9 88.4 86.2 87.2Q86.5 86.0 87.3 84.6Q88.1 83.2 89.3 81.6Q90.5 80.0 92.1 78.2Q93.6 76.5 95.5 74.6Q97.4 72.8 99.6 70.9Q101.8 69.0 104.1 67.1Q106.5 65.2 109.0 63.4Q111.5 61.6 114.1 59.9Q116.6 58.3 119.2 56.9Q121.9 55.5 124.5 54.3Q127.1 53.2 129.6 52.4Q132.2 51.6 134.6 51.2Q137.1 50.8 139.4 50.9Q141.8 50.9 144.0 51.4Q146.2 51.8 148.2 52.7Q150.3 53.7 152.2 55.0Q154.1 56.3 155.8 58.0Q157.5 59.7 159.1 61.8Q160.6 63.8 162.0 66.1Q163.3 68.4 164.5 70.9Q165.7 73.4 166.7 76.1Q167.8 78.7 168.6 81.3Q169.5 84.0 170.2 86.6Q170.9 89.2 171.4 91.7Q172.0 94.1 172.4 96.4Q172.8 98.6 173.1 100.6Q173.4 102.6 173.6 104.3Q173.8 106.0 173.9 107.4Q174.0 108.7 174.1 109.7Q174.1 110.7 174.1 111.4Q174.2 112.0 174.2 112.3Q174.2 112.7 174.2 112.7Q174.2 112.7 174.2 112.6Q174.2 112.4 174.3 112.0Q174.3 111.7 174.5 111.3Q174.6 110.8 174.8 110.4Q175.0 109.9 175.3 109.6Q175.6 109.2 175.9 109.0Q176.3 108.7 176.7 108.7Q177.2 108.7 177.6 108.9Q178.1 109.2 178.7 109.7Q179.2 110.2 179.7 111.1Q180.3 112.0 180.8 113.1Q181.3 114.3 181.8 115.8Q182.2 117.3 182.5 119.1Q182.8 120.9 183.0 122.9Q183.1 124.9 183.0 127.0Q182.9 129.2 182.6 131.4Q182.2 133.6 181.5 135.9Q180.8 138.1 179.7 140.2Q178.6 142.3 177.1 144.3Q175.6 146.2 173.6 147.9Q171.7 149.5 169.2 150.8Q166.8 152.1 163.9 152.9Q161.0 153.8 157.7 154.1Q154.4 154.5 150.6 154.3Q146.9 154.1 142.8 153.4Q138.6 152.7 134.2 151.5Q129.8 150.2 125.1 148.4Q120.5 146.7 115.7 144.4Q110.9 142.2 106.1 139.5Q101.2 136.9 96.5 133.9Q91.7 130.9 87.2 127.6Q82.6 124.3 78.3 120.9Q74.1 117.5 70.2 114.0Q66.3 110.5 62.9 107.0Q59.6 103.5 56.8 100.2Q54.0 96.8 51.9 93.6Q49.8 90.5 48.3 87.6Q46.9 84.6 46.3 82.1Q45.6 79.5 45.7 77.2Q45.7 75.0 46.6 73.1Q47.4 71.2 48.9 69.8Q50.4 68.3 52.6 67.1Q54.8 66.0 57.5 65.2Q60.2 64.4 63.5 63.8Q66.7 63.3 70.3 63.0Q73.8 62.7 77.7 62.6Q81.5 62.5 85.5 62.5Q89.5 62.5 93.5 62.5Q97.4 62.5 101.3 62.5Q105.2 62.5 108.9 62.4Q112.6 62.4 116.0 62.2Q119.4 62.0 122.4 61.7Q125.4 61.3 128.0 60.8Q130.6 60.3 132.7 59.6Q134.8 59.0 136.5 58.1Q138.1 57.3 139.3 56.3Q140.5 55.3 141.3 54.3Q142.0 53.2 142.4 52.1Q142.8 50.9 142.9 49.8Q143.0 48.7 142.9 47.6Q142.8 46.5 142.5 45.5Q142.3 44.6 142.0 43.8Q141.7 43.0 141.6 42.4Q141.4 41.8 141.4 41.5Q141.4 41.2 141.7 41.2Q141.9 41.2 142.6 41.5Q143.2 41.8 144.2 42.5Q145.2 43.1 146.7 44.1Q148.2 45.1 150.2 46.3Q152.1 47.6 154.5 49.2Q156.9 50.7 159.8 52.5Q162.7 54.3 165.9 56.2Q169.2 58.2 172.8 60.3Q176.4 62.4 180.2 64.6Q184.1 66.8 188.1 69.0Q192.1 71.2 196.1 73.4Q200.1 75.6 204.1 77.7Q208.1 79.8 211.8 81.7Q215.6 83.7 219.1 85.5Q222.6 87.4 225.6 89.0Q228.7 90.7 231.2 92.1Q233.8 93.6 235.8 94.9Q237.8 96.1 239.1 97.3Q240.4 98.4 241.1 99.3Q241.7 100.3 241.7 101.2Q241.6 102.0 240.8 102.8Q240.1 103.5 238.6 104.2Q237.2 104.9 235.1 105.6Q233.0 106.3 230.3 107.0Q227.6 107.7 224.4 108.5Q221.3 109.2 217.6 110.0Q214.0 110.8 210.1 111.7Q206.2 112.5 202.0 113.5Q197.9 114.4 193.6 115.4Q189.4 116.4 185.1 117.5Q180.8 118.5 176.7 119.5Q172.5 120.6 168.5 121.6Q164.5 122.6 160.7 123.6Q157.0 124.5 153.5 125.3Q150.1 126.1 147.0 126.8Q144.0 127.4 141.3 127.8Q138.7 128.3 136.5 128.4Q134.3 128.6 132.5 128.5Q130.7 128.4 129.4 127.9Q128.1 127.5 127.2 126.7Q126.3 125.9 125.7 124.8Q125.2 123.7 125.1 122.3Q124.9 120.9 125.1 119.2Q125.2 117.6 125.7 115.6Q126.1 113.7 126.8 111.6Q127.4 109.5 128.3 107.2Q129.1 105.0 130.1 102.7Q131.1 100.4 132.1 98.2Q133.2 95.9 134.3 93.7Q135.5 91.6 136.6 89.6Q137.8 87.6 138.9 85.8Q140.1 84.0 141.2 82.5Q142.3 81.1 143.4 79.9Q144.5 78.7 145.6 77.9Q146.7 77.1 147.7 76.7Q148.7 76.2 149.6 76.1Q150.6 76.0 151.5 76.3Q152.4 76.5 153.3 77.0Q154.2 77.6 155.1 78.4Q155.9 79.2 156.7 80.1Q157.6 81.1 158.4 82.2Q159.2 83.3 160.1 84.4Q160.9 85.6 161.8 86.7Q162.6 87.8 163.5 88.8Q164.4 89.8 165.3 90.6Q166.3 91.4 167.3 92.0Q168.3 92.7 169.3 93.0Q170.4 93.4 171.6 93.4Q172.7 93.5 174.0 93.3Q175.3 93.1 176.7 92.6Q178.1 92.1 179.6 91.3Q181.1 90.5 182.8 89.6Q184.4 88.6 186.3 87.5Q188.1 86.4 190.1 85.2Q192.1 84.0 194.2 82.7Q196.4 81.5 198.7 80.4Q201.0 79.2 203.5 78.3Q206.0 77.3 208.6 76.5Q211.3 75.8 214.0 75.4Q216.8 74.9 219.7 74.8Q222.5 74.8 225.4 75.1Q228.4 75.4 231.3 76.2Q234.3 76.9 237.2 78.1Q240.1 79.3 242.9 81.0Q245.8 82.6 248.4 84.6Q251.1 86.7 253.6 89.0Q256.0 91.4 258.2 94.1Q260.3 96.7 262.1 99.6Q263.9 102.4 265.3 105.4Q266.7 108.3 267.6 111.3Q268.4 114.3 268.8 117.1Q269.1 120.0 268.9 122.7Q268.6 125.4 267.8 127.8Q266.9 130.2 265.5 132.2Q264.0 134.3 261.9 135.9Q259.8 137.5 257.1 138.6Q254.3 139.8 251.1 140.4Q247.8 141.0 244.0 141.1Q240.2 141.2 235.9 140.8Q231.7 140.4 227.1 139.5Q222.5 138.7 217.6 137.3Q212.7 136.0 207.7 134.3Q202.7 132.6 197.6 130.6Q192.5 128.6 187.5 126.4Q182.4 124.2 177.6 121.8Q172.7 119.5 168.1 117.1Q163.5 114.7 159.3 112.3Q155.1 109.9 151.3 107.7Q147.5 105.4 144.3 103.4Q141.0 101.3 138.3 99.4Q135.6 97.6 133.5 96.0Q131.4 94.4 129.8 93.1Q128.3 91.8 127.3 90.8Q126.3 89.8 125.9 89.1Q125.5 88.4 125.5 87.9Q125.5 87.4 125.9 87.1Q126.3 86.8 127.0 86.6Q127.7 86.5 128.7 86.4Q129.6 86.3 130.6 86.3Q131.6 86.2 132.7 86.1Q133.7 86.0 134.6 85.8Q135.6 85.6 136.3 85.3Q137.0 84.9 137.5 84.4Q138.0 83.8 138.1 83.0Q138.3 82.2 138.1 81.1Q137.9 80.1 137.2 78.8Q136.6 77.5 135.6 75.9Q134.6 74.4 133.2 72.6Q131.9 70.8 130.2 68.9Q128.5 67.0 126.5 64.9Q124.5 62.8 122.4 60.7Q120.2 58.6 118.0 56.4Q115.8 54.3 113.5 52.2Q111.3 50.2 109.2 48.2Q107.1 46.3 105.3 44.6Q103.4 42.8 101.9 41.3Q100.4 39.8 99.3 38.7Q98.2 37.5 97.7 36.6Q97.1 35.8 97.1 35.3Q97.2 34.7 97.8 34.6Q98.5 34.5 99.9 34.7Q101.2 34.9 103.2 35.4Q105.2 36.0 107.8 36.8Q110.4 37.7 113.7 38.8Q116.9 39.9 120.6 41.2Q124.4 42.6 128.6 44.1Q132.8 45.6 137.3 47.2Q141.8 48.9 146.5 50.6Q151.3 52.3 156.1 54.0Q160.9 55.7 165.7 57.4Q170.5 59.1 175.2 60.8Q179.8 62.4 184.1 64.0Q188.5 65.6 192.4 67.1Q196.4 68.6 199.8 70.0Q203.3 71.5 206.2 72.8Q209.1 74.2 211.3 75.5Q213.6 76.8 215.1 78.0Q216.7 79.3 217.6 80.6Q218.5 81.8 218.7 83.1Q218.8 84.4 218.3 85.8Q217.9 87.1 216.7 88.6Q215.6 90.0 213.9 91.6Q212.2 93.2 210.1 94.8Q207.9 96.5 205.3 98.4Q202.7 100.2 199.7 102.2Q196.8 104.1 193.6 106.2Q190.5 108.3 187.2 110.4Q183.8 112.6 180.5 114.8Q177.1 117.1 173.8 119.3Q170.5 121.6 167.2 123.8Q164.0 126.0 160.9 128.1Q157.9 130.2 155.0 132.1Q152.1 134.1 149.5 135.9Q146.9 137.6 144.6 139.1Q142.2 140.6 140.2 141.8Q138.1 142.9 136.3 143.8Q134.5 144.6 132.9 145.1Q131.4 145.6 130.1 145.7Q128.7 145.8 127.6 145.5Q126.5 145.3 125.5 144.7Q124.6 144.0 123.7 143.1Q122.9 142.2 122.1 140.9Q121.3 139.7 120.6 138.3Q119.9 136.8 119.1 135.2Q118.4 133.6 117.6 131.9Q116.9 130.2 116.0 128.4Q115.2 126.7 114.3 125.0Q113.4 123.3 112.4 121.7Q111.4 120.1 110.3 118.7Q109.2 117.2 108.0 116.0Q106.7 114.7 105.4 113.7Q104.1 112.7 102.7 111.9Q101.3 111.2 99.9 110.6Q98.4 110.1 96.9 109.8Q95.4 109.5 93.8 109.4Q92.3 109.3 90.8 109.3Q89.2 109.3 87.7 109.5Q86.2 109.6 84.8 109.8Q83.3 110.0 82.0 110.1Q80.6 110.2 79.4 110.3Q78.1 110.3 77.0 110.2Q75.9 110.0 75.0 109.7Q74.1 109.3 73.4 108.7Q72.7 108.0 72.2 107.1Q71.7 106.2 71.5 104.9Q71.2 103.6 71.3 102.0Q71.3 100.4 71.7 98.5Q72.0 96.6 72.7 94.4Q73.4 92.2 74.4 89.7Q75.4 87.3 76.8 84.7Q78.2 82.1 80.0 79.4Q81.7 76.7 83.9 74.0Q86.0 71.3 88.5 68.6Q91.0 66.0 93.9 63.6Q96.8 61.1 100.1 58.9Q103.3 56.7 106.9 54.9Q110.5 53.0 114.4 51.6Q118.3 50.2 122.5 49.2Q126.7 48.2 131.1 47.8Q135.5 47.3 140.0 47.4Q144.6 47.5 149.2 48.1Q153.9 48.7 158.6 49.8Q163.3 50.9 167.9 52.4Q172.5 54.0 177.0 56.0Q181.5 57.9 185.8 60.3Q190.1 62.6 194.1 65.1Q198.1 67.7 201.8 70.4Q205.4 73.1 208.6 75.8Q211.8 78.6 214.5 81.3Q217.2 84.0 219.3 86.6Q221.5 89.1 223.1 91.5Q224.6 93.8 225.6 95.9Q226.6 98.0 227.0 99.7Q227.4 101.4 227.2 102.7Q227.0 104.0 226.2 104.9Q225.5 105.8 224.3 106.3Q223.0 106.8 221.3 106.9Q219.7 107.0 217.6 106.8Q215.6 106.5 213.3 106.0Q211.0 105.4 208.5 104.6Q206.1 103.8 203.5 102.9Q201.0 101.9 198.5 100.8Q195.9 99.8 193.5 98.7Q191.1 97.7 188.9 96.6Q186.7 95.6 184.7 94.8Q182.8 93.9 181.1 93.2Q179.5 92.6 178.3 92.1Q177.0 91.7 176.2 91.5Q175.3 91.4 174.9 91.5Q174.4 91.6 174.3 92.0Q174.2 92.4 174.5 93.0Q174.7 93.7 175.3 94.5Q175.8 95.4 176.6 96.4Q177.3 97.5 178.2 98.6Q179.1 99.8 180.0 101.0Q181.0 102.2 181.9 103.3Q182.7 104.5 183.5 105.6Q184.2 106.6 184.7 107.5Q185.1 108.4 185.3 109.1Q185.4 109.7 185.2 110.1Q185.0 110.5 184.3 110.5Q183.6 110.6 182.4 110.2Q181.2 109.9 179.5 109.3Q177.8 108.6 175.6 107.5Q173.5 106.5 170.8 105.1Q168.2 103.8 165.1 102.1Q162.1 100.4 158.7 98.5Q155.3 96.5 151.7 94.4Q148.1 92.3 144.4 90.0Q140.6 87.8 136.9 85.4Q133.1 83.1 129.5 80.8Q125.8 78.5 122.4 76.3Q119.0 74.0 116.0 71.9Q112.9 69.8 110.3 67.9Q107.8 66.0 105.8 64.4Q103.8 62.7 102.5 61.3Q101.1 59.9 100.5 58.8Q99.9 57.7 100.1 56.8Q100.3 56.0 101.2 55.5Q102.2 54.9 103.9 54.6Q105.6 54.4 108.1 54.3Q110.5 54.3 113.7 54.4Q116.9 54.6 120.6 54.9Q124.4 55.2 128.7 55.6Q133.0 56.0 137.7 56.5Q142.4 57.0 147.4 57.6Q152.4 58.1 157.5 58.6Q162.7 59.2 167.9 59.7Q173.1 60.2 178.2 60.7Q183.3 61.1 188.2 61.6Q193.1 62.0 197.7 62.4Q202.2 62.7 206.4 63.1Q210.6 63.4 214.3 63.8Q218.0 64.1 221.2 64.5Q224.4 64.9 227.1 65.3Q229.7 65.8 231.8 66.3Q233.9 66.8 235.4 67.5Q236.9 68.1 237.9 69.0Q238.9 69.8 239.4 70.8Q239.9 71.8 240.0 73.1Q240.0 74.3 239.7 75.8Q239.4 77.3 238.9 79.0Q238.3 80.7 237.5 82.6Q236.7 84.6 235.8 86.7Q234.9 88.8 233.9 91.1Q232.9 93.4 232.0 95.8Q231.0 98.3 230.1 100.8Q229.2 103.3 228.4 105.8Q227.6 108.3 227.0 110.7Q226.4 113.2 225.9 115.6Q225.5 118.0 225.2 120.2Q224.9 122.4 224.8 124.4Q224.7 126.4 224.8 128.1Q224.8 129.8 225.0 131.3Q225.2 132.7 225.5 133.8Q225.8 135.0 226.1 135.8Q226.4 136.6 226.8 137.1Q227.1 137.6 227.4 137.8Q227.6 138.0 227.8 137.9Q228.0 137.8 228.0 137.6Q228.0 137.3 227.8 136.8Q227.6 136.3 227.2 135.8Q226.7 135.2 226.0 134.6Q225.3 133.9 224.3 133.3Q223.3 132.7 222.0 132.1Q220.7 131.5 219.0 131.1Q217.4 130.6 215.4 130.3Q213.5 129.9 211.2 129.8Q208.9 129.6 206.3 129.6Q203.7 129.7 200.9 129.8Q198.0 130.0 194.9 130.4Q191.8 130.7 188.5 131.2Q185.1 131.7 181.6 132.2Q178.1 132.8 174.5 133.3Q170.8 133.9 167.1 134.4Q163.3 134.9 159.6 135.4Q155.8 135.8 152.0 136.1Q148.3 136.3 144.6 136.4Q141.0 136.4 137.5 136.2Q134.1 135.9 130.8 135.4Q127.6 134.8 124.6 133.9Q121.6 133.0 119.0 131.7Q116.4 130.5 114.1 129.0Q111.8 127.4 110.0 125.6Q108.1 123.7 106.7 121.7Q105.3 119.7 104.3 117.5Q103.3 115.3 102.7 113.1Q102.2 110.9 102.1 108.7Q102.0 106.5 102.3 104.4Q102.7 102.4 103.4 100.5Q104.2 98.7 105.3 97.2Q106.4 95.7 107.9 94.6Q109.4 93.4 111.2 92.7Q112.9 92.0 114.9 91.8Q116.9 91.5 119.1 91.8Q121.3 92.0 123.6 92.8Q125.9 93.5 128.3 94.7Q130.6 95.8 133.0 97.4Q135.4 99.0 137.6 101.0Q139.9 103.0 142.1 105.2Q144.3 107.5 146.3 110.0Q148.3 112.5 150.1 115.1Q151.9 117.7 153.4 120.5Q155.0 123.2 156.3 126.0Q157.6 128.7 158.7 131.4Q159.7 134.2 160.5 136.8Q161.3 139.5 161.9 142.0Q162.5 144.5 162.8 146.9Q163.1 149.3 163.3 151.6Q163.5 153.8 163.5 156.0Q163.5 158.1 163.3 160.0Q163.2 162.0 163.0 163.9Q162.8 165.7 162.6 167.5Q162.4 169.2 162.1 170.8Q161.8 172.5 161.6 174.0Q161.3 175.6 161.1 177.1Q160.9 178.6 160.7 180.1Q160.5 181.5 160.4 182.9Q160.3 184.3 160.2 185.6Q160.1 186.9 160.1 188.2Q160.0 189.4 160.0 190.6Q160.0 191.7 160.0 192.8Q160.0 193.9 160.0 194.9Q160.0 195.8 160.0 196.7Q160.0 197.5 160.0 198.2Q160.0 198.9 160.0 199.4L160 200"/></svg>
+          </div>
+          <p class="lede thread__lede">Here is what happens, in order, and how long each part takes.</p>
+        </div>
+        <ol class="steps" id="steps">
+          <li class="step">
+            <span class="step__n" aria-hidden="true">1</span>
+            <div class="step__b">
+              <h3 class="step__t">A 15-minute consultation</h3>
+              <p class="step__d label">15 minutes&#8288;<a class="ast" href="#note-process" tabindex="-1" aria-label="Typical. See the note below.">*</a> <span class="sep" aria-hidden="true"></span> free <span class="sep" aria-hidden="true"></span> by phone, video or in person</p>
+              <p>You tell me what you've noticed and what you want to find out. I tell you whether an evaluation is likely to help, which kind, and the fee range to expect. If I'm the wrong fit, I'll say so and suggest where to look.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__n" aria-hidden="true">2</span>
+            <div class="step__b">
+              <h3 class="step__t">Intake interview</h3>
+              <p class="step__d label">60 minutes&#8288;<a class="ast" href="#note-process" tabindex="-1" aria-label="Typical. See the note below.">*</a> <span class="sep" aria-hidden="true"></span> in person or by telehealth</p>
+              <p>I take a full history: development, school, health, family, and what has already been tried. You send me earlier reports and report cards. I may ask a teacher, a partner or a parent to complete a questionnaire. You can ask for a written Good Faith Estimate at any time.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__n" aria-hidden="true">3</span>
+            <div class="step__b">
+              <h3 class="step__t">Testing</h3>
+              <p class="step__d label">3 to 6 hours across one or two visits&#8288;<a class="ast" href="#note-process" tabindex="-1" aria-label="Typical. See the note below.">*</a> <span class="sep" aria-hidden="true"></span> in person, or by telehealth in some situations</p>
+              <p>One-to-one work, usually at my office: puzzles, questions, reading, writing, memory and attention tasks, and conversation. There are breaks, and I set the pace to the person in front of me.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__n" aria-hidden="true">4</span>
+            <div class="step__b">
+              <h3 class="step__t">Feedback session and your report</h3>
+              <p class="step__d label">60 minutes&#8288;<a class="ast" href="#note-process" tabindex="-1" aria-label="Typical. See the note below.">*</a> <span class="sep" aria-hidden="true"></span> in person or by telehealth</p>
+              <p>I bring together the results, your history and my observations. We talk through what they mean, make room for your questions, and decide which next steps to prioritize. You receive your full written report within two weeks of the last session.&#8288;<a class="ast" href="#note-process" tabindex="-1" aria-label="Typical. See the note below.">*</a> <span class="tbc">Teens are welcome to join for part or all of the conversation.</span> <span class="tbc">One follow-up call within 30 days is included.</span></p>
+            </div>
+          </li>
+        </ol>
+        <div class="thread__end">
+          <div class="thread__plan" aria-hidden="true">
+            <svg class="thread__sprig" id="thread-sprig" focusable="false"><use href="#sprig"/></svg>
+            <p class="label thread__lab">A clear path forward</p>
+          </div>
+          <div class="thread__cta" data-cta-zone>
+            <div class="ctas">
+          <a class="cta cta--primary" href="https://emily-wojniak-heselton.clientsecure.me/request/service" rel="noopener" aria-label="Meet with Dr. Emily: request a free 15-minute consultation"><span class="cta__main">Meet with Dr. Emily</span><span class="cta__sub">A free 15-minute consultation</span></a>
+          <a class="cta cta--ghost" href="mailto:emily@dremilywh.com?subject=A%20question%20for%20Dr.%20Emily&amp;body=Hi%20Dr.%20Emily%2C%0A%0AI%27m%20asking%20about%3A%20(an%20evaluation%20for%20my%20child%20%2F%20my%20teen%20%2F%20myself%2C%20therapy%2C%20or%20training)%0A%0AMy%20name%3A%0APhone%20number%3A%0AA%20good%20time%20to%20reach%20me%3A"><span class="cta__main">Email me</span><span class="cta__sub">emily@dremilywh.com</span></a>
+        </div>
+          </div>
+        </div>
+      </div>
+      <div class="process__foot">
+        <div>
+          <p class="note note--inv" id="note-process"><span class="note__m" aria-hidden="true">*</span>Typical time frames. Yours may differ depending on your situation and scheduling.</p>
+          <p class="fine">An evaluation answers questions honestly. It cannot promise a particular diagnosis, school eligibility or an accommodation, because those depend on what the testing shows and on decisions made by schools, colleges and testing agencies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<GetStartedHome />
+
+  <!-- pull quote, with the moss wall from her office -->
+  <section class="band band--green-dark sec vq" aria-label="In Dr. Emily's words">
+    <div class="wrap vq__grid">
+      <blockquote class="vq__quote rv">
+        <svg class="vq__mark" aria-hidden="true"><use href="#sprig"/></svg>
+        <p>I tailor my care to you, and I give you next steps and recommendations that are <em>concrete and specific.</em></p>
+        <footer class="label">Dr. Emily</footer>
+      </blockquote>
+      <figure class="framed-photo framed-photo--inv framed-photo--tall vq__photo rv">
+        <div class="framed-photo__f"><img src="/img/office-moss-detail.jpg" srcset="/img/w/office-moss-detail-240.jpg 240w, /img/w/office-moss-detail-320.jpg 320w, /img/w/office-moss-detail-400.jpg 400w, /img/w/office-moss-detail-480.jpg 480w, /img/w/office-moss-detail-560.jpg 560w, /img/w/office-moss-detail-640.jpg 640w, /img/w/office-moss-detail-800.jpg 800w, /img/office-moss-detail.jpg 960w" sizes="(min-width: 92.7em) 28.1rem, (min-width: 60em) 30.3vw, (min-width: 26.5em) 28.6rem, 109.2vw" width="960" height="1200" loading="lazy" alt="A hexagonal wooden frame of green moss, pale lichen and dried pink flowers on the wall of Dr. Emily's office."></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- a welcome from Dr. Emily -->
+  <section class="band band--cream sec sec--tight" aria-labelledby="welcome-h">
+    <div class="wrap">
+      <div class="welcome rv" data-cta-zone>
+        <svg class="welcome__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+        <div class="welcome__say">
+          <img class="welcome__face" src="/img/dr-emily-seated-crop.jpg" srcset="/img/w/dr-emily-seated-crop-240.jpg 240w, /img/w/dr-emily-seated-crop-320.jpg 320w, /img/w/dr-emily-seated-crop-400.jpg 400w, /img/w/dr-emily-seated-crop-480.jpg 480w, /img/w/dr-emily-seated-crop-560.jpg 560w, /img/dr-emily-seated-crop.jpg 640w" sizes="(min-width: 86.4em) 12.35rem, (min-width: 59.1em) 14.3vw, 8.45rem" width="640" height="640" loading="lazy" alt="">
+          <div>
+            <h2 class="label" id="welcome-h">A welcome from Dr. Emily</h2>
+            <p class="welcome__line">I hope to provide a space where you feel <em>heard, understood, and supported.</em></p>
+            <p class="welcome__sig"><span aria-hidden="true"></span>Dr. Emily</p>
+          </div>
+        </div>
+        <div class="welcome__act">
+          <div class="ctas">
+          <a class="cta cta--primary" href="https://emily-wojniak-heselton.clientsecure.me/request/service" rel="noopener" aria-label="Meet with Dr. Emily: request a free 15-minute consultation"><span class="cta__main">Meet with Dr. Emily</span><span class="cta__sub">A free 15-minute consultation</span></a>
+          <a class="cta cta--ghost" href="mailto:emily@dremilywh.com?subject=A%20question%20for%20Dr.%20Emily&amp;body=Hi%20Dr.%20Emily%2C%0A%0AI%27m%20asking%20about%3A%20(an%20evaluation%20for%20my%20child%20%2F%20my%20teen%20%2F%20myself%2C%20therapy%2C%20or%20training)%0A%0AMy%20name%3A%0APhone%20number%3A%0AA%20good%20time%20to%20reach%20me%3A"><span class="cta__main">Email me</span><span class="cta__sub">emily@dremilywh.com</span></a>
+        </div>
+          <p class="fine">I reply within <span class="tbc">one business day</span>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Services -->
+  <section class="band band--cream-alt sec" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="label">Services</p>
+        <h2 class="h-xxl" id="services-h">What I <em>offer</em></h2>
+      </div>
+      <div class="svc">
+        <div class="svc__g svc__g--main">
+          <h3 class="label svc__gh">Evaluations</h3>
+          <ul class="svc__list">
+            <li><strong>ADHD evaluations.</strong> <span>For children, teens and adults: attention, organization and follow-through, and what else might explain them.</span></li>
+            <li><strong>Autism evaluations.</strong> <span>For all ages, including adults and people who have spent years masking.</span></li>
+            <li><strong>Dyslexia and learning evaluations.</strong> <span>Reading, writing and math, with recommendations a school or college can act on.</span></li>
+            <li><strong>Comprehensive diagnostic evaluations.</strong> <span>When several questions overlap, or when OCD, anxiety or mood symptoms need sorting out before treatment.</span></li>
+            <li><strong>Independent Educational Evaluations (IEE).</strong> <span>A second opinion when you disagree with a school district's evaluation.</span></li>
+          </ul>
+        </div>
+        <div class="svc__g">
+          <h3 class="label svc__gh">Therapy, consultation and training</h3>
+          <ul class="svc__list">
+            <li><strong>Therapy for teens 15+ and adults.</strong> <span>For anxiety, depression, stress, life transitions, relationships and identity exploration. Collaborative and LGBTQ+ affirming. In person or by telehealth.</span></li>
+            <li><strong>Caregiver consultation.</strong> <span>Practical strategies for supporting your child at home and at school.</span></li>
+            <li><strong>Training for schools and organizations.</strong> <span>Professional development on building more inclusive, supportive environments for neurodivergent people.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="appt appt--photo">
+        <figure class="appt__photo"><img src="/img/office-door.jpg" srcset="/img/w/office-door-240.jpg 240w, /img/w/office-door-320.jpg 320w, /img/w/office-door-400.jpg 400w, /img/w/office-door-480.jpg 480w, /img/w/office-door-560.jpg 560w, /img/w/office-door-640.jpg 640w, /img/w/office-door-720.jpg 720w, /img/w/office-door-1100.jpg 1100w" sizes="(min-width: 90em) 24.3rem, (min-width: 60em) 27vw, (min-width: 40em) 19.8rem, 105.3vw" width="1100" height="996" loading="lazy" alt="A white door with a sign reading Dr. Emily, Emily Wojniak-Heselton, PhD, Psychological Evaluations and Therapy, beside a plate for Suite 205."></figure>
+        <p class="appt__h">In-person and telehealth appointments are both available.</p>
+        <p>I see clients at my office in Dublin and by secure video anywhere in Ohio. <span class="tbc">Interviews, feedback sessions and therapy can be either; testing is usually done in person.</span></p>
+        <a class="tlink tlink--arrow" href="/services/">See all services <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Private pay -->
+  <section class="band band--sage sec pp" id="private-pay" aria-labelledby="pp-h">
+    <svg class="pp__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap split split--rev">
+      <div class="split__aside">
+        <p class="label">Fees and payment</p>
+        <h2 class="h-xxl" id="pp-h">Private pay, <em>by design</em></h2>
+      </div>
+      <div class="split__main pp__body">
+        <p class="lede">I work outside insurance networks on purpose. It means your questions and my clinical judgment set the scope of your evaluation. Your results stay between us unless you decide to share them. You receive a diagnosis only if one fits. And you can start soon.</p>
+        <p>My fees are published. You can ask for a written Good Faith Estimate at any time, and if your plan has out-of-network benefits, I'll give you an itemized statement to submit.</p>
+        <p>Insurance-based, hospital and school evaluations are the right choice for many families. If one of them fits you better, I'll tell you.</p>
+        <p><a class="btn btn--dark" href="/fees/">See fees and how payment works <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Future sections: hidden at launch, shown with "Highlight items to confirm" -->
+
+  <!-- 8a. Videos -->
+  <section class="band band--cream sec only-tbc" id="videos" aria-labelledby="videos-h">
+    <div class="wrap">
+      <div class="sec__head sec__head--split">
+        <div>
+          <p class="label">Video</p>
+          <h2 class="h-xxl" id="videos-h"><em>Watch</em></h2>
+        </div>
+        <p class="later"><span class="label">Hidden at launch</span> A future section. It appears only in this review view until the videos exist. Titles and lengths are placeholders. Each video would have captions and a transcript, and would load only when a visitor chooses to play it.</p>
+      </div>
+      <ul class="cards cards--video">
+        <li class="card card--lead">
+          <div class="card__art card__art--watch" aria-hidden="true"><svg><use href="#sprig"/></svg><b></b><span class="card__len tbc">2 min</span></div>
+          <p class="label">Watch <span class="sep" aria-hidden="true"></span> <span class="tbc">2 minutes</span></p>
+          <h3 class="card__t">A welcome from Dr. Emily</h3>
+          <p class="card__p">What I do, who I work with, and what to expect when you call.</p>
+          <button type="button" class="btn btn--outline btn--sm" data-soon>Watch</button>
+        </li>
+        <li class="card">
+          <div class="card__art card__art--watch card__art--alt" aria-hidden="true"><svg><use href="#sprig"/></svg><b></b><span class="card__len tbc">4 min</span></div>
+          <p class="label">Watch <span class="sep" aria-hidden="true"></span> <span class="tbc">4 minutes</span></p>
+          <h3 class="card__t tbc">What happens on a testing day</h3>
+          <button type="button" class="btn btn--outline btn--sm" data-soon>Watch</button>
+        </li>
+        <li class="card">
+          <div class="card__art card__art--watch card__art--alt2" aria-hidden="true"><svg><use href="#sprig"/></svg><b></b><span class="card__len tbc">3 min</span></div>
+          <p class="label">Watch <span class="sep" aria-hidden="true"></span> <span class="tbc">3 minutes</span></p>
+          <h3 class="card__t tbc">How to read your report</h3>
+          <button type="button" class="btn btn--outline btn--sm" data-soon>Watch</button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8b. In the Media -->
+  <section class="band band--cream-alt sec only-tbc" id="media" aria-labelledby="media-h">
+    <div class="wrap split">
+      <div class="split__aside">
+        <p class="label">Press</p>
+        <h2 class="h-xl" id="media-h">In the <em>media</em></h2>
+        <p class="later"><span class="label">Hidden at launch</span> A future section. Every row is a placeholder that shows how interviews, articles and podcast appearances would be listed.</p>
+      </div>
+      <div class="split__main">
+        <ul class="press">
+          <li><span class="press__o label tbc">Outlet name</span><span class="press__t tbc">Title of the interview or article, as published</span><span class="press__d tbc">Month 2027</span></li>
+          <li><span class="press__o label tbc">Podcast name</span><span class="press__t tbc">Episode title: a conversation about adult ADHD evaluations</span><span class="press__d tbc">Month 2027</span></li>
+          <li><span class="press__o label tbc">Local newspaper</span><span class="press__t tbc">Headline of a feature on learning differences</span><span class="press__d tbc">Month 2027</span></li>
+          <li><span class="press__o label tbc">Radio program</span><span class="press__t tbc">Segment title: what a school evaluation covers</span><span class="press__d tbc">Month 2027</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8c. Workshops and trainings -->
+  <section class="band band--sage-tint sec only-tbc" id="workshops" aria-labelledby="workshops-h">
+    <div class="wrap">
+      <div class="sec__head sec__head--split">
+        <div>
+          <p class="label">Speaking</p>
+          <h2 class="h-xl" id="workshops-h">Workshops and <em>trainings</em></h2>
+        </div>
+        <div>
+          <p class="lede">I give talks and workshops for schools, parent groups and organizations.</p>
+          <p class="later"><span class="label">Hidden at launch</span> A future section. Topics, audiences and lengths are placeholders.</p>
+        </div>
+      </div>
+      <ul class="shops">
+        <li class="shop"><span class="shop__n" aria-hidden="true">1</span><h3 class="shop__t tbc">Understanding ADHD at home and at school</h3><dl><div><dt class="label">Audience</dt><dd class="tbc">Parent groups</dd></div><div><dt class="label">Length</dt><dd class="tbc">60 minutes</dd></div></dl></li>
+        <li class="shop"><span class="shop__n" aria-hidden="true">2</span><h3 class="shop__t tbc">Reading an evaluation report as a school team</h3><dl><div><dt class="label">Audience</dt><dd class="tbc">Teachers and school staff</dd></div><div><dt class="label">Length</dt><dd class="tbc">90 minutes</dd></div></dl></li>
+        <li class="shop"><span class="shop__n" aria-hidden="true">3</span><h3 class="shop__t tbc">Supporting neurodivergent colleagues at work</h3><dl><div><dt class="label">Audience</dt><dd class="tbc">Organizations</dd></div><div><dt class="label">Length</dt><dd class="tbc">Half day</dd></div></dl></li>
+      </ul>
+      <p class="shops__after"><a class="btn btn--dark" href="mailto:emily@dremilywh.com?subject=A%20workshop%20or%20training%20date">Ask about a date <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+    </div>
+  </section>
+
+  <!-- 8d. Insights -->
+  <section class="band band--cream sec only-tbc" id="insights" aria-labelledby="insights-h">
+    <div class="wrap">
+      <div class="sec__head sec__head--split">
+        <div>
+          <p class="label">Insights</p>
+          <h2 class="h-xl" id="insights-h">Read and <em>listen</em></h2>
+        </div>
+        <div>
+          <p class="lede">Plain-language explanations of ADHD, autism, dyslexia and how evaluations work. General information only; none of it is personal advice.</p>
+          <p class="later"><span class="label">Hidden at launch</span> A future section, shown only in this review view until real articles and podcast episodes exist. The cards are placeholders.</p>
+        </div>
+      </div>
+      <ul class="cards cards--two">
+        <li class="card">
+          <div class="card__art card__art--read" aria-hidden="true"><svg><use href="#sprig"/></svg><i></i><i></i><i></i><i></i></div>
+          <p class="label">Read <span class="sep" aria-hidden="true"></span> Article</p>
+          <h3 class="card__t tbc">What a comprehensive evaluation measures, and why it takes hours</h3>
+          <button type="button" class="btn btn--outline btn--sm" data-soon>Read</button>
+        </li>
+        <li class="card">
+          <div class="card__art card__art--listen" aria-hidden="true"><svg><use href="#sprig"/></svg><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <p class="label">Listen <span class="sep" aria-hidden="true"></span> Podcast</p>
+          <h3 class="card__t tbc">A school evaluation and a private evaluation: how they differ</h3>
+          <button type="button" class="btn btn--outline btn--sm" data-soon>Listen</button>
+        </li>
+      </ul>
+      <div class="insights__foot">
+        <p class="insights__links"><button type="button" class="tlink tlink--arrow" data-soon>All insights <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Closing band -->
+  <section class="band band--green sec closing" id="contact" aria-labelledby="closing-h">
+    <svg class="closing__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap closing__grid" data-cta-zone>
+      <h2 class="h-huge" id="closing-h">Start with a <span class="nw">15-minute</span> <em>conversation</em></h2>
+      <div class="closing__body">
+        <p class="lede">It's free and there's no obligation. Tell me what you've noticed, and I'll tell you what I'd suggest.</p>
+        <div class="ctas">
+          <a class="cta cta--primary" href="https://emily-wojniak-heselton.clientsecure.me/request/service" rel="noopener" aria-label="Meet with Dr. Emily: request a free 15-minute consultation"><span class="cta__main">Meet with Dr. Emily</span><span class="cta__sub">A free 15-minute consultation</span></a>
+          <a class="cta cta--ghost" href="mailto:emily@dremilywh.com?subject=A%20question%20for%20Dr.%20Emily&amp;body=Hi%20Dr.%20Emily%2C%0A%0AI%27m%20asking%20about%3A%20(an%20evaluation%20for%20my%20child%20%2F%20my%20teen%20%2F%20myself%2C%20therapy%2C%20or%20training)%0A%0AMy%20name%3A%0APhone%20number%3A%0AA%20good%20time%20to%20reach%20me%3A"><span class="cta__main">Email me</span><span class="cta__sub">emily@dremilywh.com</span></a>
+        </div>
+        <p class="closing__contact"><a class="closing__tel" href="tel:+16142857511">6<span class="k14">1</span>4.285.7511</a></p>
+        <p class="fine">I reply within <span class="tbc">one business day</span>.&#8288;<a class="ast" href="#note-closing" tabindex="-1" aria-label="Typical. See the note below.">*</a></p>
+        <p class="fine">The consultation is a brief conversation about fit and logistics. It is not an evaluation, a diagnosis or treatment, and it does not create a psychologist–client relationship.</p>
+        <p class="note note--inv" id="note-closing"><span class="note__m" aria-hidden="true">*</span>Typical time frame. Yours may differ depending on scheduling.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</Base>

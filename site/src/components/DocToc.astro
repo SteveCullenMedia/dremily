@@ -1,0 +1,11 @@
+---
+/* "On this page": the index of a reading page. Each item is a heading's id and its words. */
+interface Props { items: { id: string; text: string }[] }
+const { items } = Astro.props;
+---
+<nav class="doc-toc" aria-labelledby="doc-toc-label">
+  <p class="label" id="doc-toc-label">On this page</p>
+  <ol>
+    {items.map((it) => <li><a href={'#' + it.id}>{it.text}</a></li>)}
+  </ol>
+</nav>

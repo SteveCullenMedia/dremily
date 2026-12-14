@@ -1,0 +1,18 @@
+# Cloudflare Pages configuration. Used by `wrangler pages dev` for local testing, and read by
+# Cloudflare Pages itself when the project is deployed. See notes/analytics.md.
+name = "dremilypsych"
+compatibility_date = "2026-06-01"
+pages_build_output_dir = "dist"
+
+# The statistics database (anonymous daily totals only).
+# The id below is the real database in the "Dr. Emily Psychology" Cloudflare account, created
+# 14 December 2026. An id is not a secret. Without it a deploy from the repo loses the binding.
+[[d1_databases]]
+binding = "DB"
+database_name = "dremily-stats"
+database_id = "980b393a-085d-4bb0-a54c-2510acdb8843"
+migrations_dir = "migrations"
+
+# STATS_PASSWORD is a secret. It is never written in this file or anywhere in the repository:
+# set it in the Cloudflare dashboard (Pages project > Settings > Variables and Secrets) or with
+# `wrangler pages secret put STATS_PASSWORD`.

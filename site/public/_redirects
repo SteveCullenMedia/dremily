@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects. https://developers.cloudflare.com/pages/configuration/redirects/
+# One rule per line:  /old-address  /new-address  301
+# Redirects from the old site's addresses will be added here before launch.

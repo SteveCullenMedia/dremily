@@ -1,0 +1,28 @@
+---
+/* JSON-LD for the practice. Only facts printed on the pages: the name, address and phone number
+   from the footer, the site address, and the service area ("Dublin, Ohio"; telehealth for clients
+   located in Ohio). Credentials, hours, prices and anything marked "to be confirmed" are left out. */
+import { SITE_URL, practice } from '../data/site';
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': SITE_URL + '/#practice',
+  name: practice.name,
+  url: SITE_URL + '/',
+  telephone: practice.telephone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: practice.street,
+    addressLocality: practice.city,
+    addressRegion: practice.region,
+    postalCode: practice.postalCode,
+    addressCountry: practice.country,
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Dublin, Ohio' },
+    { '@type': 'State', name: 'Ohio' },
+  ],
+};
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+<script type="application/ld+json" set:html={json} />

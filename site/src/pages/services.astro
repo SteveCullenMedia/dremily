@@ -1,0 +1,476 @@
+---
+/* Services. The one place that lays out everything Dr. Emily offers. Assembled from the approved
+   pages (Home, Fees, About, Media): where each sentence came from is in site/notes/services.md.
+   No dollar figures here; each service links to its place on the Fees page. No forms.
+   Styles: src/styles/services.css. Script: src/scripts/services.js. Classes start with "sv-". */
+import Base from '../layouts/Base.astro';
+import servicesCss from '../styles/services.css?url';
+import servicesJs from '../scripts/services.js?url';
+
+const title = 'Services: Evaluations, Therapy, Consultation and Training | Dr. Emily, Dublin, Ohio';
+const description = 'Evaluations for ADHD, autism, dyslexia and learning, comprehensive diagnostic evaluations and Independent Educational Evaluations; therapy for teens 15+ and adults; caregiver consultation; and training for schools and organizations. In person in Dublin and by telehealth across Ohio.';
+
+const consult = 'https://emily-wojniak-heselton.clientsecure.me/request/service';
+/* the site's own prefilled email (ContactBar.astro, Header.astro, Home's closing band) */
+const mail = "mailto:emily@dremilywh.com?subject=A%20question%20for%20Dr.%20Emily&body=Hi%20Dr.%20Emily%2C%0A%0AI%27m%20asking%20about%3A%20(an%20evaluation%20for%20my%20child%20%2F%20my%20teen%20%2F%20myself%2C%20therapy%2C%20or%20training)%0A%0AMy%20name%3A%0APhone%20number%3A%0AA%20good%20time%20to%20reach%20me%3A";
+/* the short email link Fees uses for "To ask about a date" */
+const mailShort = 'mailto:emily@dremilywh.com?subject=A%20question%20for%20Dr.%20Emily';
+
+/* The eight services, in Home's order. `who` drives the chooser: which of "my child", "my teen",
+   "myself", "a school or organization" each one is for, read from the approved descriptions. */
+const services = [
+  { id: 'adhd', n: '01', kind: 'Evaluation', name: 'ADHD evaluations', who: 'child teen self' },
+  { id: 'autism', n: '02', kind: 'Evaluation', name: 'Autism evaluations', who: 'child teen self' },
+  { id: 'learning', n: '03', kind: 'Evaluation', name: 'Dyslexia and learning evaluations', who: 'child teen self' },
+  { id: 'comprehensive', n: '04', kind: 'Evaluation', name: 'Comprehensive diagnostic evaluations', who: 'child teen self' },
+  { id: 'iee', n: '05', kind: 'Evaluation', name: 'Independent Educational Evaluations (IEE)', who: 'child teen' },
+  { id: 'therapy', n: '06', kind: 'Therapy', name: 'Therapy for teens 15+ and adults', who: 'teen self' },
+  { id: 'caregiver-consultation', n: '07', kind: 'Consultation', name: 'Caregiver consultation', who: 'child teen' },
+  { id: 'training', n: '08', kind: 'Training', name: 'Training for schools and organizations', who: 'org' },
+];
+
+/* The five evaluations: Home's description, then the Fees card's "for" line and "What moves the fee". */
+const evals = [
+  { id: 'adhd', n: '01', name: 'ADHD evaluations', fee: 'fee-adhd',
+    desc: 'For children, teens and adults: attention, organization and follow-through, and what else might explain them.',
+    moves: 'Age, the amount of earlier testing I can draw on, and whether anxiety, mood or learning questions need a closer look.' },
+  { id: 'autism', n: '02', name: 'Autism evaluations', fee: 'fee-autism',
+    desc: 'For all ages, including adults and people who have spent years masking.',
+    moves: 'Whether cognitive or language testing is needed alongside the autism measures, and how many people I interview about early development.' },
+  { id: 'learning', n: '03', name: 'Dyslexia and learning evaluations', fee: 'fee-learning',
+    desc: 'Reading, writing and math, with recommendations a school or college can act on.',
+    moves: 'How many academic areas are in question, and whether attention needs to be assessed as well.' },
+  { id: 'comprehensive', n: '04', name: 'Comprehensive diagnostic evaluations', fee: 'fee-comprehensive',
+    desc: 'When several questions overlap, or when OCD, anxiety or mood symptoms need sorting out before treatment.',
+    moves: 'The number of questions and how much history there is to review.' },
+  { id: 'iee', n: '05', name: 'Independent Educational Evaluations (IEE)', fee: 'fee-iee',
+    desc: "A second opinion when you disagree with a school district's evaluation.",
+    moves: 'The areas the district evaluated, and whether a school observation is needed.',
+    extra: "Tell me about the district's evaluation and I'll quote a fee in writing.",
+    fine: "A district-funded IEE is subject to the district's own criteria. Contact your district before scheduling. A private evaluation does not guarantee school eligibility or services. Districts must consider it, and they make their own decisions." },
+];
+
+/* The hero's branch: one stem, seven twigs and the tip, eight leaves. Worked out here, once, at build
+   time, so the drawing is plain SVG in the page. Decoration only. */
+const P = [[40, 660], [150, 430], [350, 330], [470, 60]];
+const at = (t: number) => { const u = 1 - t; return [0, 1].map((k) => u * u * u * P[0][k] + 3 * u * u * t * P[1][k] + 3 * u * t * t * P[2][k] + t * t * t * P[3][k]); };
+const dir = (t: number) => { const u = 1 - t; const d = [0, 1].map((k) => 3 * u * u * (P[1][k] - P[0][k]) + 6 * u * t * (P[2][k] - P[1][k]) + 3 * t * t * (P[3][k] - P[2][k])); const l = Math.hypot(d[0], d[1]); return [d[0] / l, d[1] / l]; };
+const f1 = (v: number) => v.toFixed(1);
+const stem = `M${P[0].join(' ')}C${P[1].join(' ')} ${P[2].join(' ')} ${P[3].join(' ')}`;
+const leaves = services.map((s, i) => {
+  const last = i === 7, t = last ? 1 : 0.13 + i * 0.118, [x, y] = at(t), [tx, ty] = dir(t);
+  const side = i % 2 ? 1 : -1, a = last ? 0 : side * (0.92 - i * 0.03);
+  const dx = tx * Math.cos(a) - ty * Math.sin(a), dy = tx * Math.sin(a) + ty * Math.cos(a);
+  const len = last ? 0 : 92 - i * 5, ex = x + dx * len, ey = y + dy * len;
+  const cx = x + tx * len * 0.5 + dx * len * 0.12, cy = y + ty * len * 0.5 + dy * len * 0.12;
+  const ang = last ? Math.atan2(ty, tx) : Math.atan2(ey - cy, ex - cx), L = last ? 96 : 104 - i * 4, W = L * 0.27;
+  return {
+    n: s.n, alt: i > 4, i,
+    twig: last ? '' : `M${f1(x)} ${f1(y)}Q${f1(cx)} ${f1(cy)} ${f1(ex)} ${f1(ey)}`,
+    at: `translate(${f1(ex)} ${f1(ey)}) rotate(${f1((ang * 180) / Math.PI)})`,
+    leaf: `M0 0C${f1(L * 0.22)} ${f1(-W)} ${f1(L * 0.72)} ${f1(-W)} ${L} 0C${f1(L * 0.72)} ${f1(W)} ${f1(L * 0.22)} ${f1(W)} 0 0Z`,
+    rib: `M${f1(L * 0.08)} 0H${f1(L * 0.8)}`,
+    nx: f1(ex + Math.cos(ang) * (L + 22)), ny: f1(ey + Math.sin(ang) * (L + 22)),
+  };
+});
+---
+<Base page="services" path="/services/" title={title} description={description}>
+<link slot="head" rel="stylesheet" href={servicesCss}>
+<div class="view" id="services">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="sv-leaf" viewBox="0 0 64 34"><path d="M1 17C14 3 44 2 63 17C44 32 14 31 1 17Z"/><path d="M7 17H50" fill="none" stroke="var(--rib, transparent)" stroke-width="1.5"/></symbol>
+  </svg>
+
+  <!-- 1. Hero: one branch grows and puts out eight leaves, one for each service -->
+  <section class="band band--green sv-hero" aria-labelledby="services-title">
+    <div class="sv-hero__art" aria-hidden="true">
+      <svg class="sv-branch" viewBox="-40 -40 640 720" preserveAspectRatio="xMidYMax meet" focusable="false">
+        <path class="sv-branch__stem" pathLength="1" d={stem}/>
+        {leaves.map((l) => (
+          <g class={'sv-bl' + (l.alt ? ' sv-bl--alt' : '')} style={`--i:${l.i}`}>
+            {l.twig && <path class="sv-bl__twig" pathLength="1" d={l.twig}/>}
+            <g transform={l.at}><g class="sv-bl__sway"><g class="sv-bl__grow"><path class="sv-bl__leaf" d={l.leaf}/><path class="sv-bl__rib" d={l.rib}/></g></g></g>
+            <text class="sv-bl__n" x={l.nx} y={l.ny}>{l.n}</text>
+          </g>
+        ))}
+      </svg>
+    </div>
+    <div class="wrap sv-hero__in">
+      <p class="sv-back"><a class="tlink tlink--arrow" href="/"><svg class="i sv-back__i" aria-hidden="true"><use href="#arrow"/></svg> Back to the home page</a></p>
+      <p class="label sv-hero__eyebrow">Services <span class="sep" aria-hidden="true"></span> Dr. Emily</p>
+      <h1 class="h-huge sv-hero__h1" id="services-title">What I <em>offer</em></h1>
+      <div class="sv-hero__body" data-fx-stagger>
+        <p class="lede">Evaluations, therapy, caregiver consultation and training. Find the one that fits, see what it involves, and take the next step.</p>
+        <ul class="sv-hero__facts">
+          <li>Children, teens and adults</li>
+          <li>In person in Dublin</li>
+          <li>Telehealth across Ohio</li>
+        </ul>
+        <p class="sv-hero__next"><a class="tlink tlink--arrow" href="#find">See all eight services <svg class="i sv-down" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The chooser: all eight at a glance. "Who is it for?" picks out the ones that apply. -->
+  <section class="band band--cream sec sv-find" id="find" aria-labelledby="find-h" tabindex="-1">
+    <div class="wrap">
+      <div class="sec__head sec__head--split sv-find__head">
+        <div>
+          <p class="label">All services</p>
+          <h2 class="h-xxl" id="find-h">Find the one <em>you need</em></h2>
+        </div>
+        <fieldset class="q sv-filter" id="sv-filter">
+          <legend class="label sv-filter__l">Who is it for?</legend>
+          <div class="choices sv-filter__c">
+            <label class="choice"><input type="radio" name="sv-who" value="all" checked><span class="choice__box"><span class="choice__mark" aria-hidden="true"></span><span class="choice__t">Anyone</span></span></label>
+            <label class="choice"><input type="radio" name="sv-who" value="child"><span class="choice__box"><span class="choice__mark" aria-hidden="true"></span><span class="choice__t">My child</span></span></label>
+            <label class="choice"><input type="radio" name="sv-who" value="teen"><span class="choice__box"><span class="choice__mark" aria-hidden="true"></span><span class="choice__t">My teen</span></span></label>
+            <label class="choice"><input type="radio" name="sv-who" value="self"><span class="choice__box"><span class="choice__mark" aria-hidden="true"></span><span class="choice__t">Myself</span></span></label>
+            <label class="choice"><input type="radio" name="sv-who" value="org"><span class="choice__box"><span class="choice__mark" aria-hidden="true"></span><span class="choice__t">A school or organization</span></span></label>
+          </div>
+        </fieldset>
+      </div>
+      <p class="label sv-find__status" id="sv-status" role="status" aria-live="polite">Eight services</p>
+      <ol class="sv-tiles" id="sv-tiles" data-fx-stagger>
+        {services.map((s) => (
+          <li class="sv-tiles__i" data-who={s.who}>
+            <a class="sv-tile" href={'#' + s.id} data-fx-tilt>
+              <span class="sv-tile__n" aria-hidden="true">{s.n}</span>
+              <svg class="sv-tile__leaf" aria-hidden="true"><use href="#sv-leaf"/></svg>
+              <span class="label sv-tile__k">{s.kind}</span>
+              <span class="sv-tile__t">{s.name}</span>
+              <span class="sv-tile__go" aria-hidden="true"><svg class="i"><use href="#arrow"/></svg></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- a slim index that follows the reader through the eight services (64rem and wider; services.js shows it) -->
+  <nav class="sv-index" id="sv-index" aria-label="Jump to a service">
+    <ol>
+      {services.map((s) => (
+        <li><a href={'#' + s.id}><span class="sv-index__n">{s.n}</span><span class="sv-index__t">{s.name}</span></a></li>
+      ))}
+    </ol>
+  </nav>
+
+  <div class="sv-body" id="sv-body">
+
+  <!-- 3. Evaluations -->
+  <section class="sv-ev" id="evaluations" aria-labelledby="ev-h">
+    <div class="band band--green sec sv-ev__head" data-fx-field="path">
+      <div class="wrap sv-ev__grid">
+        <div class="sv-ev__top">
+          <p class="label">Evaluations</p>
+          <h2 class="h-xxl" id="ev-h">Comprehensive psychological <em>evaluations</em></h2>
+        </div>
+        <div class="sv-ev__say">
+          <p class="lede">An evaluation helps you make sense of what you've been noticing at school, at work or at home, and decide what to do next.</p>
+          <p>Today, I enjoy bringing together my clinical and school psychology backgrounds to work with children, adolescents, and adults seeking greater clarity about their mental health, learning, and development.</p>
+        </div>
+        <div class="sv-ev__incl">
+          <h3 class="label incl__h">Included in every evaluation</h3>
+          <ul class="incl">
+            <li><span>Intake interview (60 minutes&#8288;<a class="ast" href="#note-ev" tabindex="-1" aria-label="Typical. See the note below.">*</a>)</span></li>
+            <li><span>Review of earlier evaluations, school records and relevant medical records</span></li>
+            <li><span>Questionnaires for parents, teachers or a partner, scored and interpreted</span></li>
+            <li><span>One-to-one assessment, usually in person in Dublin</span></li>
+            <li><span>Scoring and interpretation</span></li>
+            <li><span>A written report with specific recommendations</span></li>
+            <li><span>A feedback session (60 minutes&#8288;<a class="ast" href="#note-ev" tabindex="-1" aria-label="Typical. See the note below.">*</a>)</span></li>
+          </ul>
+          <p class="note note--inv" id="note-ev"><span class="note__m" aria-hidden="true">*</span>Typical time frames. Yours may differ depending on your situation and scheduling.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band band--cream sec sec--tight sv-ev__list">
+      <div class="wrap">
+        <p class="label sv-ev__count">Five evaluations</p>
+        {evals.map((e) => (
+          <article class="sv-eval" id={e.id} tabindex="-1" aria-labelledby={e.id + '-h'}>
+            <span class="sv-num" aria-hidden="true">{e.n}</span>
+            <div class="sv-eval__main">
+              <h3 class="sv-eval__t" id={e.id + '-h'}>{e.name}</h3>
+              <p class="sv-eval__d">{e.desc}</p>
+              {e.fine && <p class="fine sv-eval__fine">{e.fine}</p>}
+            </div>
+            <div class="sv-eval__side">
+              <dl class="sv-eval__dl">
+                <div><dt class="label">What moves the fee</dt><dd>{e.moves}{e.extra && ' ' + e.extra}</dd></div>
+              </dl>
+              <p class="sv-eval__links">
+                <a class="tlink tlink--arrow" href={'/fees/#' + e.fee} aria-label={'See this fee card: ' + e.name}>See this fee card <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+                <a class="tlink tlink--arrow" href="/fees/#estimator" aria-label={'Estimate your fee: ' + e.name}>Estimate your fee <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+              </p>
+            </div>
+          </article>
+        ))}
+        <p class="fine sv-ev__promise">An evaluation answers questions honestly. It cannot promise a particular diagnosis, school eligibility or an accommodation, because those depend on what the testing shows and on decisions made by schools, colleges and testing agencies.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3b. Who is the evaluation for? Home's three cards, with Home's links into the fee estimator -->
+  <section class="band band--cream-alt sec" id="who" aria-labelledby="who-h">
+    <div class="wrap">
+      <div class="sec__head sec__head--split rv">
+        <div>
+          <p class="label">Who I see</p>
+          <h2 class="h-xl" id="who-h">Who is the evaluation <em>for?</em></h2>
+        </div>
+        <p class="lede">Choose one to see what an evaluation involves and what it is likely to cost.</p>
+      </div>
+      <ul class="routes" id="routes">
+        <li><a class="route" href="/fees/?who=child#estimator" data-who="child">
+          <svg class="route__mark" aria-hidden="true"><use href="#sprig"/></svg>
+          <h3 class="route__t">My child</h3>
+          <p>You see your child's strengths and how hard they try. You may also notice that certain parts of school, friendships, or everyday routines take a lot out of them. An evaluation can help you make sense of what you and others are noticing and decide what support might help at home or at school.</p>
+          <span class="route__go">See what's involved <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a></li>
+        <li><a class="route" href="/fees/?who=teen#estimator" data-who="teen">
+          <svg class="route__mark" aria-hidden="true"><use href="#sprig"/></svg>
+          <h3 class="route__t">My teen</h3>
+          <p>Your teen may be putting a lot of energy into keeping up with school, managing stress, or finding where they fit. They may also have questions about themselves that are hard to put into words. An evaluation gives them a chance to share their perspective and helps you both understand what could make daily life more manageable.</p>
+          <span class="route__go">See what's involved <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a></li>
+        <li><a class="route" href="/fees/?who=self#estimator" data-who="self">
+          <svg class="route__mark" aria-hidden="true"><use href="#sprig"/></svg>
+          <h3 class="route__t">Myself</h3>
+          <p>Maybe you've had questions about how you learn, focus, relate to others, or handle the demands of daily life. Some of those questions may go back years. Others may have come up with a change at work, in college, or at home. An evaluation can help you make sense of your experiences and decide which supports or strategies are worth trying.</p>
+          <span class="route__go">See what's involved <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3c. How an evaluation works: Home's four steps, on one line that draws itself across -->
+  <section class="band band--green sec sv-how" id="how-it-works" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec__head sec__head--split">
+        <div>
+          <p class="label">The process</p>
+          <h2 class="h-xxl" id="how-h">From first call to <em>final report</em></h2>
+        </div>
+        <p class="lede">Here is what happens, in order, and how long each part takes.</p>
+      </div>
+      <div class="sv-path" id="sv-path" aria-hidden="true"><i class="sv-path__line"></i><svg class="sv-path__end" focusable="false"><use href="#sprig"/></svg></div>
+      <ol class="sv-steps" id="sv-steps">
+        <li class="sv-step">
+          <span class="sv-step__n" aria-hidden="true">1</span>
+          <h3 class="sv-step__t">A 15-minute consultation</h3>
+          <p class="sv-step__d label">15 minutes&#8288;<a class="ast" href="#note-how" tabindex="-1" aria-label="Typical. See the note below.">*</a> <span class="sep" aria-hidden="true"></span> free <span class="sep" aria-hidden="true"></span> by phone, video or in person</p>
+          <p>You tell me what you've noticed and what you want to find out. I tell you whether an evaluation is likely to help, which kind, and the fee range to expect. If I'm the wrong fit, I'll say so and suggest where to look.</p>
+        </li>
+        <li class="sv-step">
+          <span class="sv-step__n" aria-hidden="true">2</span>
+          <h3 class="sv-step__t">Intake interview</h3>
+          <p class="sv-step__d label">60 minutes&#8288;<a class="ast" href="#note-how" tabindex="-1" aria-label="Typical. See the note below.">*</a> <span class="sep" aria-hidden="true"></span> in person or by telehealth</p>
+          <p>I take a full history: development, school, health, family, and what has already been tried. You send me earlier reports and report cards. I may ask a teacher, a partner or a parent to complete a questionnaire. You can ask for a written Good Faith Estimate at any time.</p>
+        </li>
+        <li class="sv-step">
+          <span class="sv-step__n" aria-hidden="true">3</span>
+          <h3 class="sv-step__t">Testing</h3>
+          <p class="sv-step__d label">3 to 6 hours across one or two visits&#8288;<a class="ast" href="#note-how" tabindex="-1" aria-label="Typical. See the note below.">*</a> <span class="sep" aria-hidden="true"></span> in person, or by telehealth in some situations</p>
+          <p>One-to-one work, usually at my office: puzzles, questions, reading, writing, memory and attention tasks, and conversation. There are breaks, and I set the pace to the person in front of me.</p>
+        </li>
+        <li class="sv-step">
+          <span class="sv-step__n" aria-hidden="true">4</span>
+          <h3 class="sv-step__t">Feedback session and your report</h3>
+          <p class="sv-step__d label">60 minutes&#8288;<a class="ast" href="#note-how" tabindex="-1" aria-label="Typical. See the note below.">*</a> <span class="sep" aria-hidden="true"></span> in person or by telehealth</p>
+          <p>I bring together the results, your history and my observations. We talk through what they mean, make room for your questions, and decide which next steps to prioritize. You receive your full written report within two weeks of the last session.&#8288;<a class="ast" href="#note-how" tabindex="-1" aria-label="Typical. See the note below.">*</a></p>
+        </li>
+      </ol>
+      <div class="sv-how__foot" data-cta-zone>
+        <div>
+          <p class="note note--inv" id="note-how"><span class="note__m" aria-hidden="true">*</span>Typical time frames. Yours may differ depending on your situation and scheduling.</p>
+          <p class="sv-how__more"><a class="tlink tlink--arrow" href="/#process">See how an evaluation works <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+        </div>
+        <div class="ctas">
+          <a class="cta cta--primary" href={consult} rel="noopener" aria-label="Meet with Dr. Emily: request a free 15-minute consultation"><span class="cta__main">Meet with Dr. Emily</span><span class="cta__sub">A free 15-minute consultation</span></a>
+          <a class="cta cta--ghost" href={mail}><span class="cta__main">Email me</span><span class="cta__sub">emily@dremilywh.com</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3d. Four things you can expect: Home's, without the reply time that is not yet confirmed -->
+  <section class="band band--cream sec" id="expect" aria-labelledby="expect-h">
+    <div class="wrap split">
+      <div class="split__aside rv">
+        <p class="label">How I practice</p>
+        <h2 class="h-xl" id="expect-h">Four things you can <em>expect</em></h2>
+        <p>You may have already spent months waiting for an evaluation, on top of the time you've spent wondering what might help you or your child. I opened my practice so I could give each person the time a careful evaluation takes. That means listening to what brought you in, choosing assessments that fit your questions, and talking through what the findings mean and what you can do next.</p>
+      </div>
+      <div class="split__main">
+        <dl class="four rv">
+          <div class="four__i">
+            <dt><span class="label">Depth</span><span class="four__h">Enough time to be right</span></dt>
+            <dd>A typical evaluation includes 3 to 6 hours&#8288;<a class="ast" href="#note-expect" tabindex="-1" aria-label="Typical. See the note below.">*</a> of one-to-one assessment, an interview about history, a review of school and medical records, and input from the people who know you or your child well. I choose the assessments for your questions. No insurer sets the hours or the list.</dd>
+          </div>
+          <div class="four__i">
+            <dt><span class="label">Speed</span><span class="four__h">No long waits</span></dt>
+            <dd>You won't spend months on a waiting list. New clients are seen quickly, and you receive the written report within two weeks of the last session.&#8288;<a class="ast" href="#note-expect" tabindex="-1" aria-label="Typical. See the note below.">*</a></dd>
+          </div>
+          <div class="four__i">
+            <dt><span class="label">Privacy</span><span class="four__h">Your results go to you</span></dt>
+            <dd>I don't send a diagnosis or a report to an insurance company. You decide who reads it: a school, a physician, a college disability office, or no one. This website runs no advertising trackers and asks for no health information.</dd>
+          </div>
+          <div class="four__i">
+            <dt><span class="label">Direct access</span><span class="four__h">You can reach me</span></dt>
+            <dd>After your evaluation you can email me with questions. With your permission, I'll talk with your child's or your school, physician or therapist.</dd>
+          </div>
+        </dl>
+        <p class="note" id="note-expect"><span class="note__m" aria-hidden="true">*</span>Typical time frames. Yours may differ depending on your situation and scheduling.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Therapy -->
+  <section class="band band--green-dark sec sv-th" id="therapy" aria-labelledby="therapy-h" tabindex="-1" data-fx-motes>
+    <div class="wrap sv-th__grid">
+      <div class="sv-th__head">
+        <p class="label"><span class="sv-th__n" aria-hidden="true">06</span> Therapy</p>
+        <h2 class="h-xxl" id="therapy-h">Therapy for teens 15+ <em>and adults</em></h2>
+        <p class="lede">For anxiety, depression, stress, life transitions, relationships and identity exploration. Collaborative and LGBTQ+ affirming. In person or by telehealth.</p>
+        <p class="sv-th__about">I opened my independent private practice in 2016, initially focusing on therapy before expanding to include comprehensive psychological evaluations.</p>
+        <div class="ctas" data-cta-zone>
+          <a class="cta cta--primary" href={consult} rel="noopener" aria-label="Meet with Dr. Emily: request a free 15-minute consultation"><span class="cta__main">Meet with Dr. Emily</span><span class="cta__sub">A free 15-minute consultation</span></a>
+          <a class="cta cta--ghost" href={mail}><span class="cta__main">Email me</span><span class="cta__sub">emily@dremilywh.com</span></a>
+        </div>
+      </div>
+      <figure class="framed-photo framed-photo--inv framed-photo--tall sv-th__photo rv">
+        <div class="framed-photo__f"><img src="/img/office-therapy-room.jpg" srcset="/img/w/office-therapy-room-240.jpg 240w, /img/w/office-therapy-room-320.jpg 320w, /img/w/office-therapy-room-400.jpg 400w, /img/w/office-therapy-room-480.jpg 480w, /img/w/office-therapy-room-560.jpg 560w, /img/w/office-therapy-room-640.jpg 640w, /img/w/office-therapy-room-720.jpg 720w, /img/w/office-therapy-room-900.jpg 900w, /img/w/office-therapy-room-1000.jpg 1000w, /img/w/office-therapy-room-1200.jpg 1200w, /img/office-therapy-room.jpg 1600w" sizes="(min-width: 92.8em) 74.8rem, (min-width: 60em) 80.6vw, 213.2vw" width="1600" height="1067" loading="lazy" alt="Dr. Emily's office: a cream sofa, a tan leather armchair and a tufted cream chair around a small table, with a desk beside a row of sunlit windows."></div>
+      </figure>
+      <div class="sess__c sv-facts sv-th__facts rv">
+        <h3 class="label sv-facts__h">What a session involves</h3>
+        <dl class="sess__dl sv-facts__dl">
+          <div><dt class="label">Sessions</dt><dd>50 minutes&#8288;<a class="ast" href="#note-therapy" tabindex="-1" aria-label="Typical. See the note below.">*</a></dd></div>
+          <div><dt class="label">First appointment</dt><dd>75 minutes&#8288;<a class="ast" href="#note-therapy" tabindex="-1" aria-label="Typical. See the note below.">*</a></dd></div>
+          <div><dt class="label">Where</dt><dd>In person in Dublin or by telehealth for clients located in Ohio.</dd></div>
+          <div><dt class="label">Extra</dt><dd>Letters, forms and meetings outside session time, quoted separately.</dd></div>
+          <div><dt class="label">Payment</dt><dd>Paid at the time of each session.</dd></div>
+          <div><dt class="label">Sliding scale</dt><dd>For therapy only. I reserve a limited number of reduced-fee spots. Please ask if you have questions.</dd></div>
+        </dl>
+        <p class="note" id="note-therapy"><span class="note__m" aria-hidden="true">*</span>Typical time frames. Yours may differ depending on your situation and scheduling.</p>
+        <p class="sv-facts__link"><a class="tlink tlink--arrow" href="/fees/#session-fees" aria-label="Session fees: therapy">Session fees <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Caregiver consultation, and training for schools and organizations -->
+  <section class="band band--sage sec sv-ct" id="consultation-training" aria-label="Consultation and training">
+    <svg class="sv-ct__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap">
+      <div class="sv-ct__grid" data-fx-stagger>
+        <article class="gs__way band band--cream sv-card" id="caregiver-consultation" tabindex="-1" aria-labelledby="caregiver-h" data-cta-zone>
+          <span class="gs__n" aria-hidden="true">07</span>
+          <p class="label">Consultation</p>
+          <h2 class="gs__t" id="caregiver-h">Caregiver consultation</h2>
+          <p class="gs__d">Practical strategies for supporting your child at home and at school.</p>
+          <dl class="sess__dl sv-card__dl">
+            <div><dt class="label">Sessions</dt><dd>50 minutes&#8288;<a class="ast" href="#note-ct" tabindex="-1" aria-label="Typical. See the note below.">*</a></dd></div>
+            <div><dt class="label">First appointment</dt><dd>75 minutes&#8288;<a class="ast" href="#note-ct" tabindex="-1" aria-label="Typical. See the note below.">*</a></dd></div>
+            <div><dt class="label">Included</dt><dd>Time to talk through what you're seeing at home and at school.</dd></div>
+            <div><dt class="label">Extra</dt><dd>Nothing, unless you ask me to attend a school meeting.</dd></div>
+          </dl>
+          <p class="sv-card__link"><a class="tlink tlink--arrow" href="/fees/#session-fees" aria-label="Session fees: caregiver consultation">Session fees <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+          <div class="ctas">
+            <a class="cta cta--primary" href={consult} rel="noopener" aria-label="Meet with Dr. Emily: request a free 15-minute consultation"><span class="cta__main">Meet with Dr. Emily</span><span class="cta__sub">A free 15-minute consultation</span></a>
+            <a class="cta cta--ghost" href={mail}><span class="cta__main">Email me</span><span class="cta__sub">emily@dremilywh.com</span></a>
+          </div>
+        </article>
+        <article class="gs__way band band--green sv-card" id="training" tabindex="-1" aria-labelledby="training-h">
+          <span class="gs__n" aria-hidden="true">08</span>
+          <p class="label">Training</p>
+          <h2 class="gs__t" id="training-h">Training for schools and organizations</h2>
+          <p class="gs__d">Professional development on building more inclusive, supportive environments for neurodivergent people.</p>
+          <dl class="sess__dl sv-card__dl">
+            <div><dt class="label">Fee</dt><dd>Quoted for each engagement, based on length, audience and preparation.</dd></div>
+            <div><dt class="label">To ask about a date</dt><dd><a class="tlink" href={mailShort}>Email me</a></dd></div>
+            <div><dt class="label">Three presentations <span class="sep" aria-hidden="true"></span> 2025</dt>
+              <dd>
+                <ul class="sv-talks">
+                  <li>Developing Inclusive and Affirming Schools: Supporting Neurodivergent &amp; Gender-Diverse Youth</li>
+                  <li>Research on the Intersection of Gender Diversity and Neurodivergence in High School Students</li>
+                  <li>Supporting Neurodivergent and Gender-Diverse Youth</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+          <p class="sv-card__link">
+            <a class="tlink tlink--arrow" href="/media/#md-speaking">Speaking &amp; Presentations <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="tlink tlink--arrow" href="/fees/#session-fees" aria-label="Session fees: training">Session fees <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </p>
+        </article>
+      </div>
+      <p class="note" id="note-ct"><span class="note__m" aria-hidden="true">*</span>Typical time frames. Yours may differ depending on your situation and scheduling.</p>
+      <div class="sv-school">
+        <blockquote class="sv-school__q">
+          <p data-fx-lit>I currently maintain an active role as a school psychologist in addition to my private practice. This ongoing work keeps me closely connected to the educational system and gives me a valuable perspective on the ways psychological, developmental, and learning differences can affect people across different stages of&nbsp;life.</p>
+          <footer class="label">Dr. Emily</footer>
+        </blockquote>
+        <p class="sv-school__more"><a class="tlink tlink--arrow" href="/about/">About Dr. Emily <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- 6. In person and by telehealth: Home's block, without the sentence that is not yet confirmed -->
+  <section class="band band--cream-alt sec sec--tight sv-where" id="where" aria-label="In person and by telehealth">
+    <div class="wrap">
+      <div class="appt appt--photo sv-appt rv">
+        <figure class="appt__photo"><img src="/img/office-door.jpg" srcset="/img/w/office-door-240.jpg 240w, /img/w/office-door-320.jpg 320w, /img/w/office-door-400.jpg 400w, /img/w/office-door-480.jpg 480w, /img/w/office-door-560.jpg 560w, /img/w/office-door-640.jpg 640w, /img/w/office-door-720.jpg 720w, /img/w/office-door-1100.jpg 1100w" sizes="(min-width: 90em) 24.3rem, (min-width: 60em) 27vw, (min-width: 40em) 19.8rem, 105.3vw" width="1100" height="996" loading="lazy" alt="A white door with a sign reading Dr. Emily, Emily Wojniak-Heselton, PhD, Psychological Evaluations and Therapy, beside a plate for Suite 205."></figure>
+        <p class="appt__h">In-person and telehealth appointments are both available.</p>
+        <p>I see clients at my office in Dublin and by secure video anywhere in Ohio. Telehealth is available to clients who are physically located in Ohio at the time of each session.</p>
+        <a class="tlink tlink--arrow" href="/contact/#find">Find the office <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Private pay: Home's section, word for word -->
+  <section class="band band--sage sec pp" id="private-pay" aria-labelledby="pp-h">
+    <svg class="pp__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap split split--rev">
+      <div class="split__aside">
+        <p class="label">Fees and payment</p>
+        <h2 class="h-xxl" id="pp-h">Private pay, <em>by design</em></h2>
+      </div>
+      <div class="split__main pp__body">
+        <p class="lede">I work outside insurance networks on purpose. It means your questions and my clinical judgment set the scope of your evaluation. Your results stay between us unless you decide to share them. You receive a diagnosis only if one fits. And you can start soon.</p>
+        <p>My fees are published. You can ask for a written Good Faith Estimate at any time, and if your plan has out-of-network benefits, I'll give you an itemized statement to submit.</p>
+        <p>Insurance-based, hospital and school evaluations are the right choice for many families. If one of them fits you better, I'll tell you.</p>
+        <p><a class="btn btn--dark" href="/fees/">See fees and how payment works <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Closing band: Home's own, without the reply-time line (not confirmed), plus the ways on -->
+  <section class="band band--green sec closing" id="services-closing" aria-labelledby="sv-closing-h">
+    <svg class="closing__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap closing__grid" data-cta-zone>
+      <h2 class="h-huge" id="sv-closing-h">Start with a <span class="nw">15-minute</span> <em>conversation</em></h2>
+      <div class="closing__body">
+        <p class="lede">It's free and there's no obligation. Tell me what you've noticed, and I'll tell you what I'd suggest.</p>
+        <div class="ctas">
+          <a class="cta cta--primary" href={consult} rel="noopener" aria-label="Meet with Dr. Emily: request a free 15-minute consultation"><span class="cta__main">Meet with Dr. Emily</span><span class="cta__sub">A free 15-minute consultation</span></a>
+          <a class="cta cta--ghost" href={mail}><span class="cta__main">Email me</span><span class="cta__sub">emily@dremilywh.com</span></a>
+        </div>
+        <p class="closing__contact"><a class="closing__tel" href="tel:+16142857511">6<span class="k14">1</span>4.285.7511</a></p>
+        <p class="fine">The consultation is a brief conversation about fit and logistics. It is not an evaluation, a diagnosis or treatment, and it does not create a psychologist–client relationship.</p>
+        <p class="sv-on">
+          <a class="tlink tlink--arrow" href="/contact/">Contact <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="tlink tlink--arrow" href="/fees/">Fees <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="tlink tlink--arrow" href="/#process">How Evaluations Work <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </p>
+        <p class="sv-back sv-back--end"><a class="tlink tlink--arrow" href="/"><svg class="i sv-back__i" aria-hidden="true"><use href="#arrow"/></svg> Back to the home page</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+<script slot="scripts" is:inline src={servicesJs}></script>
+</Base>
