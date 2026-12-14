@@ -228,3 +228,15 @@ Verified: it took about 40 seconds to apply; then a burst of 100 posts returned 
 Statistics password, read-only: deployment `09477c2a` is production with `STATS_PASSWORD` present as an encrypted production secret (name only; value not read), the `DB` D1 binding present, and Functions in use (`uses_functions` true). So `wrangler.toml` and `functions/` were in the bundle. `/stats/`, `/api/stats` and `/stats/data` answer 401 with a Basic challenge without credentials and with a wrong one, as designed. The secret's value cannot be compared from here; if the right password is refused, the stored value differs from the one Steve holds and it should be set again with `wrangler pages secret put STATS_PASSWORD` (a new value, shared privately). A changed Pages secret takes effect on the next deployment, so one redeploy follows.
 
 DNSSEC for `dremilywh.com`: not changed. Plan sent to the coordinator as text.
+
+### 14 December 2026, 3:45 pm: launch build redeployed so the new statistics password takes effect
+
+Steve set a new `STATS_PASSWORD` (Production) in the Pages dashboard; this session did not see or handle the value. Same build, no other change; Steve allowed the deploy command again.
+
+| What | Old | New | When |
+|---|---|---|---|
+| Pages production deployment, project `dremilypsych`, branch `main` | `09477c2a` (commit `06229ec`) | `f9adbd27` (commit `06229ec`, the same launch build) | about 3:43 pm (20:43 UTC) |
+
+Rollback: `09477c2a` (same build, previous secret value) or `649a08ba` (`42662f5`, `noindex`).
+
+Verified: home 200; `robots.txt` allows crawling; no robots meta on Home; `/stats/` and `/api/stats` 401 without credentials, `/stats/` 401 with a wrong password; `POST /api/m` 204; missing page 404; `STATS_PASSWORD` present as a production secret (name only). A correct-password login was not tested from here, because this session does not hold the password; Steve should try it.
