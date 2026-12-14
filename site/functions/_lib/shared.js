@@ -2,7 +2,7 @@
 
 /* ---- what may be counted (anything else is ignored) ---- */
 export const EVENTS = ['view', 'consult', 'email', 'phone', 'portal', 'getstarted', 'map', 'linkedin', 'outbound', 'est_open', 'est_start', 'est_result'];
-export const PAGES = ['/', '/fees/', '/about/', '/media/', '/contact/', '/privacy-practices/', '/privacy/', '/accessibility/', '/404'];
+export const PAGES = ['/', '/fees/', '/about/', '/media/', '/services/', '/contact/', '/privacy-practices/', '/privacy/', '/accessibility/', '/404'];
 export const PLACEMENTS = ['header', 'menu', 'hero', 'contact-bar', 'get-started', 'estimator', 'closing', 'footer', 'body'];
 
 /* ---- the day, in Eastern time ---- */

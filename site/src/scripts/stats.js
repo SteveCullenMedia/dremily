@@ -8,7 +8,7 @@
   var content = $('#st-content'), msg = $('#st-msg'), period = $('#st-period'), latest = null, token = 0;
 
   /* ---------- words ---------- */
-  var PAGE = { '/': 'Home', '/fees/': 'Fees', '/about/': 'About Dr. Emily', '/media/': 'Media & Professional Contributions', '/contact/': 'Contact',
+  var PAGE = { '/': 'Home', '/fees/': 'Fees', '/about/': 'About Dr. Emily', '/media/': 'Media & Professional Contributions', '/services/': 'Services', '/contact/': 'Contact',
     '/privacy-practices/': 'Notice of Privacy Practices', '/privacy/': 'Website Privacy', '/accessibility/': 'Accessibility Statement', '/404': '“Page not found” page' };
   var PLACE = { 'header': 'Top of the page (header)', 'menu': 'Menu on a phone', 'hero': 'Opening section of a page', 'contact-bar': 'Bar along the bottom of the screen',
     'get-started': '“Get started” section', 'estimator': 'Fee estimator result', 'closing': 'Closing section of a page', 'footer': 'Footer', 'body': 'Elsewhere on a page' };

@@ -7,7 +7,7 @@ export const SITE_URL = 'https://www.dremilypsych.com';
 const flag = (process.env.SITE_NOINDEX ?? 'true').trim().toLowerCase();
 export const NOINDEX = !['false', '0', 'off', 'no'].includes(flag);
 
-export const PAGES = ['/', '/fees/', '/about/', '/media/', '/contact/', '/privacy-practices/', '/privacy/', '/accessibility/'];
+export const PAGES = ['/', '/fees/', '/about/', '/media/', '/services/', '/contact/', '/privacy-practices/', '/privacy/', '/accessibility/'];
 
 export const practice = {
   name: 'Dr. Emily Wojniak-Heselton, LLC',
