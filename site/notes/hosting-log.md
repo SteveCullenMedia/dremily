@@ -145,3 +145,9 @@ Baseline just before the change (19:44 UTC): zone pending; public NS still `dns1
 | Nameservers for `dremilywh.com` at Namecheap | Namecheap BasicDNS (`dns1` and `dns2.registrar-servers.com`) | Custom DNS: `piper.ns.cloudflare.com`, `yoxall.ns.cloudflare.com` | About 2:45 pm Eastern (19:45 UTC), as reported by Steve through the outgoing coordinator |
 
 The outgoing coordinator's check at 19:46 UTC: public resolvers still answer with the two Namecheap servers (expected so soon), no DS record, zone still pending; MX, SPF, site verification, DMARC, DKIM, A and `www` CNAME unchanged on both resolvers; the old site's home page and `/sign-in` answer 200, and the bare domain still redirects to `www`. This session's watch continues.
+
+### 14 December 2026, 2:50 pm: `dremilywh.com` is Active on Cloudflare. This session changed nothing.
+
+- 19:47 UTC: Cloudflare's public resolver answers with `piper` and `yoxall`; Google's still with Namecheap's servers. One of eight samples of Google's resolver still held the old DS record, with about 4.5 hours left (until about 00:21 UTC, 7:21 pm Eastern). Mail lookups answered correctly on every sample.
+- 19:50 UTC: the zone's status at Cloudflare changed from pending to **active**. Some of Google's resolver nodes now answer with the Cloudflare nameservers. MX lookups: 0 failures in 6 samples. All seven records match on both resolvers. The old site's home page and `/sign-in` answer 200, still served by SimplePractice (records are DNS only).
+- A launch go-ahead ("Launch when ready") was relayed at 19:49 UTC by the outgoing coordinator session. The new coordinator is confirming it with Steve directly. Until it does, the launch build, the redirect rules and the proxying are held. The launch build has been made and checked locally only: it differs from the live build solely in the search switch.
