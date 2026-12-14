@@ -7,7 +7,7 @@ Files: `src/pages/privacy-practices.astro`, `src/pages/privacy.astro`, `src/page
 Contents
 
 1. Launch blockers
-2. Notice of Privacy Practices: change table
+2. Notice of Privacy Practices: where the words come from
 3. Notice of Privacy Practices: questions for Dr. Emily and her lawyer
 4. Website Privacy: where each statement comes from, and questions
 5. Accessibility Statement: research, and questions
@@ -16,56 +16,53 @@ Contents
 
 ## 1. Launch blockers
 
-1. **The notice has no effective date.** The notice itself says "The effective date of the Notice will be posted on the first page." None has been given, and none was invented. Set `effectiveDate` at the top of `src/pages/privacy-practices.astro` (for example `'January 4, 2027'`); the line "Effective date: …" then appears under the title, on screen and on paper. While it is `null` nothing is shown.
-2. **The notice has not had legal review.** It is another organization's 2020 template with the practice's name, address and phone number put in. Section 3 lists what a lawyer should look at.
-3. **Website Privacy has no "last updated" date.** Same mechanism: `lastUpdated` at the top of `src/pages/privacy.astro`, `null` for now, not shown while null. Set it at launch.
-4. **Website Privacy describes the merged launch build, not this branch alone.** It says the site counts visits anonymously and that the Contact page's map is served by this site. Both are other sessions' work. Before launch, read the page against the merged build (section 4 lists each statement).
+1. **The notice has not had legal review.** It is the practice's own notice, in effect since 6/11/2025, carried over unchanged (section 2). Section 3 lists what a lawyer should look at; the first item is whether a notice written before the federal rule changes of February 2026 is still complete.
+2. **Website Privacy describes the anonymous counting and the Contact page's map.** Re-read it against the built site whenever either changes (section 4).
 
-## 2. Notice of Privacy Practices: change table
+Dates, as Steve instructed on 14 December 2026: the notice keeps its own sentence "This notice went into effect on 6/11/2025." and adds "Last updated: December 14, 2026." (`lastUpdated` at the top of `src/pages/privacy-practices.astro`). Website Privacy reads "Last updated: December 14, 2026" (`lastUpdated` in `src/pages/privacy.astro`).
 
-Source: `source-material/notice-of-privacy-practices-template.pdf` (four pages). Everything not in this table is the template's wording, word for word and in the template's order. This was checked by machine: the text of the built page was compared with the text of the PDF, word by word (2,111 words), and the differences found are exactly rows 3 to 13.
+## 2. Notice of Privacy Practices: where the words come from
 
-| # | Where | Template | Page |
-| --- | --- | --- | --- |
-| 1 | Page header | "DEPARTMENT OF PSYCHOLOGY" and "Psychological Services Center" (with the other organization's styling) | Removed. The notice is headed "Dr. Emily Wojniak-Heselton, LLC". |
-| 2 | Title | "NOTICE OF PRIVACY PRACTICES" (capitals, on a red bar) | "Notice of Privacy Practices" (same words; set in the site's heading style) |
-| 3 | Right to Request Restrictions | "in writing to the Clinic Director, Psychological Services Center, 105 Psychology, 1835 Neil Ave, Columbus, Ohio 43210." | "in writing to Dr. Emily Wojniak-Heselton, LLC, 6055 Tain Drive, Suites 205-206, Dublin, Ohio 43017." |
-| 4 | Right to Request Confidential Communications | the same words as row 3 | the same replacement as row 3 |
-| 5 | Right to Review and Copy | "in writing to the Clinic Director, Psychological Services Center, 105 Psychology, 1835 Neil Ave, Columbus, Ohio 43210." | "in writing to Dr. Emily Wojniak-Heselton, LLC, 6055 Tain Drive, Suites 205-206, Dublin, Ohio 43017." |
-| 6 | Right to Review and Copy, last sentence | "appeal this decision in writing to the Clinic Director." | "appeal this decision in writing to Dr. Emily Wojniak-Heselton, LLC." |
-| 7 | Right to Amend | "Submit your request to the Clinic Director, Psychological Services Center, 105 Psychology, 1835 Neil Ave, Columbus, Ohio 43210." | "Submit your request to Dr. Emily Wojniak-Heselton, LLC, 6055 Tain Drive, Suites 205-206, Dublin, Ohio 43017." |
-| 8 | Right to an Accounting of Disclosures | "in writing to Clinic Director, Psychological Services Center, 105 Psychology, 1835 Neil Ave, Columbus, Ohio 43210." | "in writing to Dr. Emily Wojniak-Heselton, LLC, 6055 Tain Drive, Suites 205-206, Dublin, Ohio 43017." |
-| 9 | Right to a Paper Copy of This Notice | "please contact Clinic Director, Psychological Services Center, 105 Psychology, 1835 Neil Ave, Columbus, Ohio 43210." | "please contact Dr. Emily Wojniak-Heselton, LLC, 6055 Tain Drive, Suites 205-206, Dublin, Ohio 43017." |
-| 10 | For Treatment, fifth item | "outside of our service center" | "outside of our practice" |
-| 11 | Research (twice) and Law Enforcement (once) | "one of the missions of our clinic"; "outside our clinic"; "occurring at our clinic" | "our practice" in all three |
-| 12 | Complaints, first paragraph | "to Clinic Director, Psychological Services Center, 105 Psychology, 1835 Neil Ave, Columbus, Ohio 43210 or (614) 292-2345." | "to Dr. Emily Wojniak-Heselton, LLC, 6055 Tain Drive, Suites 205-206, Dublin, Ohio 43017 or 614.285.7511." (the number is a telephone link) |
-| 13 | Two line-break hyphens | "work-­ related" (Workers' Compensation); "by e-mail" broken over two lines as "e-" / "mail" (Complaints) | "work-related"; "by email". The PDF's own text layer reads "email", and the template writes "Email" and "email" everywhere else. Say so if "e-mail" is wanted. |
-| 14 | Page footers | "Notice of Privacy Practices & Acknowledgment V1.1 (7.23.20)" on page 1, "V1 (7.17.20)" on pages 2 to 4 | Removed |
-| 15 | Effective date | none shown | none shown (launch blocker 1) |
+**History.** The first version of this page adapted a template Steve supplied (`source-material/notice-of-privacy-practices-template.pdf`, another organization's notice from 2020). On 14 December 2026 Steve decided the practice's own existing notice should be used instead. The template version is in the repository's history (commits `e18d54f` and `cf6d8f1`) and is no longer on the site.
 
-In rows 3 to 7 the word "the" before "Clinic Director" is dropped with it, because "to the Dr. Emily Wojniak-Heselton, LLC" does not read. The university is not named anywhere on the page or in its code.
+**Source.** `reference/current-site/notice-of-privacy-practices.pdf`, the notice on the practice's current website, as carried into `content/pages/notice-of-privacy-practices.md`. The page file is generated from that text so that no sentence is retyped. A word-by-word comparison of the built page with the PDF's text (1,628 words from "I. My pledge" to the end of section VI) shows only the differences in this table:
 
-Not changes of wording, for completeness: the template's italic run-in titles ("Right to Amend.") are set in the site's italic display face; its two levels of bullets are kept as two levels; the heading "Additional uses and disclosures for which authorization or opportunity to agree or object is not required by HIPAA." keeps its full stop and sits at the same level as the other headings, as in the template; apostrophes are the template's own, character for character. Added around the notice, outside its text: "Back to the home page" (top and end), the "On this page" index (the notice's own headings), the "Print this notice" button, and the links to the other two pages at the end.
+| In the PDF | On the page | Why |
+| --- | --- | --- |
+| Section headings in capitals with a colon or full stop ("I. MY PLEDGE REGARDING HEALTH INFORMATION:") | Sentence case, no closing punctuation ("I. My pledge regarding health information") | Headings; same words |
+| The two capitalized statements at the top | Sentence case, in the opening band | Same words |
+| List numbers (1 to 10) and letters (a to h), which the PDF's text layer partly drops | Shown by the page's numbered and lettered lists | Same order, same numbering |
+| "For Treatment Payment, or Health Care Operations" | "For Treatment, Payment, or Health Care Operations" | Missing comma |
+| "Made.You" | "Made. You" | Missing space |
+| "the right get a paper copy" | "the right to get a paper copy" | Missing word |
+| "dremilywh.comemily@dremilywh.com" | "dremilypsych.com" (a link to the home page) and "emily@dremilywh.com" on separate lines | Run together in the PDF; the website address is the new site's |
+| "Acknowledgement of Receipt of Privacy Notice … BY SIGNING BELOW …" | Left off | It is the intake form's tick box and signature line; a public page has neither. It stays in the client portal's paperwork. |
+| (nothing) | "Last updated: December 14, 2026." | Steve's instruction |
+
+Nothing else was added, removed, reworded or reordered. In particular nothing from the template version was kept.
+
+To rebuild the page after a change to the text: `python3 tools/make-notice.py ..` (from `site/`), then `npm run build`, then `python3 tools/check-notice.py dist/privacy-practices/index.html notice.txt`, where `notice.txt` comes from `pdftotext -layout` on the PDF. Checked on 14 December 2026 in Chromium at 1440 and 390 wide, reduced motion and motion on: one `<h1>`, no sideways scroll, 0 console errors, nothing loaded from another site. Where section 7 below speaks of the notice's word count and printed length it describes the earlier template version.
 
 ## 3. Notice of Privacy Practices: questions for Dr. Emily and her lawyer
 
-Each of these passages is on the page exactly as the template has it. They were written for a university training clinic and may not fit a solo private practice.
+None of these was changed on the page.
 
-1. **Research.** "Research is one of the missions of our practice…" and the second paragraph about researchers, a "specialized internal review board or privacy board" and reviewing records without authorization. Does the practice use client records for research at all? (The Media page mentions research Dr. Emily has done; whether that involves practice records is for her to say.)
-2. **"student trainees"** (For Treatment, first item): "doctors, nurses, technicians, student trainees, and other people who help with your care." Are there any?
-3. **Medical examples** in For Treatment: "prescriptions, lab work, and X-rays", and the cardiologist example. Accurate as examples, but they describe a medical setting.
-4. **"available at registration locations"** (Our Duties, Notice Changes). The practice has one office and no registration desk that we know of.
-5. **"posted at our web site" / "on the first page"** (same item). True once the page is live and the effective date is set.
-6. **Email.** "We ask you not to use your personal email in contacting our Health Care Providers." The website has many "Email me" buttons and gives `emily@dremilywh.com` throughout. Either the notice or the site should change, or the two should be reconciled in wording (for example, email for scheduling questions only). Also "our Health Care Providers" is plural.
-7. **"our health care provider may decide"** (Right to Review and Copy) and **"reporting crimes occurring at our practice"** (Law Enforcement): fine in substance; noted because the wording was written for an institution.
-8. **Who receives requests.** The template names an officer ("Clinic Director"). As instructed, the page names the company. HIPAA asks a notice to give a contact person or office and a telephone number; the lawyer may want "Privacy Officer" or Dr. Emily's name and title here. Only the Complaints paragraph gives the phone number.
-9. **Federal complaint contacts.** The Complaints section gives a Washington address, a toll-free number, an email address and the Region V office in Chicago with voice, fax and TDD numbers, all as of 2020. They were not verified and are not links. The Office for Civil Rights has reorganised its regional offices and contact numbers since then; please check every detail against hhs.gov before launch.
-10. **Rules changed since 2020.** The template is dated July 2020. Federal privacy rules have been amended since (among them, changes to what a notice must say about substance use disorder records). Ohio law on mental health records and psychologist–client confidentiality is in places stricter than HIPAA and the template does not mention it. The lawyer should say whether additions are needed.
-11. **Minors and personal representatives.** The practice sees children and teens. The template says nothing about parents, guardians or a minor's own rights.
-12. **Psychotherapy notes** are mentioned once ("Most uses and disclosures of psychotherapy notes … require your authorization"). Enough for this practice?
-13. **Acknowledgment.** The template's footer calls it "Notice of Privacy Practices & Acknowledgment", but no acknowledgment form came with it. Presumably clients acknowledge receipt in the client portal; nothing was built for it.
-14. **The address** is written "Dublin, Ohio 43017" inside the notice (the template spells the state out) and "Dublin, OH 43017" in the site's footer.
-15. **Paper copies.** The notice promises a paper copy on request. The print button and print stylesheet produce a clean five-page copy (Letter).
+1. **Date and current rules.** The notice is dated 6/11/2025. The content rules for these notices changed with a 16 February 2026 compliance date, so it may pre-date them. A lawyer should check it against the current federal model notice. If the wording changes, the effective date changes with it; "Last updated" alone records only that the page was republished.
+2. **Sections that appear to be missing.** No section on how to make a complaint (to the practice and to the U.S. Department of Health and Human Services, without retaliation), no named contact person or phone number for questions, no statement of the right to be told of a breach, and no statement that other uses need written authorization which can be revoked. These are standard parts of such a notice. They were not added.
+3. **The fourth bullet under "I am required by law to".** "I can change the terms of this Notice…" is a reserved right, not a legal duty, but sits in that list.
+4. **"about your child".** Under Lawsuits and Disputes the notice says "health information about your child", where the rest says "about you".
+5. **"we would be permitted".** The treatment example switches from "I" to "we".
+6. **A sentence fragment.** "Because therapists and other health care providers need access to the full record… in order to provide quality care." has no main clause.
+7. **"who have direct treatment relationship".** Probably "a direct treatment relationship".
+8. **"As a psychotherapist".** Used twice. Her protected title is Licensed Psychologist.
+9. **Psychotherapy notes.** The notice says "I do keep 'psychotherapy notes'". Confirm.
+10. **Research disclosures** (section IV, item 7). Confirm it applies to this practice.
+11. **Section V** is a numbered list with one item.
+12. **The acknowledgement block** was left off the page (section 2). Confirm clients still acknowledge receipt in the client portal.
+13. **Address form.** The notice writes "6055 Tain Dr."; the rest of the site writes "6055 Tain Drive".
+14. **Email.** The notice gives `emily@dremilywh.com`. If the practice's email address changes, this page changes with it.
+15. **Minors.** The practice sees children and teens; the notice says nothing about parents, guardians or a minor's own rights.
+16. **Paper copies.** The notice promises a paper copy on request. The print button and print stylesheet produce a clean copy.
 
 ## 4. Website Privacy
 
