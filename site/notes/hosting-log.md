@@ -122,3 +122,10 @@ Checked from here at 2:40 pm:
 - The DS record is gone on Google's and Cloudflare's public resolvers. First seen gone at 19:40 UTC by the coordinator, confirmed here minutes later.
 
 **Earliest time for the nameserver change: 2:40 pm Eastern (19:40 UTC) on Tuesday 15 December**, 24 hours after the DS record was first seen gone. The registry's DS record lives 24 hours in caches, so that is the whole wait (reasoning in `cutover-plan.md`, "Where things stand"). The check scheduled for 5:20 pm today now only watches the DS record.
+
+### 14 December 2026, 2:50 pm: coordinator hand-off; one more DNSSEC measurement. Nothing changed.
+
+- The coordinator role moved to a new session, "Dr. Emily website coordinator" (`session_01QN8A2dfw96EijedEFCkMF2`). Reports from this session go there from now on. Its hand-off notes are `site/notes/coordinator-handoff.md` on `claude/compassionate-einstein-cmyg6i` (`06229ec`).
+- Measured by the outgoing coordinator at about 19:50 UTC, not by this session: Namecheap's servers already answer for `dremilywh.com` without signatures (no DNSKEY, no RRSIG); the registry no longer publishes the DS record; some of Google's public resolver nodes still held the old DS record with under six hours left, while answering lookups normally.
+- Agreed: the catch-all redirect to the client portal stays 302 for good.
+- Open with Steve: whether to change the nameservers today or keep to 2:40 pm Eastern on 15 December. This session's position is unchanged: the later time is the one with no risk to mail. Resolvers that fetched the DS record shortly before it was removed may hold it until then, and once the nameservers move, those resolvers would reject every answer for the domain, mail lookups included, until their copy expires.
