@@ -193,3 +193,24 @@ State handed over, all from this log:
 - All seven records match Cloudflare's copy on both `dns.google` and `cloudflare-dns.com` (MX, SPF, site verification, DMARC, DKIM, A, CNAME); no DS record on either resolver.
 - The old site's home page and `/sign-in` answer 200.
 - Launch build of `06229ec` made locally (`npm ci`, `npm run build:launch`): `robots.txt` allows crawling and lists the sitemap, no robots tag on pages, `404.html` is `noindex`. The production deploy command was then refused by this session's permission check before anything was sent. No deployment was created; production is still `649a08ba` (`42662f5`), `noindex`. Redirect rules and proxying wait for the deploy.
+
+### 14 December 2026, 3:20 to 3:25 pm: launch build deployed, redirect rules added, website records proxied
+
+All by the operations session, with Steve's allowance for the deploy command. Times Eastern (UTC in brackets).
+
+| # | What | Old | New | When |
+|---|---|---|---|---|
+| 1 | Pages production deployment, project `dremilypsych`, branch `main` | `649a08ba`, commit `42662f5`, `noindex` build | `09477c2a`, commit `06229ec`, launch build (search on) | about 3:17 pm (20:17 UTC) |
+| 2 | Redirect rules on `dremilywh.com` (phase `http_request_dynamic_redirect`) | none | Rule 1: hosts `dremilywh.com` and `www.dremilywh.com`, paths `/`, `/home`, `/home/` to `https://www.dremilypsych.com/`, 302, query kept. Rule 2: same hosts, everything else to `https://emily-wojniak-heselton.clientsecure.me` plus the same path, 302, query kept. Exactly as in `cutover-plan.md` 3.2. | 3:18 pm (20:18 UTC) |
+| 3 | A `dremilywh.com` (`99.83.227.95`) | DNS only | **Proxied** | 3:18 pm (20:18 UTC) |
+| 3 | CNAME `www` (`website.simplepractice.com`) | DNS only | **Proxied** | 3:18 pm (20:18 UTC) |
+
+No MX, SPF, DKIM, DMARC, site-verification or other TXT record was touched.
+
+Checks after the deploy: home 200; `robots.txt` allows crawling and lists the sitemap; no robots meta on the eight indexable pages; 404 page still `noindex`; `/stats/` 401; `POST /api/m` 204 (one test post, which counts as one anonymous daily total); security headers present; `sitemap.xml` 200.
+
+Checks after the rules and proxying: `/` and `/home` on both hosts, HTTP and HTTPS, go to the new home page. `/sign-in`, `/request/service`, `/widget/service`, `/messaging`, `/privacy` and a made-up path go to the same path on `clientsecure.me`, query kept; the made-up path ends on SimplePractice's 404. Public resolvers (Google, Cloudflare) answer for both website names with Cloudflare addresses only. MX and all TXT records unchanged on both resolvers; no DS record.
+
+One thing seen: from this session's network, roughly 1 request in 10 to `https://www.dremilywh.com/` still reached the old origin and got 200 (the answer carries SimplePractice's two-year HSTS header). That is this environment's egress resolvers still holding the old DNS-only address (the records had a 30 minute lifetime), not the rules failing; Cloudflare's own resolvers show no old address. To re-check after about 3:50 pm (20:50 UTC).
+
+Rollback if needed: set both records back to DNS only (rules can stay). Old build rollback: redeploy `649a08ba`.
