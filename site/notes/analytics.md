@@ -99,7 +99,7 @@ What the server accepts is fixed in `functions/_lib/shared.js`: twelve event nam
 
 ## 5. Deployment steps (for the Cloudflare account holder)
 
-Nothing here has been done; the build was made and tested without any Cloudflare account. Commands run from `site/`, with `wrangler` logged in to the account that owns the Pages project (`npx wrangler login`). Each step can also be done in the dashboard.
+Steps 1 to 5 were done on 14 December 2026 by the hosting session (project `dremilypsych`, database id now in `wrangler.toml`, password set by Steve; see `NOTES.md`, section 9). The steps stay here as the record of how. The build itself was made and tested without any Cloudflare account. Commands run from `site/`, with `wrangler` logged in to the account that owns the Pages project (`npx wrangler login`). Each step can also be done in the dashboard.
 
 1. **Create the database.** `npx wrangler d1 create dremily-stats`. It prints a `database_id`.
 2. **Put the id in `wrangler.toml`,** replacing the placeholder `00000000-0000-0000-0000-000000000000`, and commit. Important: once `wrangler.toml` is in the repository with `pages_build_output_dir`, Cloudflare Pages takes its bindings from that file, so the placeholder must be replaced before the first deployment. Check that the project name (`name = "dremily-site"`) matches the Pages project, or change it. (Alternative: delete the `[[d1_databases]]` block and add the binding in the dashboard instead: Pages project, Settings, Bindings, D1 database, variable name `DB`.)

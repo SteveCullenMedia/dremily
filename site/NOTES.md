@@ -12,6 +12,7 @@ Contents
 6. What was not tested
 7. Launch checklist
 8. Added since the first launch build (read this first for the current state)
+9. Hosting: what is live on Cloudflare (14 December 2026)
 
 ## 1. What differs from 0.4.2, and why
 
@@ -263,3 +264,37 @@ Not tested, in addition to section 6: the map and the Services chooser on real p
 7. Redirect the old site, `dremilywh.com`: its home page to the new site, and its `/sign-in` and `/request…` addresses to the client portal at `emily-wojniak-heselton.clientsecure.me`. Keep the domain's Google Workspace mail records untouched. In SimplePractice, turn off the custom domain so the portal answers at its own address.
 8. Have the Notice of Privacy Practices reviewed (`notes/legal-pages.md`, section 3).
 9. Dr. Emily to confirm the map pin and the items in the notes files.
+
+## 9. Hosting: what is live on Cloudflare (14 December 2026)
+
+Recorded from the hosting session's hand-back at 12:55 pm Eastern on 14 December 2026, and checked from outside the same hour. From here on, hosting changes are logged in `notes/hosting-log.md` by the site operations session; this section is the starting state.
+
+**The label change that went live with it.** At Dr. Emily's request the menu item "How It Works" now reads "How Evaluations Work", in the header, the footer menu and the link at the foot of the Services page. The link still goes to the same section of Home.
+
+**What is live**
+
+| Item | State |
+|---|---|
+| Address | `https://www.dremilypsych.com/`. The bare domain redirects to it with a 301, keeping the path and query. |
+| Build | Commit `42662f5` of `claude/compassionate-einstein-cmyg6i`, built with `npm ci` and `npm run build`, deployed from `site/` with `functions/`. |
+| Search engines | Still shut out: `noindex` on every page and `robots.txt` says `Disallow: /`. Launch needs a build with `SITE_NOINDEX=false`. |
+| Cloudflare account | "Dr. Emily Psychology", account id `addfd13650281d2f728d690ddf4f252e`. Separate from every other project of Steve's. |
+| Pages project | `dremilypsych` (also answers at `dremilypsych.pages.dev`). |
+| Statistics database | D1 `dremily-stats`, id `980b393a-085d-4bb0-a54c-2510acdb8843`, migration 0001 applied, bound as `DB`. Empty after the test row was removed. |
+| Stats password | `STATS_PASSWORD` is set as a production secret. Steve holds it. It is never written in the repository. |
+| DNS for `dremilypsych.com` | Nameservers `piper.ns.cloudflare.com` and `yoxall.ns.cloudflare.com`. `www` and `@` are proxied CNAMEs to `dremilypsych.pages.dev`. The Namecheap email-forwarding MX and SPF records are untouched. |
+| Zone settings | Rocket Loader off, Email Obfuscation off, Web Analytics not set up, Zaraz with no tools, Always Use HTTPS on. |
+
+`wrangler.toml` now carries the real project name and database id. Before this, a deploy from the repository would have lost the database binding.
+
+**Checked from outside by the coordinator**: Home and Services answer 200; a made-up address 404; the bare domain redirects with path and query kept; `/stats/` answers 401 without a password; `POST /api/m` answers 204; the `Content-Security-Policy` and `Strict-Transport-Security` headers are present; no Cloudflare script is added to the page; the new menu label is on the page. The hosting session's own review passed 9 public checks, with one thing to watch: 3 of about 600 requests for photos under `/img/w/` answered 500 once and 200 on every retry.
+
+**`dremilywh.com` (the current site and Dr. Emily's email): not changed.** It has been added to the same Cloudflare account, but its nameservers are still Namecheap's, so nothing there is in effect. Its SimplePractice website records are set to "DNS only", and its Google Workspace mail records (MX, SPF, DKIM, DMARC) were copied across intact.
+
+**Still open before public launch**
+
+1. Dr. Emily's answers: lawyer review of the privacy notice, licence title, cancellation terms, map pin, the wording table, office details (section 3 and the notes files).
+2. A launch build with `SITE_NOINDEX=false` for production only; then confirm `robots.txt` allows crawling and lists the sitemap.
+3. The `dremilywh.com` cut-over: redirects for the old addresses (home page to the new site; `/sign-in` and `/request…` to `emily-wojniak-heselton.clientsecure.me`), the custom domain turned off in SimplePractice, the nameservers switched at Namecheap, and the Google Workspace mail records kept exactly as they are.
+4. Recommended in `notes/analytics.md`, not done: a rate-limiting rule on `/api/m`, and optionally Cloudflare Access in front of `/stats/*`.
+5. After launch: new website address on the Google Business Profile and Psychology Today; the email address decision.
