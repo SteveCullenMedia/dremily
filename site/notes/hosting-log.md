@@ -173,3 +173,15 @@ Between 19:59 and 20:02 UTC the stored key began to be refused ("Invalid API Tok
 ### 14 December 2026, 3:04 pm: cause of the key failure: Steve rolled the token
 
 Reported by the outgoing coordinator: Steve rolled the Cloudflare token (same name and permissions, new value), so the value stored in this environment is invalid until he saves the new one under Network secrets for `api.cloudflare.com`. API failures since 20:02 UTC are this, not a fault in the zone. No launch step starts until the key verifies again and the three conditions have been re-confirmed. Note: a new value stored the same way will not fix Pages file uploads from this environment (entry at 2:58 pm); it restores everything else.
+
+### 14 December 2026, 3:16 pm: launch handed to a new operations session. This session stands down from changes.
+
+Steve put the rolled Cloudflare key in the "dremily" cloud environment as an ordinary variable, and the coordinator started "Dr. Emily site operations (launch)" (`session_01QN8A2dKYJRikSwgDGGJv4e`) there to carry out the launch (step D of `cutover-plan.md`). That session logs its own changes.
+
+State handed over, all from this log:
+
+- This session changed nothing on Cloudflare, Namecheap or SimplePractice at any point. Its one deploy attempt failed before upload.
+- `dremilywh.com`: nameservers changed at Namecheap at about 19:45 UTC; zone active 19:50 UTC; edge certificate active 19:53 UTC; seven records, all DNS only, matching public DNS when last read (19:53 UTC); no redirect rules; DNSSEC off.
+- `dremilypsych.com`: live deployment `649a08ba` (commit `42662f5`), still `noindex`.
+- Launch build: `npm run build:launch` on `06229ec`; it differs from the live build only in the search switch (nine pages lose the robots tag; `robots.txt` allows crawling and names the sitemap; the 404 page and `/stats/` keep `noindex`).
+- This session's two scheduled check-ins were cancelled (their purpose, the DNSSEC wait, is over). Its outside watch on mail lookups and the old site runs until about 3:45 pm Eastern and is clean so far.
