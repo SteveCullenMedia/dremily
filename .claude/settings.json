@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx wrangler pages deploy dist --project-name dremilypsych *)",
+      "Bash(CLOUDFLARE_ACCOUNT_ID=addfd13650281d2f728d690ddf4f252e npx wrangler pages deploy dist --project-name dremilypsych *)"
+    ]
+  }
+}
