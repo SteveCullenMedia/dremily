@@ -246,3 +246,15 @@ Verified: home 200; `robots.txt` allows crawling; no robots meta on Home; `/stat
 - About 20:19 UTC: the launch session's changes became visible. The new site's home page has no robots tag and `robots.txt` allows crawling and names the sitemap. `www.dremilywh.com/` and `/home` answer 302 to `https://www.dremilypsych.com/`; `/sign-in`, `/request` (query kept) and a made-up path answer 302 to the same path on `emily-wojniak-heselton.clientsecure.me`; the portal's own home address ends at the new site in two hops, with no loop. The launch session's own log is the record of what it changed.
 - Mail lookups were correct on every sample from the nameserver change to the end of the watch (six samples of Google's resolver every three to five minutes, plus Cloudflare's resolver): MX, SPF, site verification, DMARC and DKIM unchanged. No SERVFAIL was seen at any point. At 20:44 UTC one of six samples of Google's resolver still held the old DS record, while all six answered the MX lookup correctly; that cached copy expires by about 00:21 UTC (7:21 pm Eastern).
 - The watch is not re-armed. The launch session and the coordinator have the site from here.
+
+### 14 December 2026, 3:50 pm: today's test counts cleared from the statistics database
+
+Approved by Steve (through the coordinator, then directly in this session).
+
+| What | Old | New | When |
+|---|---|---|---|
+| Rows in `counts`, database `dremily-stats` (D1) | 45 rows for day `2026-12-14` (Eastern), counts adding up to 82 (pageview 43, visit 19, getstarted 8, email 3, consult 2, phone 1, outbound 1, estimator events 5); no rows for any other day | 0 rows | about 3:50 pm (20:50 UTC) |
+
+Statement run once through the Cloudflare D1 interface: `DELETE FROM counts WHERE day = '2026-12-14'` (45 rows changed). No table dropped; schema, migrations table and other tables untouched. A backup of the 45 rows was saved first in this session's scratchpad (not in the repository, not committed). Real visitors counted since the launch (about 20:19 UTC) were included, as accepted.
+
+Checked afterwards: `/stats/` 401 without credentials; an empty `POST /api/m` 204 (dropped, nothing stored); `counts` still 0 rows.
