@@ -214,3 +214,17 @@ Checks after the rules and proxying: `/` and `/home` on both hosts, HTTP and HTT
 One thing seen: from this session's network, roughly 1 request in 10 to `https://www.dremilywh.com/` still reached the old origin and got 200 (the answer carries SimplePractice's two-year HSTS header). That is this environment's egress resolvers still holding the old DNS-only address (the records had a 30 minute lifetime), not the rules failing; Cloudflare's own resolvers show no old address. To re-check after about 3:50 pm (20:50 UTC).
 
 Rollback if needed: set both records back to DNS only (rules can stay). Old build rollback: redeploy `649a08ba`.
+
+### 14 December 2026, 3:35 pm: rate-limit rule added on `dremilypsych.com`; `/stats/` password checked (read-only)
+
+Approved by Steve through the coordinator; `analytics.md` step 6.
+
+| What | Old | New | When |
+|---|---|---|---|
+| Rate limiting rule, zone `dremilypsych.com`, phase `http_ratelimit` | none | "Rate limit /api/m (stats counter)": when the path equals `/api/m`, count per IP address (and Cloudflare data centre), more than 30 requests in 10 seconds, block that IP for 10 seconds (answers 429) | 3:34 pm (20:34 UTC) |
+
+Verified: it took about 40 seconds to apply; then a burst of 100 posts returned 97 x 204 and 3 x 429, and a single post after the 10 second pause returned 204 again. `/stats/` still 401, home 200. The test used empty messages, which the counter drops without storing, so no numbers were added.
+
+Statistics password, read-only: deployment `09477c2a` is production with `STATS_PASSWORD` present as an encrypted production secret (name only; value not read), the `DB` D1 binding present, and Functions in use (`uses_functions` true). So `wrangler.toml` and `functions/` were in the bundle. `/stats/`, `/api/stats` and `/stats/data` answer 401 with a Basic challenge without credentials and with a wrong one, as designed. The secret's value cannot be compared from here; if the right password is refused, the stored value differs from the one Steve holds and it should be set again with `wrangler pages secret put STATS_PASSWORD` (a new value, shared privately), then the site redeployed or not needed (secrets apply to the next request after a new deployment).
+
+DNSSEC for `dremilywh.com`: not changed. Plan sent to the coordinator as text.
