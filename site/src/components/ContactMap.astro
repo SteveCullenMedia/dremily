@@ -1,0 +1,81 @@
+---
+/* The Contact page's map. Drawn here, at build time, from src/data/contact-map.json, which
+   tools/make-map.mjs made once from OpenStreetMap. Nothing is fetched by the build or the browser.
+   Without script the map shows the way in, still; src/scripts/contact.js adds moving and zooming.
+   Coordinates are metres from the pin (x east, y south). Each line's shape is defined once in <defs>
+   and painted with <use>, so the Contact hero can paint the same streets again (see contact.astro). */
+import map from '../data/contact-map.json';
+
+const L = map.layers;
+const [bx0, by0, bx1, by1] = map.box;
+const [rx0, ry0, rx1, ry1] = map.routeBox;
+/* the still view (no script): 960 x 600, the way in at the centre. contact.js uses the same rule. */
+const VW = 960, VH = 600;
+const z0 = Math.min(VW, VH) / 250;
+const cx = (rx0 + rx1) / 2, cy = (ry0 + ry1) / 2;
+const world = `translate(${(VW / 2 - cx * z0).toFixed(1)} ${(VH / 2 - cy * z0).toFixed(1)}) scale(${z0.toFixed(4)})`;
+const CW: Record<string, number> = { major: 8.8, mid: 8.8, minor: 6.3 };
+const MINZ: Record<string, number> = { major: 0, mid: 0.3, minor: 0.85 };
+const labels = map.labels.map((l, i) => {
+  const need = l.n.length * CW[l.t] + 24;
+  return { ...l, i, need: Math.round(need), minz: MINZ[l.t], off: !(l.len * z0 >= need && z0 >= MINZ[l.t]) };
+});
+---
+<div class="ct-map" id="ct-map" data-box={map.box.join(' ')} data-route={map.routeBox.join(' ')}>
+  <div class="ct-map__view" id="ct-map-view" tabindex="0" role="application" aria-roledescription="map"
+       aria-label="Map of the streets around the office at 6055 Tain Drive, Dublin, Ohio. North is up. A pin marks the office, on the east side of Tain Drive, just south of Muirfield Drive."
+       aria-describedby="ct-map-help">
+    <svg class="ct-map__svg" id="ct-map-svg" viewBox={`0 0 ${VW} ${VH}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" style={`--k:${(1 / z0).toFixed(4)}`}>
+      <defs>
+        <path id="ctg-major" d={L.major}/>
+        <path id="ctg-mid" d={L.mid}/>
+        <path id="ctg-minor" d={L.minor}/>
+        <path id="ctg-service" d={L.service}/>
+        {labels.filter((l) => l.d).map((l) => <path id={`ctl-${l.i}`} d={l.d}/>)}
+      </defs>
+      <g id="ct-map-world" transform={world}>
+        <rect class="ctm-ground" x={bx0 - 3000} y={by0 - 3000} width={bx1 - bx0 + 6000} height={by1 - by0 + 6000}/>
+        <rect class="ctm-land" x={bx0} y={by0} width={bx1 - bx0} height={by1 - by0}/>
+        <path class="ctm-green" d={L.green}/>
+        <path class="ctm-water" d={L.water}/>
+        <path class="ctm-stream" d={L.stream}/>
+        <path class="ctm-parking" d={L.parking}/>
+        <use class="ctm-road ctm-case ctm-service" href="#ctg-service"/>
+        <use class="ctm-road ctm-case ctm-minor" href="#ctg-minor"/>
+        <use class="ctm-road ctm-case ctm-mid" href="#ctg-mid"/>
+        <use class="ctm-road ctm-case ctm-major" href="#ctg-major"/>
+        <use class="ctm-road ctm-fill ctm-service" href="#ctg-service"/>
+        <use class="ctm-road ctm-fill ctm-minor" href="#ctg-minor"/>
+        <use class="ctm-road ctm-fill ctm-mid" href="#ctg-mid"/>
+        <use class="ctm-road ctm-fill ctm-major" href="#ctg-major"/>
+        <path class="ctm-bld" d={L.buildings}/>
+        <path class="ctm-office" d={L.office}/>
+        <path class="ctm-route-bed" d={L.route}/>
+        <path class="ctm-route" id="ct-map-route" pathLength="1" d={L.route}/>
+        <path class="ctm-walk" d={L.walk}/>
+        <g class="ctm-labels">
+          {labels.map((l) => l.d
+            ? <text class={`ctm-lb ctm-lb--${l.t}${l.off ? ' is-off' : ''}`} data-len={l.len} data-need={l.need} data-minz={l.minz}><textPath href={`#ctl-${l.i}`} startOffset="50%">{l.n}</textPath></text>
+            : <text class={`ctm-lb ctm-lb--${l.t}${l.off ? ' is-off' : ''}`} data-len={l.len} data-need={l.need} data-minz={l.minz} transform={`translate(${l.x} ${l.y}) rotate(${l.a})`} dy={l.beside ? '-1em' : undefined}>{l.n}</text>)}
+        </g>
+        <g class="ctm-pin" id="ct-map-pin" transform={`scale(${(1 / z0).toFixed(4)})`}>
+          <circle class="ctm-pin__pulse" r="12"/>
+          <circle class="ctm-pin__dot" r="4"/>
+          <g class="ctm-pin__body">
+            <path class="ctm-pin__tail" d="M-7 -16H7L0 -2z"/>
+            <rect class="ctm-pin__plate" x="-20" y="-55" width="40" height="40"/>
+            <use class="ctm-pin__sprig" href="#sprig" x="-14" y="-45.2" width="28" height="20.3"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <p class="ct-map__wheel" id="ct-map-wheel" aria-hidden="true">Hold Ctrl or ⌘ and scroll to zoom the map</p>
+  </div>
+  <div class="ct-map__ctl" role="group" aria-label="Map controls">
+    <button type="button" class="ct-map__btn" id="ct-map-in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button type="button" class="ct-map__btn" id="ct-map-out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <button type="button" class="ct-map__btn ct-map__btn--reset" id="ct-map-reset" aria-label="Reset the map to the office"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/><rect x="10" y="10" width="4" height="4"/></svg></button>
+  </div>
+  <p class="ct-map__credit"><a href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap contributors</a></p>
+  <p class="vh" id="ct-map-status" role="status" aria-live="polite"></p>
+</div>

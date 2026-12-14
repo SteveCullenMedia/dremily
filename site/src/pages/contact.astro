@@ -1,0 +1,178 @@
+---
+/* Contact. Facts only: the practice's name, address, phone and email, and the ways to get in touch
+   that the rest of the site already offers. No forms: the website collects nothing.
+   Styles: src/styles/contact.css. Script: src/scripts/contact.js. Notes: site/notes/contact.md.
+   The map is src/components/ContactMap.astro, drawn from data made once by tools/make-map.mjs. */
+import Base from '../layouts/Base.astro';
+import ContactMap from '../components/ContactMap.astro';
+import contactCss from '../styles/contact.css?url';
+import contactJs from '../scripts/contact.js?url';
+
+const title = 'Contact Dr. Emily | Psychologist in Dublin, Ohio';
+const description = 'Request a free 15-minute consultation with Dr. Emily, send an email or call 614.285.7511. Office at 6055 Tain Drive, Suites 205-206, Dublin, Ohio.';
+
+const consult = 'https://emily-wojniak-heselton.clientsecure.me/request/service';
+const portal = 'https://emily-wojniak-heselton.clientsecure.me/sign-in';
+/* the site's own prefilled email (ContactBar.astro, Header.astro, Home's closing band) */
+const mail = "mailto:emily@dremilywh.com?subject=A%20question%20for%20Dr.%20Emily&body=Hi%20Dr.%20Emily%2C%0A%0AI%27m%20asking%20about%3A%20(an%20evaluation%20for%20my%20child%20%2F%20my%20teen%20%2F%20myself%2C%20therapy%2C%20or%20training)%0A%0AMy%20name%3A%0APhone%20number%3A%0AA%20good%20time%20to%20reach%20me%3A";
+const address = '6055 Tain Drive, Suites 205-206, Dublin, OH 43017';
+const google = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address);
+const apple = 'https://maps.apple.com/?q=' + encodeURIComponent('Dr. Emily Wojniak-Heselton, LLC') + '&address=' + encodeURIComponent(address);
+---
+<Base page="contact" path="/contact/" title={title} description={description}>
+<link slot="head" rel="stylesheet" href={contactCss}>
+<div class="view" id="contact">
+
+  <!-- 1. Hero: the streets around the office draw themselves and the pin lands on Tain Drive -->
+  <section class="band band--green ct-hero" aria-labelledby="contact-title">
+    <div class="ct-hero__art" aria-hidden="true">
+      <svg class="ct-hero__map" viewBox="-640 -520 1280 960" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <g class="ct-hero__streets">
+          <use class="ct-hero__st ct-hero__st--minor" href="#ctg-minor"/>
+          <use class="ct-hero__st ct-hero__st--mid" href="#ctg-mid"/>
+          <use class="ct-hero__st ct-hero__st--major" href="#ctg-major"/>
+        </g>
+      </svg>
+      <div class="ct-hero__pin">
+        <span class="ct-hero__ring"></span><span class="ct-hero__ring ct-hero__ring--2"></span>
+        <span class="ct-hero__plate"><svg focusable="false"><use href="#sprig"/></svg></span>
+      </div>
+    </div>
+    <div class="wrap ct-hero__in">
+      <p class="ct-back"><a class="tlink tlink--arrow" href="/"><svg class="i ct-back__i" aria-hidden="true"><use href="#arrow"/></svg> Back to the home page</a></p>
+      <p class="label ct-hero__eyebrow">Contact <span class="sep" aria-hidden="true"></span> Dr. Emily</p>
+      <h1 class="h-huge ct-hero__h1" id="contact-title">Three ways to <em>reach&nbsp;me</em></h1>
+      <div class="ct-hero__body" data-fx-stagger>
+        <p class="lede">Tell me what you've noticed, and I'll tell you what I'd suggest. Choose whichever way is easiest for you.</p>
+        <address class="ct-hero__addr">
+          <strong>Dr. Emily Wojniak-Heselton, LLC</strong><br>
+          6055 Tain Drive, Suites 205-206<br>
+          Dublin, OH 43017
+        </address>
+        <p class="ct-hero__next"><a class="tlink tlink--arrow" href="#find">Find the office <svg class="i ct-down" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The three ways, then current clients and emergencies -->
+  <section class="band band--cream sec ct-ways" id="ways" aria-label="Ways to reach Dr. Emily" data-cta-zone>
+    <div class="wrap">
+      <div class="ct-ways__grid" data-fx-stagger>
+        <div class="gs__way band band--green ct-way" data-fx-tilt>
+          <span class="gs__n" aria-hidden="true">1</span>
+          <p class="label">Questions first</p>
+          <h2 class="gs__t">A free <span class="nw">15-minute</span> consultation</h2>
+          <p class="gs__d">By phone, video or in person. It's free and there's no obligation.</p>
+          <div class="ctas">
+            <a class="cta cta--primary" href={consult} rel="noopener"><span class="cta__main">Request a free 15-minute consultation</span><span class="cta__sub">By phone, video or in person</span></a>
+          </div>
+        </div>
+        <div class="gs__way band band--cream ct-way" data-fx-tilt>
+          <span class="gs__n" aria-hidden="true">2</span>
+          <p class="label">Email</p>
+          <h2 class="gs__t">Email me</h2>
+          <p class="gs__d">For questions about evaluations, therapy, fees or training.</p>
+          <div class="ctas">
+            <a class="cta cta--primary" href={mail}><span class="cta__main">Email me</span><span class="cta__sub">emily@dremilywh.com</span></a>
+          </div>
+        </div>
+        <div class="gs__way band band--sage ct-way" data-fx-tilt>
+          <span class="gs__n" aria-hidden="true">3</span>
+          <p class="label">Phone</p>
+          <h2 class="gs__t">Call me</h2>
+          <p class="gs__d">Email or call me, and I'll get your intake appointment on the calendar.</p>
+          <p class="ct-way__tel"><a class="ct-tel" href="tel:+16142857511" data-fx-reel>6<span class="k14">1</span>4.285.7511</a></p>
+        </div>
+      </div>
+      <p class="fine ct-ways__fine rv">The consultation is a brief conversation about fit and logistics. It is not an evaluation, a diagnosis or treatment, and it does not create a psychologist–client relationship.</p>
+
+      <div class="ct-also">
+        <div class="ct-also__i rv">
+          <p class="label">Current clients</p>
+          <h2 class="h-md ct-also__h">Client Portal</h2>
+          <p>For current clients: appointments, forms, secure messages and payments.</p>
+          <p><a class="tlink tlink--arrow" href={portal} rel="noopener">Sign in to the Client Portal <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+        </div>
+        <div class="ct-also__i rv">
+          <p class="label">In a crisis</p>
+          <h2 class="h-md ct-also__h">Emergencies</h2>
+          <p>This website, email and the client portal are not monitored for emergencies. If you are in crisis, call or text 988, chat at 988lifeline.org, call 911, or go to the nearest emergency room. In Franklin County, Netcare Access is at 6<span class="k14">1</span>4-276-2273.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The office: the address, the two ways out to a maps app, and the map itself -->
+  <section class="band band--sage sec ct-find" id="find" aria-labelledby="find-h" tabindex="-1">
+    <svg class="ct-find__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap">
+      <div class="ct-find__head">
+        <p class="label">The office <span class="sep" aria-hidden="true"></span> Dublin, Ohio</p>
+        <h2 class="h-xxl" id="find-h">Find the <em>office</em></h2>
+      </div>
+      <div class="ct-find__grid" data-cta-zone>
+        <div class="ct-card band band--green">
+          <address class="ct-card__addr">
+            <strong>Dr. Emily Wojniak-Heselton, LLC</strong><br>
+            6055 Tain Drive, Suites 205-206<br>
+            Dublin, OH 43017
+          </address>
+          <p class="ct-card__lines"><a href="tel:+16142857511">6<span class="k14">1</span>4.285.7511</a><br><a href="mailto:emily@dremilywh.com">emily@dremilywh.com</a></p>
+          <div class="ct-card__go">
+            <a class="btn btn--light ct-go" href={google} rel="noopener">Open in Google Maps <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="btn btn--ghost ct-go" href={apple} rel="noopener">Open in Apple Maps <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <p class="fine ct-card__tele">Telehealth is available to clients who are physically located in Ohio at the time of each session.</p>
+        </div>
+        <div class="ct-find__map">
+          <ContactMap />
+          <p class="fine ct-find__help" id="ct-map-help">Drag the map to move it. To zoom, pinch, use the buttons, or hold Ctrl (⌘ on a Mac) and scroll. With the keyboard: the arrow keys, plus and minus, and 0 to come back to the office.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. What a first-time visitor sees on the way in: Home's photos, in Home's order, with Home's alt text -->
+  <section class="band band--cream-alt sec ct-arr" id="arrive" aria-labelledby="arrive-h">
+    <div class="wrap">
+      <div class="ct-arr__head">
+        <p class="label">When you arrive</p>
+        <h2 class="h-xl" id="arrive-h">Come on <em>in</em></h2>
+      </div>
+      <div class="ct-arr__path" aria-hidden="true"><i class="ct-arr__line" id="ct-arr-line"></i><svg class="ct-arr__end" focusable="false"><use href="#sprig"/></svg></div>
+      <ol class="ct-arr__steps">
+        <li class="ct-step">
+          <span class="ct-step__n" aria-hidden="true">1</span>
+          <figure class="framed-photo ct-step__ph"><div class="framed-photo__f"><img src="/img/office-lobby.jpg" width="1600" height="1067" loading="lazy" alt="The lobby: a wood-panelled reception desk with a welcome sign, white armchairs by the windows and a wall clock."></div></figure>
+        </li>
+        <li class="ct-step">
+          <span class="ct-step__n" aria-hidden="true">2</span>
+          <figure class="framed-photo ct-step__ph"><div class="framed-photo__f"><img src="/img/tour-signs.jpg" width="1500" height="1000" loading="lazy" alt="Three wall signs above a small table with a plant: Dr. Emily, Brainwork Healing Center, and directions to Suites 201 to 206 and 207 to 213."></div></figure>
+        </li>
+        <li class="ct-step">
+          <span class="ct-step__n" aria-hidden="true">3</span>
+          <figure class="framed-photo ct-step__ph"><div class="framed-photo__f"><img src="/img/office-door.jpg" width="1100" height="996" loading="lazy" alt="A white door with a sign reading Dr. Emily, Emily Wojniak-Heselton, PhD, Psychological Evaluations and Therapy, beside a plate for Suite 205."></div></figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Closing band: Home's own, without the reply-time line (not confirmed), plus the way back -->
+  <section class="band band--green sec closing" id="contact-closing" aria-labelledby="ct-closing-h">
+    <svg class="closing__sprig" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap closing__grid" data-cta-zone>
+      <h2 class="h-huge" id="ct-closing-h">Start with a <span class="nw">15-minute</span> <em>conversation</em></h2>
+      <div class="closing__body">
+        <p class="lede">It's free and there's no obligation. Tell me what you've noticed, and I'll tell you what I'd suggest.</p>
+        <div class="ctas">
+          <a class="cta cta--primary" href={consult} rel="noopener" aria-label="Meet with Dr. Emily: request a free 15-minute consultation"><span class="cta__main">Meet with Dr. Emily</span><span class="cta__sub">A free 15-minute consultation</span></a>
+          <a class="cta cta--ghost" href={mail}><span class="cta__main">Email me</span><span class="cta__sub">emily@dremilywh.com</span></a>
+        </div>
+        <p class="closing__contact"><a class="closing__tel" href="tel:+16142857511">6<span class="k14">1</span>4.285.7511</a></p>
+        <p class="ct-back ct-back--end"><a class="tlink tlink--arrow" href="/"><svg class="i ct-back__i" aria-hidden="true"><use href="#arrow"/></svg> Back to the home page</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+<script slot="scripts" is:inline src={contactJs}></script>
+</Base>
