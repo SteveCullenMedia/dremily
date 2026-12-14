@@ -434,8 +434,10 @@
       });
       b.addEventListener('pointerleave', function () { b.style.translate = ''; });
     });
-    var cur = el('div', 'fx-cur fx-only'); cur.setAttribute('aria-hidden', 'true'); doc.body.appendChild(cur);
-    var cx = -100, cy = -100, crot = 0;
+    /* Pointer: a small leaf sprig tucked beside the arrow, with a trail of fainter sprigs that melt into it when the pointer rests. */
+    var cur = el('div', 'fx-cur fx-only'); cur.setAttribute('aria-hidden', 'true'); cur.appendChild(sprig('')); doc.body.appendChild(cur);
+    var cx = -100, cy = -100, crot = 0, hist = [], ghosts = [];
+    for (var gi = 0; gi < 8; gi++) { var gh = el('div', 'fx-cur fx-cur--ghost fx-only'); gh.setAttribute('aria-hidden', 'true'); gh.appendChild(sprig('')); gh.style.opacity = '0'; doc.body.appendChild(gh); ghosts.push(gh); }
     doc.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch') return;
       cur.classList.add('is-on');
@@ -448,6 +450,16 @@
       var dx = pointer.x - cx, dy = pointer.y - cy;
       cx += dx * .2; cy += dy * .2; crot += (clamp(dx * .9, -45, 45) - crot) * .15;
       cur.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0) rotate(' + crot.toFixed(1) + 'deg)';
+      hist.push({ x: cx, y: cy, r: crot }); if (hist.length > 50) hist.shift();
+      var shown = cur.classList.contains('is-on');
+      for (var k = 0; k < ghosts.length; k++) {
+        var gg = ghosts[k];
+        if (!shown) { gg.style.opacity = '0'; continue; }
+        var h = hist[Math.max(0, hist.length - 1 - (k + 1) * 4)];
+        var fade = Math.min(1, Math.hypot(h.x - cx, h.y - cy) / 16);   /* near the main sprig it has caught up: it fades out */
+        gg.style.opacity = ((.55 - k * .06) * fade).toFixed(3);
+        gg.style.transform = 'translate3d(' + h.x.toFixed(1) + 'px,' + h.y.toFixed(1) + 'px,0) rotate(' + h.r.toFixed(1) + 'deg) scale(' + (1 - (k + 1) * .07).toFixed(2) + ')';
+      }
     };
   }
 
