@@ -104,3 +104,21 @@ State at 2:19 pm:
 
 - The key still lists no zones (Pages and D1 only, as before).
 - The DS record for `dremilywh.com` is still published (key tag 23492), seen through two public resolvers. DNSSEC is still on.
+
+### 14 December 2026, 2:45 pm: key widened, DNSSEC off for `dremilywh.com`. This session changed nothing.
+
+Both changes were made by the hosting session in Steve's Chrome, with his OK, and reported through the coordinator. This session then checked each one read-only.
+
+| What | Old | New | When |
+|---|---|---|---|
+| Cloudflare key (same value) | Pages Edit and D1 Edit on the account | The same, plus, for `dremilypsych.com` and `dremilywh.com` only: Zone Read, DNS Edit, Zone Settings Edit, Single Redirect Edit, SSL and Certificates Read, Zone WAF Edit | 14 December, early afternoon |
+| DNSSEC for `dremilywh.com` at Namecheap | On (DS record: key tag 23492, algorithm 13) | Off | About 2:30 pm Eastern (19:30 UTC) |
+
+Checked from here at 2:40 pm:
+
+- The key lists both zones. `dremilypsych.com`: active, id `526825c0859189d7c4b5c89a9e2350a4`. `dremilywh.com`: pending, id `15dae5569ae7503d2c816f7fb1fa586d`. Both on `piper.ns.cloudflare.com` and `yoxall.ns.cloudflare.com`, both on the free plan.
+- Cloudflare's copy of `dremilywh.com` holds seven records, all DNS only: A `@`, CNAME `www`, MX `@`, TXT `@` (SPF), TXT `@` (site verification), TXT `_dmarc`, TXT `google._domainkey`. Each was compared with public DNS character for character, including the DKIM key (232 characters): **all seven match.** The hosting session's screenshot of Namecheap's Advanced DNS page, taken before any change, shows the same seven and no others.
+- No redirect rules on the `dremilywh.com` zone. DNSSEC on the Cloudflare side: disabled.
+- The DS record is gone on Google's and Cloudflare's public resolvers. First seen gone at 19:40 UTC by the coordinator, confirmed here minutes later.
+
+**Earliest time for the nameserver change: 2:40 pm Eastern (19:40 UTC) on Tuesday 15 December**, 24 hours after the DS record was first seen gone. The registry's DS record lives 24 hours in caches, so that is the whole wait (reasoning in `cutover-plan.md`, "Where things stand"). The check scheduled for 5:20 pm today now only watches the DS record.

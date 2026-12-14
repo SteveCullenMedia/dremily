@@ -4,6 +4,7 @@ Prepared by the site operations session on 14 December 2026, from outside only. 
 
 Contents
 
+0. Where things stand
 1. What the old site is today
 2. Proposed redirects
 3. The Cloudflare changes, exactly
@@ -12,11 +13,25 @@ Contents
 6. Decisions for Steve
 7. What was not checked
 
+## Where things stand (updated 14 December 2026, 2:45 pm Eastern)
+
+| Step (section 5) | State |
+|---|---|
+| 0. Record and compare the DNS | **Done.** The hosting session saved a full-page screenshot of Namecheap's Advanced DNS page on Steve's Mac mini before any change: seven records and no others. Cloudflare's copy of the zone holds the same seven, all DNS only, and this session compared each one with public DNS character for character, the DKIM key included: all match. No redirect rules exist on the zone yet. |
+| 1. Launch build | Not started. Dr. Emily has approved the live site, so content no longer holds it up. Waits for Steve's go-ahead. |
+| 2. DNSSEC off at Namecheap | **Done at about 2:30 pm Eastern (19:30 UTC) on 14 December,** by the hosting session with Steve's OK. Public resolvers already answer "no DS record". The wait runs until **2:40 pm Eastern (19:40 UTC) on Tuesday 15 December** (see below). |
+| 3. Nameservers | Not started. The pair for this zone is `piper.ns.cloudflare.com` and `yoxall.ns.cloudflare.com`, read from the zone itself (the same pair as `dremilypsych.com`). The zone shows "pending". |
+| 4 to 8 | Not started. |
+
+**Access.** The Cloudflare key was widened the same afternoon (same value). It now covers Pages and D1 on the account and, for the two zones only: Zone Read, DNS Edit, Zone Settings Edit, Single Redirect Edit, SSL and Certificates Read, Zone WAF Edit. Sections 3 and 5 can therefore be done from this session by API; only Namecheap and SimplePractice need a browser and Steve.
+
+**How long to wait after switching DNSSEC off: 24 hours is enough.** The first version of this plan said 48. The `.com` registry hands out the DS record with a lifetime of 24 hours, so no resolver can still be holding it more than 24 hours after the registry dropped it. The extra day was allowance for the registry being slow to drop it, and it was not slow: two independent public resolvers showed it gone by 19:40 UTC. So the nameservers may be changed from 19:40 UTC on 15 December, after one more check that several resolvers still show no DS record. This session cannot ask the `.com` servers directly (its network does not pass raw DNS queries), so that check is made through public resolvers.
+
 ## The short version
 
 - The old site is **one page**. Only the home page of `www.dremilywh.com` is a marketing page. Every other address that answers there is the SimplePractice client portal, and every one of those answers identically, today, at `emily-wojniak-heselton.clientsecure.me`.
 - So two rules are enough: the home page goes to the new site; everything else goes to the same path on `clientsecure.me`.
-- **`dremilywh.com` has DNSSEC switched on at Namecheap.** If the nameservers are changed while it is on, the domain stops resolving for many people, and that includes Dr. Emily's email. It has to be switched off first, with a wait of about two days before the nameserver change.
+- **`dremilywh.com` has DNSSEC switched on at Namecheap.** If the nameservers are changed while it is on, the domain stops resolving for many people, and that includes Dr. Emily's email. It has to be switched off first, with a wait of a day before the nameserver change. (Switched off on 14 December; see "Where things stand".)
 - The new site is still `noindex`. Pointing the old, indexed home page at it would take the practice out of search results. The launch build has to go live before the home page redirect does. That makes this cut-over the public launch, which today is still waiting on Dr. Emily's content answers.
 - The steps are arranged so that no step both moves the nameservers and changes what visitors see. Each can be undone on its own.
 
@@ -212,11 +227,11 @@ Who: **S** is Steve (or Dr. Emily where said), **O** is this session, once given
 |---|---|---|---|---|
 | 0 | **Record the present state.** Save a full-page screenshot or export of Namecheap's Advanced DNS page for `dremilywh.com`, including the DNSSEC and Mail Settings parts. Do the line-by-line comparison from section 4 and fix Cloudflare's copy where it differs. | S, with O checking | The two lists match, and O's mail baseline matches both | Nothing to undo |
 | 1 | **Launch build of the new site.** Build with `SITE_NOINDEX=false`, deploy to production, independent check. This needs Steve's explicit OK and depends on the content decisions still open with Dr. Emily. | O | No robots tag on the pages; `robots.txt` allows crawling and names the sitemap; `/stats/` still locked; the 404 page still `noindex` | Redeploy the present build (`42662f5`), which is `noindex` |
-| 2 | **Switch DNSSEC off at Namecheap** (Domain List, Manage, Advanced DNS, DNSSEC toggle). Then **wait at least 48 hours.** | S | A public lookup for the DS record of `dremilywh.com` comes back empty, and has done for a day | Switch the toggle back on. Mail and the site are unaffected either way while the nameservers are still Namecheap's. |
-| 3 | **Change the nameservers at Namecheap** to the two Cloudflare gives for this zone (Domain List, Manage, Nameservers, Custom DNS). Read the two names off the zone's Overview page; do not assume they are the same pair as `dremilypsych.com`. All records on Cloudflare are still DNS only at this point, so **nothing a visitor or a mail server sees changes**. | S | Cloudflare shows the zone as Active. Every lookup in section 4 gives the same answer as before, now from Cloudflare. The old site still loads, served by SimplePractice. A test email in each direction arrives. | Set Nameservers back to "Namecheap BasicDNS". Namecheap normally keeps its host records while Custom DNS is selected; the screenshot from step 0 is the safeguard if it does not. |
+| 2 | **Switch DNSSEC off at Namecheap** (Domain List, Manage, Advanced DNS, DNSSEC toggle). Then **wait 24 hours** from the moment public resolvers show the DS record gone. | S | A public lookup for the DS record of `dremilywh.com` comes back empty on several resolvers, and has done for 24 hours | Switch the toggle back on. Mail and the site are unaffected either way while the nameservers are still Namecheap's. |
+| 3 | **Change the nameservers at Namecheap** to the two Cloudflare gives for this zone (Domain List, Manage, Nameservers, Custom DNS). They are `piper.ns.cloudflare.com` and `yoxall.ns.cloudflare.com`, read from the zone. All records on Cloudflare are still DNS only at this point, so **nothing a visitor or a mail server sees changes**. | S | Cloudflare shows the zone as Active. Every lookup in section 4 gives the same answer as before, now from Cloudflare. The old site still loads, served by SimplePractice. A test email in each direction arrives. | Set Nameservers back to "Namecheap BasicDNS". Namecheap normally keeps its host records while Custom DNS is selected; the screenshot from step 0 is the safeguard if it does not. |
 | 4 | **Wait for the edge certificate.** Cloudflare issues it after the zone becomes active, usually within minutes, sometimes hours. | O or S | SSL/TLS, Edge Certificates shows Active for both names | Nothing to undo |
 | 5 | **Add the two redirect rules (3.2), then set the two website records to Proxied (3.1).** Rules first, so there is never a moment when Cloudflare tries to fetch the old site itself. This is the moment visitors see the change. | O | `/` on both hosts, HTTP and HTTPS, lands on the new home page. `/sign-in`, `/request`, `/request/service`, `/widget/service`, `/messaging`, `/privacy` land on the same path at `clientsecure.me` and load. A made-up path lands on SimplePractice's 404. A query string survives. Mail lookups unchanged. Independent check by a second agent. | Set both records back to DNS only. Within a few minutes SimplePractice serves the old site again, as long as step 6 has not been done. |
-| 6 | **Turn off the custom domain in SimplePractice.** Only after step 5 has been confirmed, and best after a few quiet days. Until then SimplePractice goes on working as it does now, and step 5 stays fully reversible. | S or Dr. Emily | `clientsecure.me/` no longer points at `www.dremilywh.com`. See decision 3 in section 6 for what it shows instead. | Switch the custom domain back on in SimplePractice, and set the two records back to DNS only so SimplePractice can verify the domain and issue its certificate. This is slower and less certain than the rollback for step 5. |
+| 6 | **Turn off the custom domain in SimplePractice** (the hosting session reports the setting is under Marketing, Website and domain). Only after step 5 has been confirmed, and best after a few quiet days. Until then SimplePractice goes on working as it does now, and step 5 stays fully reversible. | S or Dr. Emily | `clientsecure.me/` no longer points at `www.dremilywh.com`. See decision 3 in section 6 for what it shows instead. | Switch the custom domain back on in SimplePractice, and set the two records back to DNS only so SimplePractice can verify the domain and issue its certificate. This is slower and less certain than the rollback for step 5. |
 | 7 | **After some days of clean running:** change rule 1 to 301. Optionally switch DNSSEC back on, this time through Cloudflare (DNS, Settings, DNSSEC), entering the DS record it gives at Namecheap. | O, then S for the DS record | Lookups validate; mail unchanged | Rule 1 back to 302. For DNSSEC: remove the DS record at Namecheap first, wait, then disable in Cloudflare. |
 | 8 | **After launch:** announce the move in Google Search Console (Change of Address), and update the website address on the Google Business Profile and Psychology Today. | S | | |
 
