@@ -13,6 +13,7 @@ Contents
 7. Launch checklist
 8. Added since the first launch build (read this first for the current state)
 9. Hosting: what is live on Cloudflare (14 December 2026)
+10. Dr. Emily's approval (14 December 2026)
 
 ## 1. What differs from 0.4.2, and why
 
@@ -298,3 +299,21 @@ Recorded from the hosting session's hand-back at 12:55 pm Eastern on 14 December
 3. The `dremilywh.com` cut-over: redirects for the old addresses (home page to the new site; `/sign-in` and `/request…` to `emily-wojniak-heselton.clientsecure.me`), the custom domain turned off in SimplePractice, the nameservers switched at Namecheap, and the Google Workspace mail records kept exactly as they are.
 4. Recommended in `notes/analytics.md`, not done: a rate-limiting rule on `/api/m`, and optionally Cloudflare Access in front of `/stats/*`.
 5. After launch: new website address on the Google Business Profile and Psychology Today; the email address decision.
+
+## 10. Dr. Emily's approval (14 December 2026)
+
+Steve reported on 14 December 2026 that Dr. Emily has reviewed the site at `https://www.dremilypsych.com/` and approved everything. Her one requested change, the menu label "How Evaluations Work", was already live when she reviewed.
+
+**What this settles**
+
+- The wording shown on the pages, including every phrase in the first table of section 3 ("to be confirmed"). Those phrases were always displayed as ordinary text, and she has approved the pages as displayed. The markers stay in the source files only as a record; nothing was edited because of the approval.
+- Decision 3 in section 2, and item 1 of "Still open before public launch" in section 9, as far as the pages are concerned.
+- The Notice of Privacy Practices as published: it is the practice's own notice, and she has approved it on the new site.
+
+**What it does not change**
+
+- Nothing hidden was switched on. The hidden blocks and reviewer notes in the second table of section 3 (Videos, Insights, the Psychology Today link, photos wanted on the Media page) stay hidden until the material arrives.
+- Sentences left out of the Services page because they were unconfirmed (`notes/services.md`) stay out unless Steve asks for them.
+- The questions for a lawyer in `notes/legal-pages.md`, section 3, and the questions about the office on the Accessibility page remain as suggestions for later. They no longer hold up launch.
+
+**What is left before public launch is technical only** (section 9): the launch build with `SITE_NOINDEX=false`, on Steve's word, and the `dremilywh.com` cut-over, planned in `notes/cutover-plan.md` on the `claude/site-operations` branch.
