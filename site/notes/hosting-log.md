@@ -185,3 +185,11 @@ State handed over, all from this log:
 - `dremilypsych.com`: live deployment `649a08ba` (commit `42662f5`), still `noindex`.
 - Launch build: `npm run build:launch` on `06229ec`; it differs from the live build only in the search switch (nine pages lose the robots tag; `robots.txt` allows crawling and names the sitemap; the 404 page and `/stats/` keep `noindex`).
 - This session's two scheduled check-ins were cancelled (their purpose, the DNSSEC wait, is over). Its outside watch on mail lookups and the old site runs until about 3:45 pm Eastern and is clean so far.
+
+### 14 December 2026, 3:20 pm: operations session restarted in an environment with a plain token; step 0 checks clean. Nothing changed on Cloudflare.
+
+- The Cloudflare key (now a plain environment variable here) verifies as active, checked without printing it.
+- `dremilywh.com`: zone **active** on `piper` and `yoxall`; Universal edge certificate **active** for `dremilywh.com` and `*.dremilywh.com`. No redirect rules on the zone yet. The two website records (A `@`, CNAME `www`) are still DNS only.
+- All seven records match Cloudflare's copy on both `dns.google` and `cloudflare-dns.com` (MX, SPF, site verification, DMARC, DKIM, A, CNAME); no DS record on either resolver.
+- The old site's home page and `/sign-in` answer 200.
+- Launch build of `06229ec` made locally (`npm ci`, `npm run build:launch`): `robots.txt` allows crawling and lists the sitemap, no robots tag on pages, `404.html` is `noindex`. The production deploy command was then refused by this session's permission check before anything was sent. No deployment was created; production is still `649a08ba` (`42662f5`), `noindex`. Redirect rules and proxying wait for the deploy.
