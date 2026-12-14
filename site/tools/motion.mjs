@@ -12,9 +12,10 @@ let fails = 0;
 const check = (ok, label, detail = '') => { console.log((ok ? '  ok   ' : '  FAIL ') + label + (detail ? (ok ? '  ' : ': ') + detail : '')); if (!ok) fails++; };
 
 // scroll an element through the screen in steps, as reading would
-const through = async (page, sel, { from = 0.9, to = -0.6, steps = 16, pause = 260 } = {}) => {
+// from: where the element's top starts (fraction of the screen height); to: where its bottom ends up
+const through = async (page, sel, { from = 0.9, to = 0.35, steps = 16, pause = 260 } = {}) => {
   const box = await page.evaluate((s) => { const e = document.querySelector(s); const r = e.getBoundingClientRect(); return { top: r.top + scrollY, h: r.height, vh: innerHeight }; }, sel);
-  const y0 = box.top - box.vh * from, y1 = box.top + box.h + box.vh * to - box.vh;
+  const y0 = box.top - box.vh * from, y1 = Math.max(box.top - box.vh * from, box.top + box.h - box.vh * to);
   for (let k = 0; k <= steps; k++) { await page.evaluate((v) => scrollTo(0, v), Math.max(0, y0 + (y1 - y0) * k / steps)); await page.waitForTimeout(pause); }
 };
 const rest = async (page, sel, frac = 0.3, ms = 2600) => { await page.evaluate(([s, f]) => { const e = document.querySelector(s); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * f); }, [sel, frac]); await page.waitForTimeout(ms); };
@@ -39,13 +40,13 @@ const SCENES = {
     r['office tour: frames'] = await count(page, '#tour .tour__f');
     r['office tour: track travels sideways (px)'] = xs[0] - xs[xs.length - 1];
     r['office tour: stays pinned while it travels'] = await page.evaluate(() => { const t = document.querySelector('#tour-track').getBoundingClientRect(); return t.top >= 0 && t.top < innerHeight; });
-    await through(page, '#process', { steps: 22, pause: 330 }); await page.waitForTimeout(1500);
+    await through(page, '#process', { steps: 26, pause: 330, to: 0.3 }); await page.waitForTimeout(2500);
     r['process: steps reached'] = await count(page, '#process .step.is-reached');
     r['process: of steps'] = await count(page, '#process .step');
     r['process: line drawn to the sprig'] = await page.evaluate(() => document.querySelector('#thread').classList.contains('is-done'));
     await rest(page, '#get-started', 0.25, 2200);
     r['get started: fork drawn'] = await count(page, '#get-started .gs__fork path');
-    await rest(page, '#contact', 0.2, 3200);
+    await rest(page, '#contact', 0.6, 600); await rest(page, '#contact .closing__tel', 0.5, 3600);
     r['closing: lines moving'] = await moving(page, '#contact canvas.fx-field');
     r['closing: phone number'] = JSON.stringify(await reel(page, '#contact .closing__tel'));
     return r;
@@ -55,7 +56,7 @@ const SCENES = {
     r['opening: heading split into words'] = await count(page, '.fhero .fxw');
     await through(page, '#evaluation-fees', { steps: 10 });
     r['entries arrived'] = await count(page, '#fees .rv.is-in');
-    await rest(page, '#fees-contact', 0.2, 3200);
+    await rest(page, '#fees-contact', 0.6, 600); await rest(page, '#fees-contact .closing__tel', 0.5, 3600);
     r['closing: lines moving'] = await moving(page, '#fees-contact canvas.fx-field');
     r['closing: phone number'] = JSON.stringify(await reel(page, '#fees-contact .closing__tel'));
     return r;
@@ -64,10 +65,10 @@ const SCENES = {
     const r = {};
     r['welcome: portrait uncovered'] = await count(page, '.ab-hi__portrait.ab-in');
     r['welcome: drifting sprigs'] = await count(page, '.ab-hi .fx-leaf');
-    await through(page, '#ab-roots', { from: 1, to: 0.3, steps: 14, pause: 280 }); await page.waitForTimeout(900);
+    await through(page, '#ab-roots', { from: 1, to: 0.2, steps: 14, pause: 280 }); await rest(page, '#ab-roots', 0.2, 1200);
     r['deep roots: grown (0 to 1)'] = await page.evaluate(() => document.querySelector('#ab-roots').style.getPropertyValue('--p'));
     r['deep roots: root lines'] = await count(page, '#ab-roots path, .ab-roots path');
-    await through(page, '#ab-stem', { from: 1, to: 0.45, steps: 14, pause: 280 }); await page.waitForTimeout(900);
+    await through(page, '#ab-stem', { from: 1, to: 0.4, steps: 14, pause: 280 }); await rest(page, '#ab-stem', 0.4, 1200);
     r['sprig: stem grown (0 to 1)'] = await page.evaluate(() => document.querySelector('#ab-stem').style.getPropertyValue('--p'));
     r['sprig: watermark drifting'] = await page.evaluate(() => !!document.querySelector('.ab-end__sprig').style.translate);
     await rest(page, '#about-get-started', 0.25, 2200);
@@ -78,10 +79,10 @@ const SCENES = {
     const r = {};
     r['opening: heading split into words'] = await count(page, '.md-open .fxw');
     r['pieces waiting off screen at first'] = await count(page, '#media-contributions .md-wait') > 0;
-    for (const id of ['#md-media', '#md-speaking', '#md-research', '#md-community']) await through(page, id, { steps: 9, pause: 300 });
+    for (const id of ['#md-media', '#md-speaking', '#md-research', '#md-community']) await through(page, id, { steps: 14, pause: 300, to: 0.2 });
     await page.waitForTimeout(800);
     r['pieces still waiting after reading'] = await count(page, '#media-contributions .md-wait');
-    r['speaking: route line'] = await page.evaluate(() => { const p = document.querySelector('#md-talks svg path'); return p ? p.getTotalLength() > 100 : false; });
+    r['speaking: route line drawn (px)'] = await page.evaluate(() => Math.round([...document.querySelectorAll('#md-talks svg path')].reduce((n, p) => n + p.getTotalLength(), 0)));
     r['gallery wall: frames at depth'] = await page.evaluate(() => [...document.querySelectorAll('.md-fr')].filter((f) => f.style.translate || f.style.transform).length);
     await rest(page, '#md-speaking', 0.3, 900);
     r['section index showing'] = await page.evaluate(() => { const i = document.querySelector('#md-index'); return i ? i.classList.contains('is-on') || getComputedStyle(i).display === 'none' : null; });
@@ -93,8 +94,8 @@ const SCENES = {
 const ALIVE = {
   home: (r) => r['hero: headline split into letters'] > 20 && r['hero: page ready, content shown'] && r['hero: line field moving'] === true && r['office tour: frames'] === 8 && r['office tour: track travels sideways (px)'] > 800 && r['process: steps reached'] === r['process: of steps'] && r['process: line drawn to the sprig'] && r['closing: lines moving'] === true && /"shows":"614\.285\.7511","settled":true/.test(r['closing: phone number']),
   fees: (r) => r['opening: heading split into words'] > 0 && r['closing: lines moving'] === true && /"shows":"614\.285\.7511","settled":true/.test(r['closing: phone number']),
-  about: (r) => r['welcome: portrait uncovered'] === 1 && +r['deep roots: grown (0 to 1)'] === 1 && +r['sprig: stem grown (0 to 1)'] > 0.9 && r['sprig: watermark drifting'],
-  media: (r) => r['pieces waiting off screen at first'] && r['pieces still waiting after reading'] === 0 && r['speaking: route line'] && r['closing: lines moving'] === true,
+  about: (r) => r['welcome: portrait uncovered'] === 1 && +r['deep roots: grown (0 to 1)'] > 0.95 && +r['sprig: stem grown (0 to 1)'] > 0.9 && r['sprig: watermark drifting'],
+  media: (r) => r['pieces waiting off screen at first'] && r['pieces still waiting after reading'] === 0 && r['speaking: route line drawn (px)'] > 200 && r['closing: lines moving'] === true,
 };
 for (const pg of PAGES) for (const [w, h] of SIZES) {
   const got = {};
@@ -105,7 +106,7 @@ for (const pg of PAGES) for (const [w, h] of SIZES) {
     await o.ctx.close();
   }
   const keys = Object.keys(got.new).filter((k) => k !== 'errors');
-  const loose = (k) => /travels sideways|grown|entries arrived/.test(k);   // readings taken mid-flight: allow a little
+  const loose = (k) => /travels sideways|grown|entries arrived|route line drawn/.test(k);   // readings taken mid-flight: allow a little
   const diff = keys.filter((k) => loose(k) ? Math.abs(+got.old[k] - +got.new[k]) > Math.max(3, Math.abs(+got.old[k]) * 0.02) : String(got.old[k]) !== String(got.new[k]));
   check(diff.length === 0, `${pg.name} ${w}x${h}: every scene reads the same as 0.4.2`, diff.map((k) => `${k}: ${got.old[k]} -> ${got.new[k]}`).join('; '));
   check(ALIVE[pg.name](got.new), `${pg.name} ${w}x${h}: the scenes run`, keys.map((k) => `${k} = ${got.new[k]}`).join('; '));

@@ -16,7 +16,9 @@ const settle = async (page, mode) => {
   await page.waitForFunction(() => !document.querySelector('.fxi') && !/fx-(lock|intro|arrive)/.test(document.documentElement.className) && !document.querySelector('.fx-wipe.is-in, .fx-wipe.is-out'), null, { timeout: 15000 });
   await page.waitForTimeout(mode === 'on' ? 1500 : 700);
 };
-// where an element sits relative to the bottom edge of the header bar (what the reader sees)
+// where an element sits on the screen. Positions are compared from the top of the screen: on a phone the header slides
+// away after any jump down the page and comes back on the way up, so whether it is showing after a jump depends on
+// where the jump started (in 0.4.2, on where the reader happened to be in the previous view).
 const place = (page, id) => page.evaluate((id) => {
   const e = document.getElementById(id), bar = document.querySelector('.header__bar').getBoundingClientRect();
   const hidden = document.querySelector('.header').classList.contains('is-hidden');
@@ -67,7 +69,7 @@ for (const [w, h] of SIZES) for (const mode of MODES) {
     await clickNav(q.page, w, w >= 768 && w < 1100 ? '.header__cta' : '.nav__cta');
     await q.page.waitForTimeout(mode === 'on' ? 2600 : 900);
     const p0 = await place(q.page, own); await q.ctx.close();
-    check(p && Math.abs(p.under - p0.under) <= 2, `${pg.name}: Get started lands where 0.4.2 does`, `0.4.2 ${p0.under}px under the header (focus ${p0.focus}), now ${p && p.under}px (focus ${p && p.focus})`);
+    check(p && Math.abs(p.top - p0.top) <= 2, `${pg.name}: Get started lands where 0.4.2 does`, `0.4.2 ${p0.top}px from the top of the screen, now ${p && p.top}px`);
     // Known, accepted difference (NOTES.md): arriving on Home's section from another page, the browser moves keyboard focus
     // to the section, as it already did in 0.4.2 when the button was used on Home itself. 0.4.2 left focus on the button.
     const crossPage = pg.name === 'fees' || pg.name === 'media';
@@ -83,7 +85,7 @@ for (const [w, h] of SIZES) for (const mode of MODES) {
     const q2 = await open(browser, 'old', pg, w, h, mode);
     await clickNav(q2.page, w, '.nav__list a[href="#services"]'); await q2.page.waitForTimeout(mode === 'on' ? 2600 : 900);
     const p2 = await place(q2.page, 'services'); await q2.ctx.close();
-    check(p && p.path === '/' && p.hash === '#services' && Math.abs(p.under - p2.under) <= 2, `${pg.name}: Services lands where 0.4.2 does`, `0.4.2 ${p2.under}px, now ${p && p.under}px at ${p && p.path + p.hash}`);
+    check(p && p.path === '/' && p.hash === '#services' && Math.abs(p.top - p2.top) <= 2, `${pg.name}: Services lands where 0.4.2 does`, `0.4.2 ${p2.top}px from the top, now ${p && p.top}px at ${p && p.path + p.hash}`);
 
     // Fees, About, Media: top of that page; and the page's own nav item goes to the top of the page without reloading
     for (const t of PAGES.slice(1)) {
@@ -159,7 +161,7 @@ for (const [w, h] of SIZES) for (const mode of MODES) {
     await q.page.locator(`a[data-who="${who}"]`).click(); await q.page.waitForTimeout(mode === 'on' ? 2800 : 1000);
     const p0 = await place(q.page, 'estimator'); await q.ctx.close();
     check(r.url === '/fees/#estimator' && r.checked === who && r.focus, `"${who}" card opens the estimator with the answer chosen and focused`, JSON.stringify(r));
-    check(Math.abs(p.under - p0.under) <= 2, `"${who}" card lands where 0.4.2 does`, `0.4.2 ${p0.under}px, now ${p.under}px`);
+    check(Math.abs(p.top - p0.top) <= 2, `"${who}" card lands where 0.4.2 does`, `0.4.2 ${p0.top}px from the top, now ${p.top}px`);
     errors.push(...o.errors);
     await o.ctx.close();
   }

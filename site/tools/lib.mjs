@@ -40,7 +40,7 @@ export async function open(browser, which, pg, w, h, mode, { hash = '', wait = t
     // the opening sequence on Home takes about three seconds
     await page.waitForFunction(() => !document.querySelector('.fxi') && !document.documentElement.classList.contains('fx-lock') && !document.documentElement.classList.contains('fx-intro'), null, { timeout: 15000 });
     await page.waitForTimeout(mode === 'on' ? 1800 : 500);
-    if (mode === 'off') { await page.click('#fx-toggle'); await page.waitForTimeout(700); }
+    if (mode === 'off') { await page.click('#fx-toggle'); await page.waitForTimeout(700); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(400); }   // the switch is in the footer here and in the bar above the header in 0.4.2: start both from the top
     await page.mouse.move(2, 2);   // park the pointer where it hovers over nothing in either build
   }
   return { page, ctx, errors };

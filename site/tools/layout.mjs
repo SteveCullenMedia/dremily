@@ -24,9 +24,10 @@ const measure = (view) => {
     if (e.closest('.fx-switch') || (e.tagName === 'LI' && e.querySelector(':scope > .fx-switch'))) continue;
     const cls = typeof e.className === 'string' ? e.className : e.className.baseVal;
     // decoration placed at random by the motion layer (drifting sprigs, motes): present in both, never in the same place twice
-    const random = !!e.closest('.fx-leaf, .fx-leaves, .fx-motes, .fx-cur');
+    // also the process line on Home, which site.js draws a little further every frame until it is complete
+    const random = !!e.closest('.fx-leaf, .fx-leaves, .fx-motes, .fx-cur, #thread-rail');
     const cs = getComputedStyle(e);
-    const rec = { sig: e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (cls ? '.' + cls.trim().split(/\s+/).filter((c) => !/^(is-|fx-in|ab-in|md-wait)/.test(c)).join('.') : ''), random, shown: e.getClientRects().length > 0, legal: !!e.closest('.footer__legal'), fixed: isFixed(e), vis: cs.visibility, op: +cs.opacity };
+    const rec = { sig: e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (cls ? '.' + cls.trim().split(/\s+/).filter((c) => !/^(is-|fx-in|ab-in|md-wait)/.test(c)).join('.') : ''), random, shown: e.getClientRects().length > 0, legal: !!e.closest('.footer__legal'), holdsLegal: e.matches('footer.footer, footer.footer > .wrap'), fixed: isFixed(e), vis: cs.visibility, op: +cs.opacity };
     if (e instanceof HTMLElement) {
       let x = 0, y = 0, n = e;
       while (n) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
@@ -55,7 +56,7 @@ for (const pg of PAGES) for (const [w, h] of SIZES) for (const mode of MODES) {
   const diffs = []; let compared = 0, legal = 0, skipped = 0;
   if (a.els.length !== b.els.length) diffs.push(`element count ${a.els.length} -> ${b.els.length}`);
   const close = (p, q, tol) => p.every((v, i) => Math.abs(v - q[i]) <= tol);
-  let legalShift = null;
+  let footerGrew = 0;
   for (let i = 0; i < Math.min(a.els.length, b.els.length); i++) {
     const x = a.els[i], y = b.els[i];
     if (x.sig !== y.sig) { diffs.push(`#${i} ${x.sig} -> ${y.sig}`); if (diffs.length > 12) break; continue; }
@@ -65,6 +66,8 @@ for (const pg of PAGES) for (const [w, h] of SIZES) for (const mode of MODES) {
     if (x.legal) { legal++; continue; }
     compared++;
     const probs = [];
+    // the footer and its wrapper contain the legal row: their height may follow it (reported in the summary line); position and width must not change
+    if (x.holdsLegal) { if (x.sig.startsWith('footer')) footerGrew = y.box[3] - x.box[3]; x.box[3] = y.box[3]; x.rect[3] = y.rect[3]; }
     if (x.box && !close(x.box, y.box, 1.01))   /* layout boxes are whole pixels: allow the rounding of the review bar's height */
       probs.push(`layout box ${x.box.map((v) => Math.round(v * 10) / 10)} -> ${y.box.map((v) => Math.round(v * 10) / 10)}`);
     if (mode !== 'on' && !close(x.rect, y.rect, 0.6)) probs.push(`painted box ${x.rect.map((v) => Math.round(v * 10) / 10)} -> ${y.rect.map((v) => Math.round(v * 10) / 10)}`);
@@ -76,7 +79,7 @@ for (const pg of PAGES) for (const [w, h] of SIZES) for (const mode of MODES) {
   const dh = b.height - a.height;
   const ok = !diffs.length && !b.errors.length && b.width === w;
   if (!ok) failed++;
-  console.log(`${ok ? 'ok  ' : 'DIFF'} ${tag} elements compared ${compared} (+${legal} in the footer legal row, ${skipped} random decoration); review bar ${a.barH}px; page height ${a.height} -> ${b.height} (${dh >= 0 ? '+' : ''}${dh}); width ${b.width}; console errors ${b.errors.length}`);
+  console.log(`${ok ? 'ok  ' : 'DIFF'} ${tag} elements compared ${compared} (+${legal} in the footer legal row, ${skipped} drawn or placed at random); review bar ${Math.round(a.barH * 10) / 10}px; page height ${a.height} -> ${b.height} (${dh >= 0 ? '+' : ''}${dh}; footer ${footerGrew >= 0 ? '+' : ''}${footerGrew}); width ${b.width}; console errors ${b.errors.length}`);
   diffs.slice(0, 14).forEach((d) => console.log('       ' + d));
   if (diffs.length > 14) console.log(`       … and ${diffs.length - 14} more`);
   errs.slice(0, 5).forEach((e) => console.log('       ' + e));
