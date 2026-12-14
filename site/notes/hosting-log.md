@@ -70,3 +70,17 @@ What this session can and cannot reach at the start:
 - Can: the repository (branch `claude/site-operations`), the live site and public DNS from outside, building the site.
 - Cannot yet: deploy, or read or change anything in the "Dr. Emily Psychology" Cloudflare account. The only Cloudflare credential in this session's environment belongs to a different account and is not used.
 - Cannot yet: the Cloudflare or Namecheap dashboards. This session has no browser on Steve's Mac mini. The Mac mini is online, but none of the folders it shares is for this project.
+
+### 14 December 2026, 1:13 pm: deploy key now reaches the right account. Nothing changed.
+
+Steve entered the Dr. Emily deploy key in this session's environment (the "Default" one), where it replaced the other account's Cloudflare credential. The coordinator checked it first; this is this session's own read-only check, and it agrees.
+
+- The token is active.
+- Pages project `dremilypsych`: production branch `main`; domains `dremilypsych.pages.dev`, `dremilypsych.com`, `www.dremilypsych.com`; D1 binding `DB` to `980b393a-085d-4bb0-a54c-2510acdb8843`; a secret named `STATS_PASSWORD` is present (the value cannot be read, and was not asked for).
+- Latest production deployment: `649a08ba`, 14 December 12:44 pm Eastern (17:44 UTC), success, commit `42662f5`. The one before it: `7656614f`, 11:31 am Eastern.
+- D1: one database, `dremily-stats`, same id.
+- The other account is no longer reachable from here.
+
+Limits of this token: Pages and D1 only. The zone list comes back empty, so it cannot read or change DNS records, zone settings, redirect rules or rate-limiting rules for either domain, and it cannot list accounts. Those still need a wider token or the dashboard. Namecheap is not reachable from here at all.
+
+So from now on this session can deploy and can read and write the statistics database, when handed a task. It has done neither.
