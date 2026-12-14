@@ -84,3 +84,14 @@ Steve entered the Dr. Emily deploy key in this session's environment (the "Defau
 Limits of this token: Pages and D1 only. The zone list comes back empty, so it cannot read or change DNS records, zone settings, redirect rules or rate-limiting rules for either domain, and it cannot list accounts. Those still need a wider token or the dashboard. Namecheap is not reachable from here at all.
 
 So from now on this session can deploy and can read and write the statistics database, when handed a task. It has done neither.
+
+### 14 December 2026, 1:35 pm: cut-over plan for `dremilywh.com` written. Nothing changed.
+
+At the coordinator's request, prepared `notes/cutover-plan.md` from outside only: the old site's addresses, proposed redirects, the Cloudflare changes and token permissions they need, the mail baseline, and the order of steps with rollbacks. No step has been approved or taken.
+
+New facts recorded there, read from public DNS and the old site today:
+
+- `dremilywh.com` has DNSSEC on at Namecheap (DS record: key tag 23492, algorithm 13, digest type 2). `dremilypsych.com` has none.
+- The old site is one marketing page (`/`); every other address on it is the SimplePractice portal and answers identically at `emily-wojniak-heselton.clientsecure.me`.
+- `clientsecure.me/` answers 302 to `https://www.dremilywh.com/` while the custom domain is on.
+- Only `dremilywh.com` and `www.dremilywh.com` resolve; no wildcard. TTLs are 30 minutes.
