@@ -1,4 +1,4 @@
-/* sitemap.xml: the four pages. */
+/* sitemap.xml: every page listed in src/data/site.ts. */
 import type { APIRoute } from 'astro';
 import { SITE_URL, PAGES } from '../data/site';
 

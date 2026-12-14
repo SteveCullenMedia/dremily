@@ -21,7 +21,9 @@ import aboutJs from '../scripts/about.js?url';
 import mediaJs from '../scripts/media.js?url';
 
 interface Props {
-  /** id of the page's wrapper: "home", "fees", "about-me", "media-contributions", or "not-found" */
+  /** id of the page's wrapper: "home", "fees", "about-me", "media-contributions", "not-found", or a
+      newer page's own id. A page adds its own stylesheet with <link slot="head" …> and its own script
+      with <script slot="scripts" is:inline …> inside <Base>; this file does not need editing for that. */
   page: string;
   /** address of the page, with slashes: "/", "/fees/" */
   path: string;
@@ -68,6 +70,7 @@ const imageAlt = 'Dr. Emily. Emily Wojniak-Heselton, PhD. Psychological Evaluati
 {page === 'about-me' && <link rel="stylesheet" href={aboutCss}>}
 {page === 'media-contributions' && <link rel="stylesheet" href={mediaCss}>}
 <link rel="stylesheet" href={productionCss}>
+<slot name="head" />
 <script is:inline src={bootJs}></script>
 {!noindex && <StructuredData />}
 </head>
@@ -91,5 +94,6 @@ const imageAlt = 'Dr. Emily. Emily Wojniak-Heselton, PhD. Psychological Evaluati
 <script is:inline src={fxJs}></script>
 {page === 'about-me' && <script is:inline src={aboutJs}></script>}
 {page === 'media-contributions' && <script is:inline src={mediaJs}></script>}
+<slot name="scripts" />
 </body>
 </html>

@@ -1,7 +1,7 @@
 ---
 /* Site footer. The "Motion effects" switch lived in the preview bar in 0.4.2; it is the last
-   item of the legal row here. Buttons marked data-soon stand in for pages that are not built yet
-   (see NOTES.md). */
+   item of the legal row here. "Private Pay" goes to Home's own section and "FAQ" to the questions on
+   Fees; Contact, Notice of Privacy Practices, Website Privacy and Accessibility Statement are pages. */
 import MotionToggle from './MotionToggle.astro';
 ---
 <!-- 10. Footer -->
@@ -33,12 +33,12 @@ import MotionToggle from './MotionToggle.astro';
         <li><a href="/#services">Services</a></li>
         <li><a href="/#process">How It Works</a></li>
         <li><a href="/fees/">Fees</a></li>
-        <li><button type="button" data-soon>Private Pay</button></li>
+        <li><a href="/#private-pay">Private Pay</a></li>
         <li><a href="/about/">About Dr. Emily</a></li>
         <li class="only-tbc"><a href="/#insights"><span class="tbc">Insights</span></a></li>
         <li><a href="/media/">Media &amp; Professional Contributions</a></li>
-        <li><button type="button" data-soon>FAQ</button></li>
-        <li><button type="button" data-soon>Contact</button></li>
+        <li><a href="/fees/#fees-faq">FAQ</a></li>
+        <li><a href="/contact/">Contact</a></li>
       </ul>
     </nav>
     <div class="footer__notices">
@@ -49,10 +49,10 @@ import MotionToggle from './MotionToggle.astro';
     </div>
     <div class="footer__legal">
       <ul>
-        <li><button type="button" data-soon>Notice of Privacy Practices</button></li>
+        <li><a href="/privacy-practices/">Notice of Privacy Practices</a></li>
         <li><a href="https://www.cms.gov/nosurprises" rel="noopener">Good Faith Estimate</a></li>
-        <li><button type="button" data-soon>Website Privacy</button></li>
-        <li><button type="button" data-soon>Accessibility Statement</button></li>
+        <li><a href="/privacy/">Website Privacy</a></li>
+        <li><a href="/accessibility/">Accessibility Statement</a></li>
         <li><MotionToggle /></li>
       </ul>
       <p>No cookies. No advertising trackers.</p>

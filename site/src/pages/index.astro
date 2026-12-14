@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import GetStartedHome from '../components/GetStartedHome.astro';
+import { schedulingMonth } from '../data/scheduling';
 
 /* Home. Title and description are the 0.4.2 preview's own. */
 const title = "Psychological Evaluations in Dublin, Ohio: ADHD, Autism, Learning and Mental Health | Dr. Emily";
@@ -26,7 +27,7 @@ const description = "Comprehensive psychological evaluations for children, teens
       <div class="hero__body" data-cta-zone>
         <p class="hero__kw label">Comprehensive Psychological Evaluations</p>
         <p class="hero__sub">An evaluation helps you make sense of what you've been noticing at school, at work or at home, and decide what to do next. I'm Dr.&nbsp;Emily, a licensed psychologist with more than 20 years in mental health.</p>
-        <p class="avail"><span class="avail__dot" aria-hidden="true"></span><span>Now scheduling <span class="tbc">January 2027</span> evaluations for children, teens and adults.</span></p>
+        <p class="avail"><span class="avail__dot" aria-hidden="true"></span><span>Now scheduling <span data-sched>{schedulingMonth()}</span> evaluations for children, teens and adults.</span></p>
         <div class="ctas">
           <a class="cta cta--primary" href="https://emily-wojniak-heselton.clientsecure.me/request/service" rel="noopener" aria-label="Meet with Dr. Emily: request a free 15-minute consultation"><span class="cta__main">Meet with Dr. Emily</span><span class="cta__sub">A free 15-minute consultation</span></a>
           <a class="cta cta--ghost" href="mailto:emily@dremilywh.com?subject=A%20question%20for%20Dr.%20Emily&amp;body=Hi%20Dr.%20Emily%2C%0A%0AI%27m%20asking%20about%3A%20(an%20evaluation%20for%20my%20child%20%2F%20my%20teen%20%2F%20myself%2C%20therapy%2C%20or%20training)%0A%0AMy%20name%3A%0APhone%20number%3A%0AA%20good%20time%20to%20reach%20me%3A"><span class="cta__main">Email me</span><span class="cta__sub">emily@dremilywh.com</span></a>

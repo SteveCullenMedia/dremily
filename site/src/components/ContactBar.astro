@@ -1,10 +1,11 @@
 ---
 /* The slim contact bar fixed to the bottom edge, and the small status note used by data-soon buttons. */
+import { schedulingMonth } from '../data/scheduling';
 ---
 <!-- slim consultation bar: fixed to the bottom edge; the footer reserves its height -->
 <aside class="cbar" id="cbar" aria-label="Contact Dr. Emily">
   <div class="wrap cbar__in">
-    <p class="cbar__txt"><svg aria-hidden="true"><use href="#sprig"/></svg><span>Now scheduling <span class="tbc">January 2027</span><span class="cbar__long"> evaluations for children, teens and adults</span></span></p>
+    <p class="cbar__txt"><svg aria-hidden="true"><use href="#sprig"/></svg><span>Now scheduling <span data-sched>{schedulingMonth()}</span><span class="cbar__long"> evaluations for children, teens and adults</span></span></p>
     <div class="ctas ctas--bar">
       <a class="cta cta--primary" href="https://emily-wojniak-heselton.clientsecure.me/request/service" rel="noopener"><span class="cta__txt"><span class="cta__main"><span class="cbar__full">Request a free 15-minute consultation</span><span class="cbar__short">Free 15-minute consultation</span></span><span class="cta__sub">By phone, video or in person</span></span></a>
       <a class="cta cta--ghost" href="mailto:emily@dremilywh.com?subject=A%20question%20for%20Dr.%20Emily&amp;body=Hi%20Dr.%20Emily%2C%0A%0AI%27m%20asking%20about%3A%20(an%20evaluation%20for%20my%20child%20%2F%20my%20teen%20%2F%20myself%2C%20therapy%2C%20or%20training)%0A%0AMy%20name%3A%0APhone%20number%3A%0AA%20good%20time%20to%20reach%20me%3A"><span class="cta__txt"><span class="cta__main">Email me</span><span class="cta__sub">emily@dremilywh.com</span></span></a>

@@ -16,6 +16,22 @@
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function smooth(a, b, v) { var t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
+  /* ---- 0. "Now scheduling <Month Year>" ------------------------------------------
+     The month moves forward on the 15th: before the 15th it is next month, from the 15th onward the
+     month after next (Eastern time). The page is built with the value for its build date
+     (src/data/scheduling.ts, the same rule); this keeps it right between builds. */
+  (function () {
+    var els = $$('[data-sched]'); if (!els.length) return;
+    var names = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var now = new Date(), p = { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() };
+    try {
+      new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric' })
+        .formatToParts(now).forEach(function (x) { if (x.type !== 'literal') p[x.type] = Number(x.value); });
+    } catch (e) { /* no time-zone data: the visitor's own date is close enough */ }
+    var m = p.month - 1 + (p.day >= 15 ? 2 : 1), text = names[m % 12] + ' ' + (p.year + Math.floor(m / 12));
+    els.forEach(function (el) { if (el.textContent !== text) el.textContent = text; });
+  })();
+
   /* ---- 1 and 2. Pages ----------------------------------------------------------
      In the 0.4.2 preview every page was a "view" inside one document, switched by the hash. Here
      each page has its own address, so the browser does the navigating; what is left is the behaviour
