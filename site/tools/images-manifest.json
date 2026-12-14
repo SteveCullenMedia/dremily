@@ -1,0 +1,2270 @@
+{
+ "made_with": {
+  "sharp": "0.35.6",
+  "libvips": "8.18.8",
+  "libwebp": "1.6.0"
+ },
+ "ladder": [
+  240,
+  320,
+  400,
+  480,
+  560,
+  640,
+  720,
+  800,
+  900,
+  1000,
+  1100,
+  1200,
+  1350
+ ],
+ "photos": [
+  {
+   "photo": "about-office.jpg",
+   "width": 1200,
+   "height": 1500,
+   "bytes": 273329,
+   "copies": [
+    {
+     "photo": "about-office.jpg",
+     "width": 240,
+     "height": 300,
+     "quality": 92,
+     "mean": 0.9868,
+     "worst": 0.962,
+     "shift": [
+      0.03,
+      0.2,
+      0.07
+     ],
+     "file": "about-office-240.webp",
+     "url": "/img/w/about-office-240.webp",
+     "bytes": 19690,
+     "sha256": "b1fd320c2f0ad38145f22633251f184a57dc79d18cce14d14a5872ccf981a7ed"
+    },
+    {
+     "photo": "about-office.jpg",
+     "width": 320,
+     "height": 400,
+     "quality": 94,
+     "mean": 0.9885,
+     "worst": 0.97,
+     "shift": [
+      0.04,
+      0.19,
+      0.04
+     ],
+     "file": "about-office-320.webp",
+     "url": "/img/w/about-office-320.webp",
+     "bytes": 38032,
+     "sha256": "773c33475f5403f859fecc6c1fd4a6ec88b970f117b7481764ee1a1e0caff0ac"
+    },
+    {
+     "photo": "about-office.jpg",
+     "width": 400,
+     "height": 500,
+     "quality": 92,
+     "mean": 0.9852,
+     "worst": 0.96,
+     "shift": [
+      0.04,
+      0.21,
+      0
+     ],
+     "file": "about-office-400.webp",
+     "url": "/img/w/about-office-400.webp",
+     "bytes": 50110,
+     "sha256": "6c9fca3a2832086127d52e346eda65a5daf3f98e970b8e8c30f0573d7ca0f7ff"
+    },
+    {
+     "photo": "about-office.jpg",
+     "width": 560,
+     "height": 700,
+     "quality": 94,
+     "mean": 0.9875,
+     "worst": 0.968,
+     "shift": [
+      0.06,
+      0.17,
+      -0.01
+     ],
+     "file": "about-office-560.webp",
+     "url": "/img/w/about-office-560.webp",
+     "bytes": 110832,
+     "sha256": "d64fd0f175646926b27eba0323708229a13a395baaf85cffd60e7aea9a32162b"
+    },
+    {
+     "photo": "about-office.jpg",
+     "width": 640,
+     "height": 800,
+     "quality": 94,
+     "mean": 0.9876,
+     "worst": 0.968,
+     "shift": [
+      0.05,
+      0.18,
+      -0.01
+     ],
+     "file": "about-office-640.webp",
+     "url": "/img/w/about-office-640.webp",
+     "bytes": 140334,
+     "sha256": "cfe1e2e801310c76bfdeae5d69a9ca84d1cdb6a25c57c58f1016fea7629b2c6b"
+    },
+    {
+     "photo": "about-office.jpg",
+     "width": 720,
+     "height": 900,
+     "quality": 94,
+     "mean": 0.9878,
+     "worst": 0.969,
+     "shift": [
+      0.04,
+      0.18,
+      -0.01
+     ],
+     "file": "about-office-720.webp",
+     "url": "/img/w/about-office-720.webp",
+     "bytes": 177478,
+     "sha256": "f55177c5c42010b915379ccc455bf92d7734b77dad3f98ec5c29cfba10f33df3"
+    },
+    {
+     "photo": "about-office.jpg",
+     "width": 800,
+     "height": 1000,
+     "quality": 94,
+     "mean": 0.9884,
+     "worst": 0.971,
+     "shift": [
+      0.05,
+      0.18,
+      -0.02
+     ],
+     "file": "about-office-800.webp",
+     "url": "/img/w/about-office-800.webp",
+     "bytes": 213966,
+     "sha256": "434c3dd2e1df8d9e03ee01613b9e3367e8e0404981fc339a163230c67c3df86f"
+    },
+    {
+     "photo": "about-office.jpg",
+     "width": 1200,
+     "height": 1500,
+     "quality": null,
+     "mean": 1,
+     "worst": 1,
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "file": null,
+     "url": "/img/about-office.jpg",
+     "bytes": 273329,
+     "note": "original kept: a WebP at quality 92 would be 346960 bytes"
+    }
+   ]
+  },
+  {
+   "photo": "about-portrait.jpg",
+   "width": 1200,
+   "height": 1500,
+   "bytes": 246173,
+   "copies": [
+    {
+     "photo": "about-portrait.jpg",
+     "width": 240,
+     "height": 300,
+     "quality": 90,
+     "mean": 0.989,
+     "worst": 0.953,
+     "shift": [
+      0.12,
+      0.12,
+      0.08
+     ],
+     "file": "about-portrait-240.webp",
+     "url": "/img/w/about-portrait-240.webp",
+     "bytes": 17972,
+     "sha256": "d2a93af425299eee4d201793980f9a7acd9b1052173750ed925c60bbe9c83521"
+    },
+    {
+     "photo": "about-portrait.jpg",
+     "width": 320,
+     "height": 400,
+     "quality": 90,
+     "mean": 0.9872,
+     "worst": 0.948,
+     "shift": [
+      0.11,
+      0.11,
+      0.1
+     ],
+     "file": "about-portrait-320.webp",
+     "url": "/img/w/about-portrait-320.webp",
+     "bytes": 28890,
+     "sha256": "1620322c3057d80beaf10da75923f717b88ad7cfef9f67b86dcc128e3db2685f"
+    },
+    {
+     "photo": "about-portrait.jpg",
+     "width": 400,
+     "height": 500,
+     "quality": 90,
+     "mean": 0.986,
+     "worst": 0.949,
+     "shift": [
+      0.11,
+      0.13,
+      0.08
+     ],
+     "file": "about-portrait-400.webp",
+     "url": "/img/w/about-portrait-400.webp",
+     "bytes": 41332,
+     "sha256": "d0af5f2828d8852f339b3a2ef1dd9f356bbd03732dde8caf4b5ee818097a163a"
+    },
+    {
+     "photo": "about-portrait.jpg",
+     "width": 480,
+     "height": 600,
+     "quality": 92,
+     "mean": 0.9884,
+     "worst": 0.96,
+     "shift": [
+      0.07,
+      0.11,
+      0.06
+     ],
+     "file": "about-portrait-480.webp",
+     "url": "/img/w/about-portrait-480.webp",
+     "bytes": 66960,
+     "sha256": "aa5c2302a56fdecd819544df2e006c73139c7abf34179d87a75e3efe80d0cb09"
+    },
+    {
+     "photo": "about-portrait.jpg",
+     "width": 560,
+     "height": 700,
+     "quality": 92,
+     "mean": 0.9879,
+     "worst": 0.96,
+     "shift": [
+      0.05,
+      0.12,
+      0.06
+     ],
+     "file": "about-portrait-560.webp",
+     "url": "/img/w/about-portrait-560.webp",
+     "bytes": 87296,
+     "sha256": "e2b079c769c5aa99417a9189c7d09f0f08312e4736997545de5f3be256a711b3"
+    },
+    {
+     "photo": "about-portrait.jpg",
+     "width": 640,
+     "height": 800,
+     "quality": 92,
+     "mean": 0.9878,
+     "worst": 0.962,
+     "shift": [
+      0.05,
+      0.12,
+      0.04
+     ],
+     "file": "about-portrait-640.webp",
+     "url": "/img/w/about-portrait-640.webp",
+     "bytes": 110796,
+     "sha256": "6494fcc8806ae101b95fdf8b1a3e0c8ba18445e268fb3831cab116c5a5968252"
+    },
+    {
+     "photo": "about-portrait.jpg",
+     "width": 720,
+     "height": 900,
+     "quality": 92,
+     "mean": 0.9879,
+     "worst": 0.963,
+     "shift": [
+      0.06,
+      0.12,
+      0.05
+     ],
+     "file": "about-portrait-720.webp",
+     "url": "/img/w/about-portrait-720.webp",
+     "bytes": 137308,
+     "sha256": "c54f65e26775fd61c7078e9d6b63778edbbe0d314fcf464aa176fd03dab8314f"
+    },
+    {
+     "photo": "about-portrait.jpg",
+     "width": 800,
+     "height": 1000,
+     "quality": 92,
+     "mean": 0.9882,
+     "worst": 0.966,
+     "shift": [
+      0.05,
+      0.12,
+      0.05
+     ],
+     "file": "about-portrait-800.webp",
+     "url": "/img/w/about-portrait-800.webp",
+     "bytes": 164132,
+     "sha256": "4e50c8cc5c97cac86dcb5564ca3d32f7169b1dcae9af97a968ce4c10fb2e0d20"
+    },
+    {
+     "photo": "about-portrait.jpg",
+     "width": 900,
+     "height": 1125,
+     "quality": 92,
+     "mean": 0.9881,
+     "worst": 0.967,
+     "shift": [
+      0.05,
+      0.11,
+      0.05
+     ],
+     "file": "about-portrait-900.webp",
+     "url": "/img/w/about-portrait-900.webp",
+     "bytes": 202678,
+     "sha256": "c07c3d27326a2c66deec0e5767651d3423385aed941ea8d7b2b9c38cdac28638"
+    },
+    {
+     "photo": "about-portrait.jpg",
+     "width": 1200,
+     "height": 1500,
+     "quality": null,
+     "mean": 1,
+     "worst": 1,
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "file": null,
+     "url": "/img/about-portrait.jpg",
+     "bytes": 246173,
+     "note": "original kept: a WebP at quality 90 would be 252750 bytes"
+    }
+   ]
+  },
+  {
+   "photo": "dr-emily-seated-crop.jpg",
+   "width": 640,
+   "height": 640,
+   "bytes": 50627,
+   "copies": [
+    {
+     "photo": "dr-emily-seated-crop.jpg",
+     "width": 240,
+     "height": 240,
+     "quality": 90,
+     "mean": 0.9899,
+     "worst": 0.958,
+     "shift": [
+      0,
+      0.1,
+      -0.03
+     ],
+     "file": "dr-emily-seated-crop-240.webp",
+     "url": "/img/w/dr-emily-seated-crop-240.webp",
+     "bytes": 9304,
+     "sha256": "413688ab58ed76ea1a02b0df246f7941d5175a2108dba9856286ed0fb7d3c443"
+    },
+    {
+     "photo": "dr-emily-seated-crop.jpg",
+     "width": 320,
+     "height": 320,
+     "quality": 90,
+     "mean": 0.9888,
+     "worst": 0.959,
+     "shift": [
+      -0.01,
+      0.11,
+      -0.02
+     ],
+     "file": "dr-emily-seated-crop-320.webp",
+     "url": "/img/w/dr-emily-seated-crop-320.webp",
+     "bytes": 14554,
+     "sha256": "6f48930d05247f81e260d272b057a2e733ac046f25d0caa156983c2b29fa1caa"
+    },
+    {
+     "photo": "dr-emily-seated-crop.jpg",
+     "width": 400,
+     "height": 400,
+     "quality": 90,
+     "mean": 0.9873,
+     "worst": 0.95,
+     "shift": [
+      -0.09,
+      0.11,
+      -0.12
+     ],
+     "file": "dr-emily-seated-crop-400.webp",
+     "url": "/img/w/dr-emily-seated-crop-400.webp",
+     "bytes": 18400,
+     "sha256": "152b92f69cd0a0cef798240b45995b88fba8945fe80c21211bd1d59ac686d03b"
+    },
+    {
+     "photo": "dr-emily-seated-crop.jpg",
+     "width": 480,
+     "height": 480,
+     "quality": 90,
+     "mean": 0.987,
+     "worst": 0.953,
+     "shift": [
+      -0.04,
+      0.1,
+      -0.05
+     ],
+     "file": "dr-emily-seated-crop-480.webp",
+     "url": "/img/w/dr-emily-seated-crop-480.webp",
+     "bytes": 24556,
+     "sha256": "0020c7c2c7b2c04e88d971d4c8c41ec378c32f6f8df725a60cf6067bcad81809"
+    },
+    {
+     "photo": "dr-emily-seated-crop.jpg",
+     "width": 560,
+     "height": 560,
+     "quality": 90,
+     "mean": 0.9872,
+     "worst": 0.951,
+     "shift": [
+      -0.1,
+      0.1,
+      -0.12
+     ],
+     "file": "dr-emily-seated-crop-560.webp",
+     "url": "/img/w/dr-emily-seated-crop-560.webp",
+     "bytes": 30518,
+     "sha256": "ba73db0ac6357430c66900065b0320b7653b2903c1db87c499035e4976b2a3d9"
+    },
+    {
+     "photo": "dr-emily-seated-crop.jpg",
+     "width": 640,
+     "height": 640,
+     "quality": 90,
+     "mean": 0.9883,
+     "worst": 0.951,
+     "shift": [
+      -0.07,
+      0.07,
+      -0.07
+     ],
+     "file": "dr-emily-seated-crop-640.webp",
+     "url": "/img/w/dr-emily-seated-crop-640.webp",
+     "bytes": 37844,
+     "sha256": "02694c83d5bd271c3215bfff3deb6bee089ca765c1b7fd047f2092d192efe7ee"
+    }
+   ]
+  },
+  {
+   "photo": "dr-emily-seated.jpg",
+   "width": 1067,
+   "height": 1600,
+   "bytes": 151251,
+   "copies": [
+    {
+     "photo": "dr-emily-seated.jpg",
+     "width": 240,
+     "height": 360,
+     "quality": 90,
+     "mean": 0.9903,
+     "worst": 0.961,
+     "shift": [
+      0.04,
+      0.13,
+      -0.01
+     ],
+     "file": "dr-emily-seated-240.webp",
+     "url": "/img/w/dr-emily-seated-240.webp",
+     "bytes": 14152,
+     "sha256": "184c4d739391e0dbe09f8f07035a2edbc4582f2b903bf03ee19f960664bfd95c"
+    },
+    {
+     "photo": "dr-emily-seated.jpg",
+     "width": 320,
+     "height": 480,
+     "quality": 90,
+     "mean": 0.9896,
+     "worst": 0.96,
+     "shift": [
+      0.03,
+      0.12,
+      -0.01
+     ],
+     "file": "dr-emily-seated-320.webp",
+     "url": "/img/w/dr-emily-seated-320.webp",
+     "bytes": 21230,
+     "sha256": "25bb43b42fae53357437253767f1ce690c1a9a01768f217b720d92b0e3432c8c"
+    },
+    {
+     "photo": "dr-emily-seated.jpg",
+     "width": 400,
+     "height": 600,
+     "quality": 90,
+     "mean": 0.9883,
+     "worst": 0.956,
+     "shift": [
+      0.02,
+      0.11,
+      -0.04
+     ],
+     "file": "dr-emily-seated-400.webp",
+     "url": "/img/w/dr-emily-seated-400.webp",
+     "bytes": 28398,
+     "sha256": "65615116bc934ae889119c42c34c73e2e990f50e30451de234061068b5da194f"
+    },
+    {
+     "photo": "dr-emily-seated.jpg",
+     "width": 480,
+     "height": 720,
+     "quality": 90,
+     "mean": 0.9878,
+     "worst": 0.953,
+     "shift": [
+      0,
+      0.1,
+      -0.08
+     ],
+     "file": "dr-emily-seated-480.webp",
+     "url": "/img/w/dr-emily-seated-480.webp",
+     "bytes": 35562,
+     "sha256": "33c8929ed1eb37b50c77ce75a02f1fe1ddd93b5834e0b258e0989407b62a70c9"
+    },
+    {
+     "photo": "dr-emily-seated.jpg",
+     "width": 560,
+     "height": 840,
+     "quality": 90,
+     "mean": 0.9874,
+     "worst": 0.95,
+     "shift": [
+      -0.02,
+      0.1,
+      -0.07
+     ],
+     "file": "dr-emily-seated-560.webp",
+     "url": "/img/w/dr-emily-seated-560.webp",
+     "bytes": 44230,
+     "sha256": "80411fdc67428af36bdc4b0cd0467bc25aa3f727c09518cf7b3d15cf5f21d315"
+    },
+    {
+     "photo": "dr-emily-seated.jpg",
+     "width": 640,
+     "height": 960,
+     "quality": 90,
+     "mean": 0.9878,
+     "worst": 0.95,
+     "shift": [
+      -0.04,
+      0.11,
+      -0.1
+     ],
+     "file": "dr-emily-seated-640.webp",
+     "url": "/img/w/dr-emily-seated-640.webp",
+     "bytes": 53158,
+     "sha256": "29d96be38f50fb5fc75b7ce03f336efd15f7ff45a43037e80a8eb1b2e8e221ba"
+    },
+    {
+     "photo": "dr-emily-seated.jpg",
+     "width": 720,
+     "height": 1080,
+     "quality": 90,
+     "mean": 0.9876,
+     "worst": 0.95,
+     "shift": [
+      -0.04,
+      0.1,
+      -0.11
+     ],
+     "file": "dr-emily-seated-720.webp",
+     "url": "/img/w/dr-emily-seated-720.webp",
+     "bytes": 63050,
+     "sha256": "a700ddcc42c5a34398f2807e946473ec7631362a209fb338085f564b2193288f"
+    },
+    {
+     "photo": "dr-emily-seated.jpg",
+     "width": 900,
+     "height": 1350,
+     "quality": 90,
+     "mean": 0.9872,
+     "worst": 0.952,
+     "shift": [
+      -0.03,
+      0.1,
+      -0.09
+     ],
+     "file": "dr-emily-seated-900.webp",
+     "url": "/img/w/dr-emily-seated-900.webp",
+     "bytes": 86986,
+     "sha256": "2ceadcd1d1c8aa2a6bc32ce2c4f9a4904f426b45ce66f8f056eac740f64c4035"
+    },
+    {
+     "photo": "dr-emily-seated.jpg",
+     "width": 1067,
+     "height": 1600,
+     "quality": 90,
+     "mean": 0.9897,
+     "worst": 0.961,
+     "shift": [
+      -0.03,
+      0.08,
+      -0.09
+     ],
+     "file": "dr-emily-seated-1067.webp",
+     "url": "/img/w/dr-emily-seated-1067.webp",
+     "bytes": 113782,
+     "sha256": "5e943d6ee99c8b5df4dc6583cc1c4ca82242863208b9e4254f2a1aa63ba98908"
+    }
+   ]
+  },
+  {
+   "photo": "office-door.jpg",
+   "width": 1100,
+   "height": 996,
+   "bytes": 136918,
+   "copies": [
+    {
+     "photo": "office-door.jpg",
+     "width": 240,
+     "height": 217,
+     "quality": 90,
+     "mean": 0.9928,
+     "worst": 0.969,
+     "shift": [
+      0.14,
+      0.19,
+      0.11
+     ],
+     "file": "office-door-240.webp",
+     "url": "/img/w/office-door-240.webp",
+     "bytes": 8484,
+     "sha256": "ef091366812ebc35a3207f322c881601181e29e286f2b2659c1fded078c6f6bb"
+    },
+    {
+     "photo": "office-door.jpg",
+     "width": 320,
+     "height": 290,
+     "quality": 90,
+     "mean": 0.9915,
+     "worst": 0.966,
+     "shift": [
+      0.15,
+      0.18,
+      0.06
+     ],
+     "file": "office-door-320.webp",
+     "url": "/img/w/office-door-320.webp",
+     "bytes": 12842,
+     "sha256": "a2c550f2c99ef83955b45d0564dd7fd195beba1d0204fef8e336ea4c7534cd77"
+    },
+    {
+     "photo": "office-door.jpg",
+     "width": 400,
+     "height": 362,
+     "quality": 90,
+     "mean": 0.9897,
+     "worst": 0.959,
+     "shift": [
+      0.13,
+      0.15,
+      0.04
+     ],
+     "file": "office-door-400.webp",
+     "url": "/img/w/office-door-400.webp",
+     "bytes": 17052,
+     "sha256": "45ea12343a51efde0f31e2c4568e41f0b3ebad5e3534cedae1c7158cea2aa71c"
+    },
+    {
+     "photo": "office-door.jpg",
+     "width": 480,
+     "height": 435,
+     "quality": 90,
+     "mean": 0.9883,
+     "worst": 0.944,
+     "shift": [
+      0.16,
+      0.14,
+      0.01
+     ],
+     "file": "office-door-480.webp",
+     "url": "/img/w/office-door-480.webp",
+     "bytes": 22032,
+     "sha256": "f8575b21a7ac401713f26d77372119cf6a77101faee025c327055ba4acce8b90"
+    },
+    {
+     "photo": "office-door.jpg",
+     "width": 560,
+     "height": 507,
+     "quality": 90,
+     "mean": 0.9869,
+     "worst": 0.935,
+     "shift": [
+      0.16,
+      0.14,
+      0.03
+     ],
+     "file": "office-door-560.webp",
+     "url": "/img/w/office-door-560.webp",
+     "bytes": 27492,
+     "sha256": "89d6b6a6d7fd58adaf5ff93433b465b5a7245c88034f1322b83c322a7dc6d39c"
+    },
+    {
+     "photo": "office-door.jpg",
+     "width": 640,
+     "height": 579,
+     "quality": 92,
+     "mean": 0.9875,
+     "worst": 0.948,
+     "shift": [
+      0.16,
+      0.13,
+      0.04
+     ],
+     "file": "office-door-640.webp",
+     "url": "/img/w/office-door-640.webp",
+     "bytes": 38866,
+     "sha256": "66c17cb35dd76d3428eb944dccd0a307ff2b210c6f1e24f8513654de378a8a09"
+    },
+    {
+     "photo": "office-door.jpg",
+     "width": 720,
+     "height": 652,
+     "quality": 92,
+     "mean": 0.9873,
+     "worst": 0.945,
+     "shift": [
+      0.14,
+      0.12,
+      0.03
+     ],
+     "file": "office-door-720.webp",
+     "url": "/img/w/office-door-720.webp",
+     "bytes": 46994,
+     "sha256": "fa3103ada344b69b254bd647e7180f4313e153c802d5ddc8e5c44d1821af5e49"
+    },
+    {
+     "photo": "office-door.jpg",
+     "width": 900,
+     "height": 815,
+     "quality": 90,
+     "mean": 0.9858,
+     "worst": 0.937,
+     "shift": [
+      0.17,
+      0.13,
+      0.03
+     ],
+     "file": "office-door-900.webp",
+     "url": "/img/w/office-door-900.webp",
+     "bytes": 56258,
+     "sha256": "1d852ed4cfca361e9ada41a31fca88208c212cb05435165223ffd471121f2f04"
+    },
+    {
+     "photo": "office-door.jpg",
+     "width": 1100,
+     "height": 996,
+     "quality": 90,
+     "mean": 0.9885,
+     "worst": 0.953,
+     "shift": [
+      0.18,
+      0.09,
+      0.07
+     ],
+     "file": "office-door-1100.webp",
+     "url": "/img/w/office-door-1100.webp",
+     "bytes": 80260,
+     "sha256": "08e5dfa3107d645803f03c4fbba1b21971254318e017b42fe86fed57f6e5c5dd"
+    }
+   ]
+  },
+  {
+   "photo": "office-lobby.jpg",
+   "width": 1600,
+   "height": 1067,
+   "bytes": 204010,
+   "copies": [
+    {
+     "photo": "office-lobby.jpg",
+     "width": 240,
+     "height": 160,
+     "quality": 90,
+     "mean": 0.9889,
+     "worst": 0.96,
+     "shift": [
+      0.11,
+      0.19,
+      0.09
+     ],
+     "file": "office-lobby-240.webp",
+     "url": "/img/w/office-lobby-240.webp",
+     "bytes": 8528,
+     "sha256": "9e8e046b903d6b751dbb6278615f28f452682201dc29fd675a8962e2d566fda2"
+    },
+    {
+     "photo": "office-lobby.jpg",
+     "width": 320,
+     "height": 213,
+     "quality": 90,
+     "mean": 0.9871,
+     "worst": 0.953,
+     "shift": [
+      0.13,
+      0.2,
+      0.07
+     ],
+     "file": "office-lobby-320.webp",
+     "url": "/img/w/office-lobby-320.webp",
+     "bytes": 13272,
+     "sha256": "cdecd6b21add4ee0b2dcfb7a7e4c89ec1d67c02685b69d0fb0be35dbda7d5cff"
+    },
+    {
+     "photo": "office-lobby.jpg",
+     "width": 400,
+     "height": 267,
+     "quality": 90,
+     "mean": 0.9858,
+     "worst": 0.948,
+     "shift": [
+      0.09,
+      0.19,
+      0.02
+     ],
+     "file": "office-lobby-400.webp",
+     "url": "/img/w/office-lobby-400.webp",
+     "bytes": 18732,
+     "sha256": "994c3f886799697d9adcc3a731ba2b50620c85404be76afcb72290044c4a82c5"
+    },
+    {
+     "photo": "office-lobby.jpg",
+     "width": 480,
+     "height": 320,
+     "quality": 92,
+     "mean": 0.9883,
+     "worst": 0.963,
+     "shift": [
+      0.08,
+      0.17,
+      -0.03
+     ],
+     "file": "office-lobby-480.webp",
+     "url": "/img/w/office-lobby-480.webp",
+     "bytes": 29172,
+     "sha256": "09c79c302aff200ae1da35eec87bd8b9c752365fbb1521df746e70b2aa0df738"
+    },
+    {
+     "photo": "office-lobby.jpg",
+     "width": 560,
+     "height": 373,
+     "quality": 92,
+     "mean": 0.9862,
+     "worst": 0.955,
+     "shift": [
+      0.06,
+      0.16,
+      -0.02
+     ],
+     "file": "office-lobby-560.webp",
+     "url": "/img/w/office-lobby-560.webp",
+     "bytes": 35996,
+     "sha256": "910f273b2492f83f495af120cb894b7fe0830ed9488dbeff1f7cd822d6ab0761"
+    },
+    {
+     "photo": "office-lobby.jpg",
+     "width": 640,
+     "height": 427,
+     "quality": 92,
+     "mean": 0.9853,
+     "worst": 0.953,
+     "shift": [
+      0.05,
+      0.17,
+      -0.03
+     ],
+     "file": "office-lobby-640.webp",
+     "url": "/img/w/office-lobby-640.webp",
+     "bytes": 42414,
+     "sha256": "95e361cd672203e4a139999153eaaa2e0a7878ee4933c96fcadf83e5c281faf0"
+    },
+    {
+     "photo": "office-lobby.jpg",
+     "width": 720,
+     "height": 480,
+     "quality": 94,
+     "mean": 0.9876,
+     "worst": 0.961,
+     "shift": [
+      0.08,
+      0.15,
+      0.01
+     ],
+     "file": "office-lobby-720.webp",
+     "url": "/img/w/office-lobby-720.webp",
+     "bytes": 65218,
+     "sha256": "5315e286cda031c09e41d84705e5a825e69e1d270d56bc8586a2ed11fe0b4e35"
+    },
+    {
+     "photo": "office-lobby.jpg",
+     "width": 800,
+     "height": 534,
+     "quality": 94,
+     "mean": 0.9879,
+     "worst": 0.964,
+     "shift": [
+      0.09,
+      0.14,
+      0.02
+     ],
+     "file": "office-lobby-800.webp",
+     "url": "/img/w/office-lobby-800.webp",
+     "bytes": 77300,
+     "sha256": "8987aa153c1cdf3eee27d7fa253f1bcce4bda1acf09ef8ce14686627db893ec4"
+    },
+    {
+     "photo": "office-lobby.jpg",
+     "width": 900,
+     "height": 600,
+     "quality": 94,
+     "mean": 0.9873,
+     "worst": 0.963,
+     "shift": [
+      0.07,
+      0.15,
+      0.01
+     ],
+     "file": "office-lobby-900.webp",
+     "url": "/img/w/office-lobby-900.webp",
+     "bytes": 96230,
+     "sha256": "f96cf5a3e628190dd713997a9f6936a9dc48a859813914d9a7aef2082f9ce5c2"
+    },
+    {
+     "photo": "office-lobby.jpg",
+     "width": 1000,
+     "height": 667,
+     "quality": 94,
+     "mean": 0.9864,
+     "worst": 0.956,
+     "shift": [
+      0.06,
+      0.15,
+      0
+     ],
+     "file": "office-lobby-1000.webp",
+     "url": "/img/w/office-lobby-1000.webp",
+     "bytes": 122906,
+     "sha256": "110a247b33918205ff3508372fa72227fdcbe6a080a1f305fe077fdc6e1fa1e0"
+    },
+    {
+     "photo": "office-lobby.jpg",
+     "width": 1350,
+     "height": 900,
+     "quality": 92,
+     "mean": 0.985,
+     "worst": 0.956,
+     "shift": [
+      0.03,
+      0.18,
+      -0.03
+     ],
+     "file": "office-lobby-1350.webp",
+     "url": "/img/w/office-lobby-1350.webp",
+     "bytes": 154912,
+     "sha256": "fd69162773579dee46bb8c3164ae29b39eb0826c0cd70d3afa7e5aed6a4351f8"
+    },
+    {
+     "photo": "office-lobby.jpg",
+     "width": 1600,
+     "height": 1067,
+     "quality": null,
+     "mean": 1,
+     "worst": 1,
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "file": null,
+     "url": "/img/office-lobby.jpg",
+     "bytes": 204010,
+     "note": "original kept: a WebP at quality 92 would be 209922 bytes"
+    }
+   ]
+  },
+  {
+   "photo": "office-moss-detail.jpg",
+   "width": 960,
+   "height": 1200,
+   "bytes": 141672,
+   "copies": [
+    {
+     "photo": "office-moss-detail.jpg",
+     "width": 240,
+     "height": 300,
+     "quality": 90,
+     "mean": 0.9895,
+     "worst": 0.956,
+     "shift": [
+      0.13,
+      0.2,
+      0.2
+     ],
+     "file": "office-moss-detail-240.webp",
+     "url": "/img/w/office-moss-detail-240.webp",
+     "bytes": 18530,
+     "sha256": "0017bfa65dca4e445ad8c45a00c1d5151e740a8118bc189e23baa1eec4010736"
+    },
+    {
+     "photo": "office-moss-detail.jpg",
+     "width": 320,
+     "height": 400,
+     "quality": 90,
+     "mean": 0.9893,
+     "worst": 0.958,
+     "shift": [
+      0.08,
+      0.18,
+      0.1
+     ],
+     "file": "office-moss-detail-320.webp",
+     "url": "/img/w/office-moss-detail-320.webp",
+     "bytes": 28492,
+     "sha256": "dc36562ff9b24a58791e59765adf5b3f8709c75c783e3dae836079a897ec4ea2"
+    },
+    {
+     "photo": "office-moss-detail.jpg",
+     "width": 400,
+     "height": 500,
+     "quality": 90,
+     "mean": 0.9895,
+     "worst": 0.963,
+     "shift": [
+      0.06,
+      0.18,
+      0.06
+     ],
+     "file": "office-moss-detail-400.webp",
+     "url": "/img/w/office-moss-detail-400.webp",
+     "bytes": 40736,
+     "sha256": "e5fd07a12c724eb8da889425551656114c9376710f2c0ee5582321bf3fe2c2ec"
+    },
+    {
+     "photo": "office-moss-detail.jpg",
+     "width": 480,
+     "height": 600,
+     "quality": 90,
+     "mean": 0.9893,
+     "worst": 0.962,
+     "shift": [
+      0.06,
+      0.18,
+      0.06
+     ],
+     "file": "office-moss-detail-480.webp",
+     "url": "/img/w/office-moss-detail-480.webp",
+     "bytes": 53686,
+     "sha256": "d3e2944c1c0deb6373e3f7c91dea967ec17e58007f607bdfc126d5b6f9de3482"
+    },
+    {
+     "photo": "office-moss-detail.jpg",
+     "width": 560,
+     "height": 700,
+     "quality": 90,
+     "mean": 0.9897,
+     "worst": 0.965,
+     "shift": [
+      0.04,
+      0.18,
+      0.03
+     ],
+     "file": "office-moss-detail-560.webp",
+     "url": "/img/w/office-moss-detail-560.webp",
+     "bytes": 65916,
+     "sha256": "9e944981902313e84bc11079fbf9bfb32a61ba02385a982713131abab33af98c"
+    },
+    {
+     "photo": "office-moss-detail.jpg",
+     "width": 640,
+     "height": 800,
+     "quality": 90,
+     "mean": 0.9899,
+     "worst": 0.966,
+     "shift": [
+      0.05,
+      0.19,
+      0.03
+     ],
+     "file": "office-moss-detail-640.webp",
+     "url": "/img/w/office-moss-detail-640.webp",
+     "bytes": 78688,
+     "sha256": "5a0d793837156357532a09fe5fd86e7cf61f9fcb1f661f4c9b410605ee24ad2e"
+    },
+    {
+     "photo": "office-moss-detail.jpg",
+     "width": 800,
+     "height": 1000,
+     "quality": 90,
+     "mean": 0.9903,
+     "worst": 0.97,
+     "shift": [
+      0.05,
+      0.18,
+      0.06
+     ],
+     "file": "office-moss-detail-800.webp",
+     "url": "/img/w/office-moss-detail-800.webp",
+     "bytes": 108190,
+     "sha256": "9daaa7b306ef5baaee4f60a09e967a41548aa245be7eab5d2aa33d2d360ecc9f"
+    },
+    {
+     "photo": "office-moss-detail.jpg",
+     "width": 960,
+     "height": 1200,
+     "quality": null,
+     "mean": 1,
+     "worst": 1,
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "file": null,
+     "url": "/img/office-moss-detail.jpg",
+     "bytes": 141672,
+     "note": "original kept: a WebP at quality 90 would be 136300 bytes"
+    }
+   ]
+  },
+  {
+   "photo": "office-testing-room.jpg",
+   "width": 800,
+   "height": 1200,
+   "bytes": 130088,
+   "copies": [
+    {
+     "photo": "office-testing-room.jpg",
+     "width": 240,
+     "height": 360,
+     "quality": 90,
+     "mean": 0.9895,
+     "worst": 0.961,
+     "shift": [
+      0.13,
+      0.16,
+      0.1
+     ],
+     "file": "office-testing-room-240.webp",
+     "url": "/img/w/office-testing-room-240.webp",
+     "bytes": 16834,
+     "sha256": "471595e95140cf5b116fcf556a012a6b4f29972db1e7adb982ff10d389688805"
+    },
+    {
+     "photo": "office-testing-room.jpg",
+     "width": 320,
+     "height": 480,
+     "quality": 90,
+     "mean": 0.9878,
+     "worst": 0.954,
+     "shift": [
+      0.08,
+      0.17,
+      0.03
+     ],
+     "file": "office-testing-room-320.webp",
+     "url": "/img/w/office-testing-room-320.webp",
+     "bytes": 26778,
+     "sha256": "063ef9a3ba0973afe495077659c6a3110d6eeb167ec4c851a94455ca922c906a"
+    },
+    {
+     "photo": "office-testing-room.jpg",
+     "width": 400,
+     "height": 600,
+     "quality": 90,
+     "mean": 0.9863,
+     "worst": 0.947,
+     "shift": [
+      0.1,
+      0.15,
+      0.04
+     ],
+     "file": "office-testing-room-400.webp",
+     "url": "/img/w/office-testing-room-400.webp",
+     "bytes": 39216,
+     "sha256": "941cee2e71f16c3cc5016ea3754b81029a4b942c5fdde4a634db69445ffb0304"
+    },
+    {
+     "photo": "office-testing-room.jpg",
+     "width": 480,
+     "height": 720,
+     "quality": 90,
+     "mean": 0.9864,
+     "worst": 0.95,
+     "shift": [
+      0.06,
+      0.16,
+      -0.01
+     ],
+     "file": "office-testing-room-480.webp",
+     "url": "/img/w/office-testing-room-480.webp",
+     "bytes": 51304,
+     "sha256": "84a118cdf2a59b3d4e557a3ab56b7db805236f9a20fe0e8c2ad33a99c9a9c462"
+    },
+    {
+     "photo": "office-testing-room.jpg",
+     "width": 560,
+     "height": 840,
+     "quality": 90,
+     "mean": 0.9862,
+     "worst": 0.951,
+     "shift": [
+      0.06,
+      0.17,
+      -0.02
+     ],
+     "file": "office-testing-room-560.webp",
+     "url": "/img/w/office-testing-room-560.webp",
+     "bytes": 66076,
+     "sha256": "f74ca19b0a3083377420807f1c6ac68dcf96fcc4bc14ae310f568600b4fc8335"
+    },
+    {
+     "photo": "office-testing-room.jpg",
+     "width": 640,
+     "height": 960,
+     "quality": 90,
+     "mean": 0.9861,
+     "worst": 0.952,
+     "shift": [
+      0.04,
+      0.17,
+      -0.04
+     ],
+     "file": "office-testing-room-640.webp",
+     "url": "/img/w/office-testing-room-640.webp",
+     "bytes": 81392,
+     "sha256": "ebf727026277df776d5554b32b0aa81d0de7a759bcf57b8cecddde00dafd7c5b"
+    },
+    {
+     "photo": "office-testing-room.jpg",
+     "width": 720,
+     "height": 1080,
+     "quality": 90,
+     "mean": 0.9864,
+     "worst": 0.953,
+     "shift": [
+      0.04,
+      0.18,
+      -0.02
+     ],
+     "file": "office-testing-room-720.webp",
+     "url": "/img/w/office-testing-room-720.webp",
+     "bytes": 98138,
+     "sha256": "2de369847c330667823de5e85dc4c25128e499590a506c6cf771636b258f1276"
+    },
+    {
+     "photo": "office-testing-room.jpg",
+     "width": 800,
+     "height": 1200,
+     "quality": null,
+     "mean": 1,
+     "worst": 1,
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "file": null,
+     "url": "/img/office-testing-room.jpg",
+     "bytes": 130088,
+     "note": "original kept: a WebP at quality 90 would be 113536 bytes"
+    }
+   ]
+  },
+  {
+   "photo": "office-therapy-room.jpg",
+   "width": 1600,
+   "height": 1067,
+   "bytes": 238265,
+   "copies": [
+    {
+     "photo": "office-therapy-room.jpg",
+     "width": 240,
+     "height": 160,
+     "quality": 90,
+     "mean": 0.9892,
+     "worst": 0.955,
+     "shift": [
+      0.09,
+      0.16,
+      0.21
+     ],
+     "file": "office-therapy-room-240.webp",
+     "url": "/img/w/office-therapy-room-240.webp",
+     "bytes": 10182,
+     "sha256": "3d9752a158de8638a883755353be9eaf7e6b7e803b244f2b009a4b2e38e28eb1"
+    },
+    {
+     "photo": "office-therapy-room.jpg",
+     "width": 320,
+     "height": 213,
+     "quality": 90,
+     "mean": 0.9869,
+     "worst": 0.943,
+     "shift": [
+      0.06,
+      0.17,
+      0.14
+     ],
+     "file": "office-therapy-room-320.webp",
+     "url": "/img/w/office-therapy-room-320.webp",
+     "bytes": 16606,
+     "sha256": "19905988855d2ecde99864de426a46dd68487ea1c83148eb697972a316c74e6f"
+    },
+    {
+     "photo": "office-therapy-room.jpg",
+     "width": 400,
+     "height": 267,
+     "quality": 90,
+     "mean": 0.9874,
+     "worst": 0.954,
+     "shift": [
+      0.14,
+      0.16,
+      0.21
+     ],
+     "file": "office-therapy-room-400.webp",
+     "url": "/img/w/office-therapy-room-400.webp",
+     "bytes": 24316,
+     "sha256": "699eb17f4c3a49c19b512890db4b254d97da5cec68736235bab3d78fdadbc4e5"
+    },
+    {
+     "photo": "office-therapy-room.jpg",
+     "width": 480,
+     "height": 320,
+     "quality": 90,
+     "mean": 0.9868,
+     "worst": 0.952,
+     "shift": [
+      0.1,
+      0.18,
+      0.11
+     ],
+     "file": "office-therapy-room-480.webp",
+     "url": "/img/w/office-therapy-room-480.webp",
+     "bytes": 32294,
+     "sha256": "521255f27fcbdb456dda0134ee578d583c85930afc083a0005e1e97870e4192c"
+    },
+    {
+     "photo": "office-therapy-room.jpg",
+     "width": 560,
+     "height": 373,
+     "quality": 90,
+     "mean": 0.9855,
+     "worst": 0.94,
+     "shift": [
+      0.12,
+      0.17,
+      0.1
+     ],
+     "file": "office-therapy-room-560.webp",
+     "url": "/img/w/office-therapy-room-560.webp",
+     "bytes": 42438,
+     "sha256": "26ccebdcbeae1a2cefaa89197b5739d6f3ea3027b2603917992b0b39ce98b760"
+    },
+    {
+     "photo": "office-therapy-room.jpg",
+     "width": 720,
+     "height": 480,
+     "quality": 90,
+     "mean": 0.9859,
+     "worst": 0.948,
+     "shift": [
+      0.11,
+      0.17,
+      0.07
+     ],
+     "file": "office-therapy-room-720.webp",
+     "url": "/img/w/office-therapy-room-720.webp",
+     "bytes": 63460,
+     "sha256": "e803fb49e8a6a5a59a323dd6d7c9135871707eb06e5e2b93d94a6aeef45de790"
+    },
+    {
+     "photo": "office-therapy-room.jpg",
+     "width": 800,
+     "height": 534,
+     "quality": 90,
+     "mean": 0.9861,
+     "worst": 0.951,
+     "shift": [
+      0.13,
+      0.15,
+      0.07
+     ],
+     "file": "office-therapy-room-800.webp",
+     "url": "/img/w/office-therapy-room-800.webp",
+     "bytes": 76296,
+     "sha256": "c54e6b5021fb60fb81469e30b7d213f311d730097a80bd4f17d600482446952a"
+    },
+    {
+     "photo": "office-therapy-room.jpg",
+     "width": 900,
+     "height": 600,
+     "quality": 90,
+     "mean": 0.9857,
+     "worst": 0.947,
+     "shift": [
+      0.1,
+      0.16,
+      0.04
+     ],
+     "file": "office-therapy-room-900.webp",
+     "url": "/img/w/office-therapy-room-900.webp",
+     "bytes": 91476,
+     "sha256": "051306453e0f0d8087a3de9dec3f9072910b1147deb32819209d8c953b979813"
+    },
+    {
+     "photo": "office-therapy-room.jpg",
+     "width": 1100,
+     "height": 734,
+     "quality": 90,
+     "mean": 0.9858,
+     "worst": 0.951,
+     "shift": [
+      0.1,
+      0.17,
+      0.03
+     ],
+     "file": "office-therapy-room-1100.webp",
+     "url": "/img/w/office-therapy-room-1100.webp",
+     "bytes": 126228,
+     "sha256": "eda919bd0e5425659143544012cf3dee5d06dfca484ce939fc239bdd8e239cb2"
+    },
+    {
+     "photo": "office-therapy-room.jpg",
+     "width": 1200,
+     "height": 800,
+     "quality": 92,
+     "mean": 0.9881,
+     "worst": 0.966,
+     "shift": [
+      0.1,
+      0.15,
+      0.04
+     ],
+     "file": "office-therapy-room-1200.webp",
+     "url": "/img/w/office-therapy-room-1200.webp",
+     "bytes": 164194,
+     "sha256": "6a95c2dc128fd55de1b5a497a8ddcc3b35ebea04649b64a22a2ad5b9542fd5e3"
+    },
+    {
+     "photo": "office-therapy-room.jpg",
+     "width": 1350,
+     "height": 900,
+     "quality": 92,
+     "mean": 0.9883,
+     "worst": 0.967,
+     "shift": [
+      0.09,
+      0.16,
+      0.03
+     ],
+     "file": "office-therapy-room-1350.webp",
+     "url": "/img/w/office-therapy-room-1350.webp",
+     "bytes": 194846,
+     "sha256": "bc1ac465548cf61d7fdbc0d2de821877a82260d246f54a9a71ed164a65f3f752"
+    },
+    {
+     "photo": "office-therapy-room.jpg",
+     "width": 1600,
+     "height": 1067,
+     "quality": null,
+     "mean": 1,
+     "worst": 1,
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "file": null,
+     "url": "/img/office-therapy-room.jpg",
+     "bytes": 238265,
+     "note": "original kept: a WebP at quality 92 would be 249634 bytes"
+    }
+   ]
+  },
+  {
+   "photo": "tour-basket.jpg",
+   "width": 1500,
+   "height": 1000,
+   "bytes": 189065,
+   "copies": [
+    {
+     "photo": "tour-basket.jpg",
+     "width": 240,
+     "height": 160,
+     "quality": 90,
+     "mean": 0.9882,
+     "worst": 0.95,
+     "shift": [
+      0.05,
+      0.17,
+      0.24
+     ],
+     "file": "tour-basket-240.webp",
+     "url": "/img/w/tour-basket-240.webp",
+     "bytes": 9578,
+     "sha256": "13846dfc9323dcc49c3f153035be8f3616f29e9b254b089b0d9b34000a848d9f"
+    },
+    {
+     "photo": "tour-basket.jpg",
+     "width": 320,
+     "height": 213,
+     "quality": 90,
+     "mean": 0.9876,
+     "worst": 0.953,
+     "shift": [
+      0.04,
+      0.19,
+      0.14
+     ],
+     "file": "tour-basket-320.webp",
+     "url": "/img/w/tour-basket-320.webp",
+     "bytes": 16638,
+     "sha256": "28d7159d0dc2c89e367625b31430368023cf585a75f5205b23f7d547af8b615a"
+    },
+    {
+     "photo": "tour-basket.jpg",
+     "width": 400,
+     "height": 267,
+     "quality": 90,
+     "mean": 0.9868,
+     "worst": 0.947,
+     "shift": [
+      0.05,
+      0.19,
+      0.16
+     ],
+     "file": "tour-basket-400.webp",
+     "url": "/img/w/tour-basket-400.webp",
+     "bytes": 23844,
+     "sha256": "1c112c816964627a14e9290658973cbccd26e4616d0c7c3270dad768bca57296"
+    },
+    {
+     "photo": "tour-basket.jpg",
+     "width": 480,
+     "height": 320,
+     "quality": 90,
+     "mean": 0.9868,
+     "worst": 0.95,
+     "shift": [
+      0.03,
+      0.19,
+      0.11
+     ],
+     "file": "tour-basket-480.webp",
+     "url": "/img/w/tour-basket-480.webp",
+     "bytes": 31870,
+     "sha256": "83829504896a0b448706421b8b262e2789b4c802bf73d8e7eeb1a9d7372c4047"
+    },
+    {
+     "photo": "tour-basket.jpg",
+     "width": 640,
+     "height": 427,
+     "quality": 90,
+     "mean": 0.9868,
+     "worst": 0.94,
+     "shift": [
+      0.01,
+      0.18,
+      0.04
+     ],
+     "file": "tour-basket-640.webp",
+     "url": "/img/w/tour-basket-640.webp",
+     "bytes": 51798,
+     "sha256": "97a1e01a59abbfb7731b120c1a7cdfdfe8561cf64f6d377c6e5673391885161a"
+    },
+    {
+     "photo": "tour-basket.jpg",
+     "width": 720,
+     "height": 480,
+     "quality": 90,
+     "mean": 0.9874,
+     "worst": 0.954,
+     "shift": [
+      0.03,
+      0.2,
+      0.05
+     ],
+     "file": "tour-basket-720.webp",
+     "url": "/img/w/tour-basket-720.webp",
+     "bytes": 61596,
+     "sha256": "0806c2ba336afd2454f4ea5ffaec6a29081f17956e43a9597034c8734c863f37"
+    },
+    {
+     "photo": "tour-basket.jpg",
+     "width": 800,
+     "height": 533,
+     "quality": 90,
+     "mean": 0.9871,
+     "worst": 0.941,
+     "shift": [
+      0.01,
+      0.19,
+      0.02
+     ],
+     "file": "tour-basket-800.webp",
+     "url": "/img/w/tour-basket-800.webp",
+     "bytes": 72898,
+     "sha256": "8c101dab1a0f22abc4af0e0da344b11f860b08efe0169721b8af02f768ca9cd7"
+    },
+    {
+     "photo": "tour-basket.jpg",
+     "width": 900,
+     "height": 600,
+     "quality": 90,
+     "mean": 0.9877,
+     "worst": 0.949,
+     "shift": [
+      -0.01,
+      0.18,
+      0.02
+     ],
+     "file": "tour-basket-900.webp",
+     "url": "/img/w/tour-basket-900.webp",
+     "bytes": 87394,
+     "sha256": "4ee05e783168a508f742776098911b5396714934cde7ca15f724e4048422f603"
+    },
+    {
+     "photo": "tour-basket.jpg",
+     "width": 1000,
+     "height": 667,
+     "quality": 90,
+     "mean": 0.9881,
+     "worst": 0.952,
+     "shift": [
+      -0.01,
+      0.2,
+      -0.01
+     ],
+     "file": "tour-basket-1000.webp",
+     "url": "/img/w/tour-basket-1000.webp",
+     "bytes": 103218,
+     "sha256": "e2447be5e4d9bb513d13e0198c7317d9facff71a43904f239b224f2f2cee7ff1"
+    },
+    {
+     "photo": "tour-basket.jpg",
+     "width": 1200,
+     "height": 800,
+     "quality": 90,
+     "mean": 0.9887,
+     "worst": 0.957,
+     "shift": [
+      -0.02,
+      0.2,
+      -0.03
+     ],
+     "file": "tour-basket-1200.webp",
+     "url": "/img/w/tour-basket-1200.webp",
+     "bytes": 134160,
+     "sha256": "b02e37221408ab17be57ee3303a31079646379f6bd681a1b55db688a37706aab"
+    },
+    {
+     "photo": "tour-basket.jpg",
+     "width": 1350,
+     "height": 900,
+     "quality": 90,
+     "mean": 0.9891,
+     "worst": 0.962,
+     "shift": [
+      -0.03,
+      0.21,
+      -0.03
+     ],
+     "file": "tour-basket-1350.webp",
+     "url": "/img/w/tour-basket-1350.webp",
+     "bytes": 159050,
+     "sha256": "2ae8ea1c6a21d236d5961498e0980a01f1651ae2f525e061522914376f68963e"
+    },
+    {
+     "photo": "tour-basket.jpg",
+     "width": 1500,
+     "height": 1000,
+     "quality": null,
+     "mean": 1,
+     "worst": 1,
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "file": null,
+     "url": "/img/tour-basket.jpg",
+     "bytes": 189065,
+     "note": "original kept: a WebP at quality 90 would be 183568 bytes"
+    }
+   ]
+  },
+  {
+   "photo": "tour-moss.jpg",
+   "width": 1500,
+   "height": 1000,
+   "bytes": 132067,
+   "copies": [
+    {
+     "photo": "tour-moss.jpg",
+     "width": 240,
+     "height": 160,
+     "quality": 90,
+     "mean": 0.9926,
+     "worst": 0.973,
+     "shift": [
+      0.12,
+      0.26,
+      0.31
+     ],
+     "file": "tour-moss-240.webp",
+     "url": "/img/w/tour-moss-240.webp",
+     "bytes": 8870,
+     "sha256": "7c7b469d0509561dba13fda38fc0a8c3f83b2fd248c4a0e0fc4df03a18b7e26e"
+    },
+    {
+     "photo": "tour-moss.jpg",
+     "width": 320,
+     "height": 213,
+     "quality": 90,
+     "mean": 0.9923,
+     "worst": 0.972,
+     "shift": [
+      0.14,
+      0.27,
+      0.27
+     ],
+     "file": "tour-moss-320.webp",
+     "url": "/img/w/tour-moss-320.webp",
+     "bytes": 14228,
+     "sha256": "ce3f79d35541e2885e030288ec686cdf8a694805107c6fc6c7397d58f5bb8cf4"
+    },
+    {
+     "photo": "tour-moss.jpg",
+     "width": 400,
+     "height": 267,
+     "quality": 90,
+     "mean": 0.9921,
+     "worst": 0.971,
+     "shift": [
+      0.09,
+      0.26,
+      0.21
+     ],
+     "file": "tour-moss-400.webp",
+     "url": "/img/w/tour-moss-400.webp",
+     "bytes": 19996,
+     "sha256": "82180c005a3198ee8e84e836e5a429a84f3a7cf5edac1e4410f61373603fa971"
+    },
+    {
+     "photo": "tour-moss.jpg",
+     "width": 480,
+     "height": 320,
+     "quality": 90,
+     "mean": 0.9915,
+     "worst": 0.967,
+     "shift": [
+      0.09,
+      0.27,
+      0.17
+     ],
+     "file": "tour-moss-480.webp",
+     "url": "/img/w/tour-moss-480.webp",
+     "bytes": 25180,
+     "sha256": "47f7ffdfc017d1ee88268d346d0e4f83e98829fdd56da7a2be44e8ebcb816877"
+    },
+    {
+     "photo": "tour-moss.jpg",
+     "width": 560,
+     "height": 373,
+     "quality": 90,
+     "mean": 0.9918,
+     "worst": 0.967,
+     "shift": [
+      0.07,
+      0.28,
+      0.15
+     ],
+     "file": "tour-moss-560.webp",
+     "url": "/img/w/tour-moss-560.webp",
+     "bytes": 32030,
+     "sha256": "caa558ff8411d8419647566b691da3987b783679ecaf298c85734c67f1312f91"
+    },
+    {
+     "photo": "tour-moss.jpg",
+     "width": 720,
+     "height": 480,
+     "quality": 90,
+     "mean": 0.9914,
+     "worst": 0.963,
+     "shift": [
+      0.03,
+      0.27,
+      0.12
+     ],
+     "file": "tour-moss-720.webp",
+     "url": "/img/w/tour-moss-720.webp",
+     "bytes": 45320,
+     "sha256": "fac5c232553d19674e33288fee1cdc11ca5e3ec358174209bac7776fb0dc3395"
+    },
+    {
+     "photo": "tour-moss.jpg",
+     "width": 800,
+     "height": 533,
+     "quality": 90,
+     "mean": 0.9918,
+     "worst": 0.966,
+     "shift": [
+      0.07,
+      0.27,
+      0.15
+     ],
+     "file": "tour-moss-800.webp",
+     "url": "/img/w/tour-moss-800.webp",
+     "bytes": 54944,
+     "sha256": "767c721a2d12ad35395481ac913269e75d3257979c791b0bc23a8aacfc9680fc"
+    },
+    {
+     "photo": "tour-moss.jpg",
+     "width": 1000,
+     "height": 667,
+     "quality": 90,
+     "mean": 0.9915,
+     "worst": 0.961,
+     "shift": [
+      0.03,
+      0.26,
+      0.13
+     ],
+     "file": "tour-moss-1000.webp",
+     "url": "/img/w/tour-moss-1000.webp",
+     "bytes": 73736,
+     "sha256": "c0103f425b455891fd1d80f6acd034fe4b158af8cabb1ad59fee9bbc1ec39df7"
+    },
+    {
+     "photo": "tour-moss.jpg",
+     "width": 1200,
+     "height": 800,
+     "quality": 90,
+     "mean": 0.9915,
+     "worst": 0.962,
+     "shift": [
+      0.03,
+      0.27,
+      0.14
+     ],
+     "file": "tour-moss-1200.webp",
+     "url": "/img/w/tour-moss-1200.webp",
+     "bytes": 94978,
+     "sha256": "d91213dff5dc995c0aa97744cfa7cdae4202341207b9ffa19fa4bf36d293fcf3"
+    },
+    {
+     "photo": "tour-moss.jpg",
+     "width": 1500,
+     "height": 1000,
+     "quality": null,
+     "mean": 1,
+     "worst": 1,
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "file": null,
+     "url": "/img/tour-moss.jpg",
+     "bytes": 132067,
+     "note": "original kept: a WebP at quality 90 would be 128038 bytes"
+    }
+   ]
+  },
+  {
+   "photo": "tour-signs.jpg",
+   "width": 1500,
+   "height": 1000,
+   "bytes": 162531,
+   "copies": [
+    {
+     "photo": "tour-signs.jpg",
+     "width": 240,
+     "height": 160,
+     "quality": 90,
+     "mean": 0.9883,
+     "worst": 0.969,
+     "shift": [
+      0.06,
+      0.22,
+      -0.05
+     ],
+     "file": "tour-signs-240.webp",
+     "url": "/img/w/tour-signs-240.webp",
+     "bytes": 6240,
+     "sha256": "fb67f124c4d5d1ba29f51d824f6fea25f05457ef0d1dc85e25388462b6d830a5"
+    },
+    {
+     "photo": "tour-signs.jpg",
+     "width": 320,
+     "height": 213,
+     "quality": 90,
+     "mean": 0.9867,
+     "worst": 0.968,
+     "shift": [
+      0.03,
+      0.24,
+      -0.05
+     ],
+     "file": "tour-signs-320.webp",
+     "url": "/img/w/tour-signs-320.webp",
+     "bytes": 10234,
+     "sha256": "554597f37a5fd8180eecd3d721692f50c7c9d2acc908514db565b1cce6f862b0"
+    },
+    {
+     "photo": "tour-signs.jpg",
+     "width": 400,
+     "height": 267,
+     "quality": 92,
+     "mean": 0.9854,
+     "worst": 0.967,
+     "shift": [
+      0.02,
+      0.26,
+      -0.01
+     ],
+     "file": "tour-signs-400.webp",
+     "url": "/img/w/tour-signs-400.webp",
+     "bytes": 16762,
+     "sha256": "4ce11c1fd62edbe45b28f49f0374d53dccd6aef0330d3975a0a0d4be9746bc13"
+    },
+    {
+     "photo": "tour-signs.jpg",
+     "width": 480,
+     "height": 320,
+     "quality": 94,
+     "mean": 0.986,
+     "worst": 0.97,
+     "shift": [
+      0.02,
+      0.21,
+      0.02
+     ],
+     "file": "tour-signs-480.webp",
+     "url": "/img/w/tour-signs-480.webp",
+     "bytes": 28538,
+     "sha256": "364fc37f758eced0ce7e27e6c787ec321a81e851217ce11ea9561a9849f8e0a0"
+    },
+    {
+     "photo": "tour-signs.jpg",
+     "width": 560,
+     "height": 373,
+     "quality": 96,
+     "mean": 0.9864,
+     "worst": 0.971,
+     "shift": [
+      0.04,
+      0.19,
+      0.02
+     ],
+     "file": "tour-signs-560.webp",
+     "url": "/img/w/tour-signs-560.webp",
+     "bytes": 46430,
+     "sha256": "0a13d76cbb5f0d14322da40c1d371fa5bd3f9325c4b00faf0fc6ace2af639772"
+    },
+    {
+     "photo": "tour-signs.jpg",
+     "width": 640,
+     "height": 427,
+     "quality": 96,
+     "mean": 0.9861,
+     "worst": 0.971,
+     "shift": [
+      0.02,
+      0.2,
+      0.02
+     ],
+     "file": "tour-signs-640.webp",
+     "url": "/img/w/tour-signs-640.webp",
+     "bytes": 59968,
+     "sha256": "5c5e2639da9416896b9685e595f03becc2ce7c0b6983552fc3943f3f19dc4337"
+    },
+    {
+     "photo": "tour-signs.jpg",
+     "width": 720,
+     "height": 480,
+     "quality": 96,
+     "mean": 0.986,
+     "worst": 0.97,
+     "shift": [
+      0.02,
+      0.21,
+      0.02
+     ],
+     "file": "tour-signs-720.webp",
+     "url": "/img/w/tour-signs-720.webp",
+     "bytes": 74524,
+     "sha256": "880ad0ca48b353be1450f7bddfc5aa9a01011672ca912d0e3074ea145b9707e7"
+    },
+    {
+     "photo": "tour-signs.jpg",
+     "width": 800,
+     "height": 533,
+     "quality": 96,
+     "mean": 0.9862,
+     "worst": 0.971,
+     "shift": [
+      0.02,
+      0.2,
+      0.03
+     ],
+     "file": "tour-signs-800.webp",
+     "url": "/img/w/tour-signs-800.webp",
+     "bytes": 91712,
+     "sha256": "3317586d9a99b375e3261483bf927673ed6b44e896712dcd80d50333a7aeb8de"
+    },
+    {
+     "photo": "tour-signs.jpg",
+     "width": 900,
+     "height": 600,
+     "quality": 96,
+     "mean": 0.9865,
+     "worst": 0.971,
+     "shift": [
+      0.03,
+      0.19,
+      0.03
+     ],
+     "file": "tour-signs-900.webp",
+     "url": "/img/w/tour-signs-900.webp",
+     "bytes": 114140,
+     "sha256": "570221cc5f42bdc8b97b3fab0e28b4a35f61f58dca78ec6cada7c0b97129b11e"
+    },
+    {
+     "photo": "tour-signs.jpg",
+     "width": 1000,
+     "height": 667,
+     "quality": 96,
+     "mean": 0.9873,
+     "worst": 0.973,
+     "shift": [
+      0.02,
+      0.2,
+      0.03
+     ],
+     "file": "tour-signs-1000.webp",
+     "url": "/img/w/tour-signs-1000.webp",
+     "bytes": 137230,
+     "sha256": "80d205d78d610a78dbce3b7aa76b6168364a037a64802ed9bf219c11eb5e765c"
+    },
+    {
+     "photo": "tour-signs.jpg",
+     "width": 1500,
+     "height": 1000,
+     "quality": null,
+     "mean": 1,
+     "worst": 1,
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "file": null,
+     "url": "/img/tour-signs.jpg",
+     "bytes": 162531,
+     "note": "original kept: a WebP at quality 92 would be 176060 bytes"
+    }
+   ]
+  },
+  {
+   "photo": "tour-sofa.jpg",
+   "width": 1500,
+   "height": 1000,
+   "bytes": 208405,
+   "copies": [
+    {
+     "photo": "tour-sofa.jpg",
+     "width": 240,
+     "height": 160,
+     "quality": 90,
+     "mean": 0.9886,
+     "worst": 0.959,
+     "shift": [
+      0.04,
+      0.17,
+      0.23
+     ],
+     "file": "tour-sofa-240.webp",
+     "url": "/img/w/tour-sofa-240.webp",
+     "bytes": 11368,
+     "sha256": "c7f7678cca253a333fcb82bb55ebff434697f3f572dd02a94a0d8ccd1c4f55b0"
+    },
+    {
+     "photo": "tour-sofa.jpg",
+     "width": 320,
+     "height": 213,
+     "quality": 90,
+     "mean": 0.9868,
+     "worst": 0.954,
+     "shift": [
+      0.11,
+      0.22,
+      0.28
+     ],
+     "file": "tour-sofa-320.webp",
+     "url": "/img/w/tour-sofa-320.webp",
+     "bytes": 17848,
+     "sha256": "4b16fd6a1d88b1aded3a2433102642e823d3385987393f5d46fcde16d5e1d53f"
+    },
+    {
+     "photo": "tour-sofa.jpg",
+     "width": 400,
+     "height": 267,
+     "quality": 90,
+     "mean": 0.9861,
+     "worst": 0.951,
+     "shift": [
+      0.08,
+      0.22,
+      0.2
+     ],
+     "file": "tour-sofa-400.webp",
+     "url": "/img/w/tour-sofa-400.webp",
+     "bytes": 25630,
+     "sha256": "c2afa403b15048dfa1d3775d8170d1ea5c8bcb4a5973b5920001fbc7ab833a96"
+    },
+    {
+     "photo": "tour-sofa.jpg",
+     "width": 480,
+     "height": 320,
+     "quality": 90,
+     "mean": 0.9858,
+     "worst": 0.953,
+     "shift": [
+      0.1,
+      0.2,
+      0.18
+     ],
+     "file": "tour-sofa-480.webp",
+     "url": "/img/w/tour-sofa-480.webp",
+     "bytes": 34932,
+     "sha256": "7277496b11e68812193b354e70d7b316a31a9cf800b2595a360d257506ee52b8"
+    },
+    {
+     "photo": "tour-sofa.jpg",
+     "width": 560,
+     "height": 373,
+     "quality": 90,
+     "mean": 0.9853,
+     "worst": 0.952,
+     "shift": [
+      0.08,
+      0.22,
+      0.07
+     ],
+     "file": "tour-sofa-560.webp",
+     "url": "/img/w/tour-sofa-560.webp",
+     "bytes": 44980,
+     "sha256": "a341ccf2899968e576907c6bb901c7530efd8e310a7603d0d04b8c4d72b57a19"
+    },
+    {
+     "photo": "tour-sofa.jpg",
+     "width": 640,
+     "height": 427,
+     "quality": 90,
+     "mean": 0.9853,
+     "worst": 0.952,
+     "shift": [
+      0.06,
+      0.22,
+      0.05
+     ],
+     "file": "tour-sofa-640.webp",
+     "url": "/img/w/tour-sofa-640.webp",
+     "bytes": 56566,
+     "sha256": "50dff40fc87193975016a8a38bd4d7cf2fbc6ecb5d588dcca29075a8cc2cc1b9"
+    },
+    {
+     "photo": "tour-sofa.jpg",
+     "width": 720,
+     "height": 480,
+     "quality": 92,
+     "mean": 0.9883,
+     "worst": 0.966,
+     "shift": [
+      0.04,
+      0.2,
+      0.04
+     ],
+     "file": "tour-sofa-720.webp",
+     "url": "/img/w/tour-sofa-720.webp",
+     "bytes": 79520,
+     "sha256": "16ade3b31746c0a637103b66e8ce3ed85525bf3efd4fd48d3a5aff4a28645876"
+    },
+    {
+     "photo": "tour-sofa.jpg",
+     "width": 800,
+     "height": 533,
+     "quality": 92,
+     "mean": 0.9885,
+     "worst": 0.966,
+     "shift": [
+      0.02,
+      0.2,
+      0.02
+     ],
+     "file": "tour-sofa-800.webp",
+     "url": "/img/w/tour-sofa-800.webp",
+     "bytes": 95816,
+     "sha256": "51d0a03188eb3f5e8ae0c7de8cc24d058042d6a442cd4a4802880d39b8e72519"
+    },
+    {
+     "photo": "tour-sofa.jpg",
+     "width": 900,
+     "height": 600,
+     "quality": 92,
+     "mean": 0.9884,
+     "worst": 0.966,
+     "shift": [
+      0.04,
+      0.2,
+      0.04
+     ],
+     "file": "tour-sofa-900.webp",
+     "url": "/img/w/tour-sofa-900.webp",
+     "bytes": 116432,
+     "sha256": "f364126458ec5b1b7ab77f429375a44003f597a04df46010b4f9d0bd1cc38f5e"
+    },
+    {
+     "photo": "tour-sofa.jpg",
+     "width": 1100,
+     "height": 733,
+     "quality": 92,
+     "mean": 0.9886,
+     "worst": 0.967,
+     "shift": [
+      0.02,
+      0.2,
+      0
+     ],
+     "file": "tour-sofa-1100.webp",
+     "url": "/img/w/tour-sofa-1100.webp",
+     "bytes": 161774,
+     "sha256": "3fa2d62ab76f314ccacf0ec214d693b134a4eec3956be1c7691d7ea166ba3bae"
+    },
+    {
+     "photo": "tour-sofa.jpg",
+     "width": 1500,
+     "height": 1000,
+     "quality": null,
+     "mean": 1,
+     "worst": 1,
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "file": null,
+     "url": "/img/tour-sofa.jpg",
+     "bytes": 208405,
+     "note": "original kept: a WebP at quality 90 would be 229434 bytes"
+    }
+   ]
+  }
+ ]
+}
