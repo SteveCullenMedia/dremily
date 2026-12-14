@@ -11,6 +11,7 @@ Contents
 5. What was tested, and the results
 6. What was not tested
 7. Launch checklist
+8. Added since the first launch build (read this first for the current state)
 
 ## 1. What differs from 0.4.2, and why
 
@@ -137,6 +138,8 @@ Two hidden navigation items ("Videos", "Insights") and one hidden footer item ("
 
 ## 4. Linked pages that are not built
 
+**Out of date in part: see section 8.** The footer buttons and Home's two visible buttons listed here have since been given destinations or removed. The hidden ones remain.
+
 These are `<button data-soon>` elements, kept exactly as in 0.4.2. No page was written and no content invented for them.
 
 | File | Line | Button | Visible? |
@@ -210,3 +213,53 @@ Fonts, CSS and scripts are shared between pages and cached for a year, so a seco
 3. Build with `SITE_NOINDEX=false` for production only (README). Check that `robots.txt` then allows crawling and names the sitemap.
 4. In Cloudflare, leave these off for this site: Web Analytics (automatic script injection), Rocket Loader, Email Address Obfuscation and any "Zaraz"/tag features. They inject third-party or inline scripts, which this site does not allow (the Content Security Policy would block most of them and the console would show errors).
 5. Test in Safari and Firefox and on a real phone (section 6).
+
+## 8. Added since the first launch build (14 December 2026)
+
+Sections 1 to 7 describe the first launch build, which re-housed 0.4.2 as five pages. This section lists everything added or changed afterwards, at Steve's request. Each new part has its own notes file with its sources, its new wording for approval, its questions and its test results.
+
+**New pages**
+
+| Address | What it is | Notes |
+| --- | --- | --- |
+| `/services/` | All eight services in one place, with a chooser by audience. Built from wording already on Home, Fees, About and Media; no prices (it links to Fees). | `notes/services.md` |
+| `/contact/` | Three ways to reach Dr. Emily, a usable map drawn from OpenStreetMap data saved in this repository (nothing is loaded from a map company), buttons to open Google Maps or Apple Maps, office photos. | `notes/contact.md` |
+| `/privacy-practices/` | The practice's own Notice of Privacy Practices (in effect since 6/11/2025), word for word, with "Last updated: December 14, 2026". An earlier version adapted from a supplied template was replaced the same day. | `notes/legal-pages.md` |
+| `/privacy/` | Website Privacy: what the site does and does not do, and a summary of SimplePractice's client portal policy. Last updated December 14, 2026. | `notes/legal-pages.md` |
+| `/accessibility/` | Accessibility Statement. | `notes/legal-pages.md` |
+| `/stats/` | Private statistics page for Dr. Emily, behind a password set in Cloudflare (`STATS_PASSWORD`). Not linked, not in the sitemap, `noindex`. | `notes/analytics.md` |
+
+**Changes to the pages of the first build**
+
+- **"Now scheduling <month year>"** (contact bar on every page, Home's hero) is no longer fixed text. Before the 15th of a month it names next month; from the 15th it names the month after (Eastern time). It is worked out when the site is built (`src/data/scheduling.ts`) and again in the visitor's browser (`src/scripts/site.js`, section 0), so it stays right between builds. Tested across a year end.
+- **Footer links** that were placeholder buttons now go somewhere: Private Pay (`/#private-pay`), FAQ (`/fees/#fees-faq`; no separate FAQ page will be built), Contact, Notice of Privacy Practices, Website Privacy, Accessibility Statement.
+- **Home:** "See all services" now leads to `/services/`. "How it works, step by step", which stood under the four steps and led nowhere, was removed at Steve's instruction. No visible button now shows "Not part of this preview"; the remaining `data-soon` buttons are all inside hidden blocks (section 4's table: the Watch, Read, Listen and All insights buttons, and the Psychology Today footer item).
+- **Anonymous counting** (`src/scripts/measure.js`, loaded by the layout): page views, visits and presses of the main buttons, as daily totals. No cookies, no identifiers, no IP address or browser details stored; visitors sending Global Privacy Control or Do Not Track are not counted. One marker (`visit` = `1`) is kept in `sessionStorage` for the tab. Details and the deployment steps are in `notes/analytics.md`.
+- **Header and footer "Services"** still go to Home's services section (`/#services`), as in 0.4.2. Say if they should go to the new page instead.
+
+**Because of these changes, the comparisons with 0.4.2 in section 5 now differ** in the expected places: the footer (links instead of buttons), the contact bar and hero (the scheduling month is wrapped in its own element), Home's process section (one button fewer) and Home's services block (a link instead of a button). `tools/dom.mjs` and `tools/layout.mjs` will report those; nothing else should differ.
+
+**Decisions in section 2, as they stand now**
+
+1. "Not part of this preview": resolved for every visible button (above).
+2. Remembering "Motion effects: off": kept, and described on the Website Privacy page.
+3. Unconfirmed wording: still open, except the scheduling line, which is now automatic. The list in section 3 stands.
+4. Email domain: still `emily@dremilywh.com`; to be decided later.
+5. Home's weight: lighter copies of the photographs are being prepared (`notes/photos.md` when merged).
+
+**Tested after these changes** (Chromium only, as before)
+
+- Build: clean, 11 pages.
+- `npm run stats:test`: 96 checks passed, 0 failed (run twice, the second time with the Services page added).
+- Each new page at 1440 and 390 wide, reduced motion and motion on: one `<h1>`, no sideways scroll, 0 console errors, nothing requested from another site; screenshots read by eye.
+- Notice of Privacy Practices compared word by word with the practice's PDF (`tools/check-notice.py`): only the differences listed in `notes/legal-pages.md`.
+- The scheduling month for 7 dates in 2 browser time zones.
+
+Not tested, in addition to section 6: the map and the Services chooser on real phones; the statistics page and counting on a real Cloudflare deployment (they were run against a local copy of Cloudflare's runtime); print of the notice in its present form.
+
+**Added to the launch checklist (section 7)**
+
+6. Create the Cloudflare Pages project and the D1 database, run `migrations/0001_counts.sql`, put the database id in `wrangler.toml`, and set `STATS_PASSWORD` (steps in `notes/analytics.md`).
+7. Redirect the old site, `dremilywh.com`: its home page to the new site, and its `/sign-in` and `/request…` addresses to the client portal at `emily-wojniak-heselton.clientsecure.me`. Keep the domain's Google Workspace mail records untouched. In SimplePractice, turn off the custom domain so the portal answers at its own address.
+8. Have the Notice of Privacy Practices reviewed (`notes/legal-pages.md`, section 3).
+9. Dr. Emily to confirm the map pin and the items in the notes files.

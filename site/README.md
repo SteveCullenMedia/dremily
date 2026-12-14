@@ -41,6 +41,10 @@ or set `SITE_NOINDEX=false` on the production environment in Cloudflare Pages an
 | `/fees/` | `src/pages/fees.astro` | `#fees` |
 | `/about/` | `src/pages/about.astro` | `#about-me` |
 | `/media/` | `src/pages/media.astro` | `#media-contributions` |
+| `/services/` | `src/pages/services.astro` | new (notes/services.md) |
+| `/contact/` | `src/pages/contact.astro` | new (notes/contact.md) |
+| `/privacy-practices/`, `/privacy/`, `/accessibility/` | `src/pages/privacy-practices.astro`, `privacy.astro`, `accessibility.astro` | new (notes/legal-pages.md) |
+| `/stats/` and `/api/…` | `src/pages/stats.astro`, `functions/` | new, private (notes/analytics.md) |
 | `/404.html` | `src/pages/404.astro` | new |
 | `/robots.txt`, `/sitemap.xml` | `src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts` | new |
 
