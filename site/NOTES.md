@@ -245,7 +245,7 @@ Sections 1 to 7 describe the first launch build, which re-housed 0.4.2 as five p
 2. Remembering "Motion effects: off": kept, and described on the Website Privacy page.
 3. Unconfirmed wording: still open, except the scheduling line, which is now automatic. The list in section 3 stands.
 4. Email domain: still `emily@dremilywh.com`; to be decided later.
-5. Home's weight: lighter copies of the photographs are in place on Home and About (`notes/photos.md`). They save 44 to 66 percent of the photo weight on ordinary-density screens and almost nothing on high-density phones and laptops, where the originals are already about the size the screen shows. Still open: a fallback for old browsers that cannot show WebP, and the same treatment for the Contact and Services pages.
+5. Home's weight: lighter copies of the photographs are in place on Home, About, Contact and Services (`notes/photos.md`). They are JPEG files, so no browser can be handed a format it cannot show. On ordinary-density screens they save 41 to 81 percent of a page's photo weight; on high-density phones and laptops the saving is small (0 to 10 percent, 31 to 35 percent on Contact at 2x), because the originals are already about the size those screens show and going smaller would soften them. `tools/behaviour.mjs` was updated for the Services page.
 
 **Tested after these changes** (Chromium only, as before)
 

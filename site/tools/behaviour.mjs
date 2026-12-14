@@ -77,15 +77,13 @@ for (const [w, h] of SIZES) for (const mode of MODES) {
     check((await page.evaluate(() => document.documentElement.classList.contains('menu-open'))) === false, `${pg.name}: menu closed after Get started`);
     check((await state(page)).intro === false, `${pg.name}: no opening sequence after an inside link`);
 
-    // Services (a section of Home) from this page
+    // Services: in 0.4.2 a section of Home; since 14 December 2026 its own page (NOTES.md, section 8)
     await page.goto(NEW + pg.path); await settle(page, mode);
     if (mode === 'off' && (await state(page)).pressed !== 'false') check(false, `${pg.name}: motion stays off after loading another page`);
-    await clickNav(page, w, '.nav__list a[href="/#services"]'); await settle(page, mode);
-    p = await place(page, 'services');
-    const q2 = await open(browser, 'old', pg, w, h, mode);
-    await clickNav(q2.page, w, '.nav__list a[href="#services"]'); await q2.page.waitForTimeout(mode === 'on' ? 2600 : 900);
-    const p2 = await place(q2.page, 'services'); await q2.ctx.close();
-    check(p && p.path === '/' && p.hash === '#services' && Math.abs(p.top - p2.top) <= 2, `${pg.name}: Services lands where 0.4.2 does`, `0.4.2 ${p2.top}px from the top, now ${p && p.top}px at ${p && p.path + p.hash}`);
+    await clickNav(page, w, '.nav__list a[href="/services/"]'); await settle(page, mode);
+    s = await state(page);
+    check(s.path === '/services/' && s.y === 0 && !s.hash, `${pg.name}: nav to Services opens the top of /services/`, JSON.stringify(s));
+    check(s.cls === (mode === 'on' ? 'fx fx-ready' : ''), `${pg.name} -> services: motion ${mode} holds`, s.cls + ' pressed=' + s.pressed);
 
     // Fees, About, Media: top of that page; and the page's own nav item goes to the top of the page without reloading
     for (const t of PAGES.slice(1)) {
