@@ -5,14 +5,21 @@
 //   node tools/make-images.mjs --srcset   only print the srcset value for each photo
 //
 // The originals in public/img/ are never written to. Each one is resized (Lanczos, no sharpening,
-// no cropping, no colour change) to a ladder of widths and saved as WebP in public/img/w/ under
-// the name <photo>-<width>.webp. The pages list the copies in `srcset`; `src` stays the original.
+// no cropping, no colour change) to a ladder of widths and saved as a JPEG in public/img/w/ under
+// the name <photo>-<width>.jpg. The pages list the copies in `srcset`; `src` stays the original.
+//
+// Why JPEG and not WebP: an <img srcset> has no fallback for a browser that cannot decode a
+// format (`src` is only used by browsers without srcset at all), and the pages keep a bare <img>.
+// Every browser reads JPEG, so no browser can be handed a file it cannot show. The first round
+// used WebP; at the same fidelity these JPEGs are about a fifth heavier (notes/photos.md).
 //
 // Quality is set by result, not by a fixed number: every copy is decoded again and compared with
-// the same resize kept lossless (structural similarity on 8x8 windows). Encoding starts at WebP
-// quality 90 and goes up until the mean is at least MEAN and the worst 1% of windows at least
-// WORST. At the original's own width a WebP is kept only if it is at least a fifth smaller than
-// the original file; otherwise the original itself is the largest entry of the srcset, untouched.
+// the same resize kept lossless (structural similarity on 8x8 windows). Two encoders are tried
+// (mozjpeg's and the standard one, both 4:2:0 like the originals), from quality 86 upwards one
+// step at a time, and the lightest file whose mean is at least MEAN and whose worst 1% of windows
+// is at least WORST is kept. At the original's own width a re-encoded copy is kept only if it is
+// at least a fifth smaller than the original file; otherwise the original itself is the largest
+// entry of the srcset, untouched.
 // A copy that is not at least 15% lighter than the next larger one is not made (some of these
 // photos are grainy, and a faithful copy at 960 wide can weigh as much as the 1200 original).
 //
@@ -34,7 +41,8 @@ const OUT = path.join(SRC, 'w');
 const MANIFEST = path.join(here, 'images-manifest.json');
 
 export const LADDER = [240, 320, 400, 480, 560, 640, 720, 800, 900, 1000, 1100, 1200, 1350];   // plus each photo's own width
-const QUALITIES = [90, 92, 94, 96];
+const QUALITIES = [86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97];
+const ENCODERS = { mozjpeg: { mozjpeg: true }, standard: { mozjpeg: false, progressive: true, optimiseCoding: true } };
 const MEAN = 0.985, WORST = 0.93;
 const KEEP_FULL_WIDTH_IF = 0.8;   // of the original's bytes
 const WORTH_IT = 0.85;            // of the next larger copy's bytes
@@ -72,17 +80,18 @@ async function copiesOf(file) {
     // decode -> (resize) -> sRGB pixels. toColourspace is a no-op for the untagged sRGB originals.
     const pixels = () => { let p = sharp(original).toColourspace('srgb'); if (!full) p = p.resize({ width: w, kernel: 'lanczos3' }); return p; };
     const ref = await pixels().removeAlpha().raw().toBuffer({ resolveWithObject: true });
-    let pick = null;
-    for (const quality of QUALITIES) {
-      const buf = await pixels().webp({ quality, effort: 6, smartSubsample: true }).toBuffer();
+    let pick = null, last = null;
+    for (const [encoder, options] of Object.entries(ENCODERS)) for (const quality of QUALITIES) {
+      const buf = await pixels().jpeg({ quality, chromaSubsampling: '4:2:0', ...options }).toBuffer();
       const back = await sharp(buf).removeAlpha().raw().toBuffer();
       const s = similarity(ref.data, back, ref.info.width, ref.info.height);
-      pick = { buf, quality, ...s };
-      if (s.mean >= MEAN && s.worst >= WORST) break;
+      last = { buf, quality, encoder, ...s };
+      if (s.mean >= MEAN && s.worst >= WORST) { if (!pick || buf.length < pick.buf.length) pick = last; break; }
     }
-    const row = { photo: file, width: w, height: ref.info.height, quality: pick.quality, mean: +pick.mean.toFixed(4), worst: +pick.worst.toFixed(3), shift: pick.shift.map((v) => +v.toFixed(2)) };
-    if (full && pick.buf.length > original.length * KEEP_FULL_WIDTH_IF) out.push({ ...row, file: null, url: '/img/' + file, bytes: original.length, quality: null, mean: 1, worst: 1, shift: [0, 0, 0], note: `original kept: a WebP at quality ${pick.quality} would be ${pick.buf.length} bytes` });
-    else out.push({ ...row, file: `${name}-${w}.webp`, url: `/img/w/${name}-${w}.webp`, bytes: pick.buf.length, sha256: crypto.createHash('sha256').update(pick.buf).digest('hex'), buf: pick.buf });
+    pick ??= last;   // neither encoder reached the target by the top quality: keep the top one
+    const row = { photo: file, width: w, height: ref.info.height, quality: pick.quality, encoder: pick.encoder, mean: +pick.mean.toFixed(4), worst: +pick.worst.toFixed(3), shift: pick.shift.map((v) => +v.toFixed(2)) };
+    if (full && pick.buf.length > original.length * KEEP_FULL_WIDTH_IF) out.push({ ...row, file: null, url: '/img/' + file, bytes: original.length, quality: null, encoder: null, mean: 1, worst: 1, shift: [0, 0, 0], note: `original kept: a copy at quality ${pick.quality} would be ${pick.buf.length} bytes` });
+    else out.push({ ...row, file: `${name}-${w}.jpg`, url: `/img/w/${name}-${w}.jpg`, bytes: pick.buf.length, sha256: crypto.createHash('sha256').update(pick.buf).digest('hex'), buf: pick.buf });
   }
   // a smaller copy has to earn its place: it is dropped unless it is clearly lighter than the next one up
   const kept = [];
@@ -102,7 +111,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const f of photos()) { entries.push(await copiesOf(f)); process.stderr.write('.'); }
   process.stderr.write('\n');
   const strip = (e) => ({ ...e, copies: e.copies.map(({ buf, ...c }) => c) });
-  const manifest = { made_with: { sharp: sharp.versions.sharp, libvips: sharp.versions.vips, libwebp: sharp.versions.webp }, ladder: LADDER, photos: entries.map(strip) };
+  const manifest = { made_with: { sharp: sharp.versions.sharp, libvips: sharp.versions.vips, mozjpeg: sharp.versions.mozjpeg }, ladder: LADDER, photos: entries.map(strip) };
 
   if (mode === '--check') {
     const have = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
@@ -128,7 +137,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1) + '\n');
   for (const e of manifest.photos) {
     console.log(`${e.photo}  ${e.width}x${e.height}  ${e.bytes} bytes`);
-    for (const c of e.copies) console.log(`   ${String(c.width).padStart(5)}w ${String(c.bytes).padStart(7)} bytes  ` + (c.file ? `q${c.quality}  similarity ${c.mean.toFixed(4)} (worst 1%: ${c.worst.toFixed(3)})  colour shift ${c.shift.join(' ')}` : c.note));
+    for (const c of e.copies) console.log(`   ${String(c.width).padStart(5)}w ${String(c.bytes).padStart(7)} bytes  ` + (c.file ? `q${c.quality} ${c.encoder}  similarity ${c.mean.toFixed(4)} (worst 1%: ${c.worst.toFixed(3)})  colour shift ${c.shift.join(' ')}` : c.note));
     console.log(`   srcset="${srcsetOf(e)}"\n`);
   }
 }

@@ -7,19 +7,20 @@
 // softer (notes/photos.md). So `sizes` must never be smaller than 1.3 x drawn; how far it
 // overshoots is printed so it can be kept tight. Run it after changing layout CSS or `sizes`.
 //
-//   npm run build && node tools/images-sweep.mjs [--json]
-import { chromium, startServers, open, PAGES } from './lib.mjs';
+//   npm run build && node tools/images-sweep.mjs [--json] [--page=contact]
+import { chromium, start, openPage, PHOTO_PAGES } from './images-lib.mjs';
 
 const WIDTHS = [320, 360, 375, 390, 414, 430, 480, 540, 600, 639, 640, 680, 703, 704, 720, 767, 768, 800, 820, 900, 959, 960, 1024, 1100, 1180, 1280, 1366, 1440, 1536, 1600, 1728, 1920, 2200, 2560];
 const heights = (w) => (w < 600 ? [568, 667, 780, 844, 932] : [600, 720, 800, 900, 1080, 1200, 1440]);
 const json = process.argv.includes('--json');
 export const HEADROOM = 1.3;
-const stop = await startServers();
+const only = (process.argv.find((a) => a.startsWith('--page=')) || '').split('=')[1];
+const { base, stop } = await start(4600 + Math.floor(Math.random() * 60));
 const browser = await chromium.launch();
 const rows = [];
-for (const pg of PAGES) for (const mode of ['on', 'off']) {
-  const { page, ctx } = await open(browser, 'new', pg, 1440, 900, mode);
-  if (!(await page.evaluate(() => [...document.images].some((i) => /\.jpg$/.test(i.getAttribute('src')))))) { await ctx.close(); continue; }
+for (const pg of PHOTO_PAGES) for (const mode of ['on', 'off']) {
+  if (only && only !== pg.name) continue;
+  const { page, ctx } = await openPage(browser, base, pg, { w: 1440, h: 900, mode });
   for (const w of WIDTHS) for (const h of heights(w)) {
     await page.setViewportSize({ width: w, height: h });
     await page.waitForTimeout(120);

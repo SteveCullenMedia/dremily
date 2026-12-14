@@ -4,16 +4,14 @@
 // in tools/make-images.mjs and the `sizes` attributes in the pages were written from this table.
 //
 //   npm run build && node tools/images-measure.mjs [--json]
-import { chromium, startServers, open, readThrough, PAGES } from './lib.mjs';
+import { chromium, start, openPage, PHOTO_PAGES, SCREENS } from './images-lib.mjs';
 
-export const SCREENS = [[390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]];
 const json = process.argv.includes('--json');
-const stop = await startServers();
+const { base, stop } = await start(4670 + Math.floor(Math.random() * 30));
 const browser = await chromium.launch();
 const rows = [];
-for (const pg of PAGES) for (const [w, h] of SCREENS) for (const mode of ['on', 'off']) {
-  const { page, ctx } = await open(browser, 'new', pg, w, h, mode);
-  await readThrough(page, h, 0);
+for (const pg of PHOTO_PAGES) for (const [w, h] of SCREENS) for (const mode of ['on', 'off']) {
+  const { page, ctx } = await openPage(browser, base, pg, { w, h, mode });
   const found = await page.evaluate(() => [...document.querySelectorAll('img')].filter((i) => /\.jpg$/.test(i.getAttribute('src'))).map((i) => {
     const nw = +i.getAttribute('width'), nh = +i.getAttribute('height');
     const bw = i.offsetWidth, bh = i.offsetHeight;                 // layout box, unaffected by transforms

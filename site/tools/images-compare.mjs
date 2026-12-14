@@ -26,7 +26,7 @@ const info = (page) => page.evaluate((sel) => [...document.querySelectorAll(sel)
   const r = i.getBoundingClientRect(), p = i.parentElement.getBoundingClientRect(), track = i.closest('.tour__track');
   const x0 = Math.ceil(Math.max(r.left, p.left, 0)), y0 = Math.ceil(Math.max(r.top, p.top, 0)), x1 = Math.floor(Math.min(r.right, p.right, innerWidth)), y1 = Math.floor(Math.min(r.bottom, p.bottom, innerHeight));
   const nw = +i.getAttribute('width'), nh = +i.getAttribute('height');
-  return { n, file: i.getAttribute('src').split('/').pop(), inTour: !!i.closest('.tour'), loaded: i.complete && i.naturalWidth > 0, current: i.currentSrc.split('/').pop(), drawn: nw * Math.max(i.offsetWidth / nw, i.offsetHeight / nh),
+  return { n, file: i.getAttribute('src').split('/').pop(), inTour: !!i.closest('.tour'), loaded: i.complete && i.naturalWidth > 0, current: i.currentSrc.split('/img/')[1], drawn: nw * Math.max(i.offsetWidth / nw, i.offsetHeight / nh),
     rect: [r.left, r.top, r.width, r.height], y: scrollY, left: track ? track.scrollLeft : 0,
     clip: { x: x0, y: y0, width: x1 - x0, height: y1 - y0 }, seen: Math.max(0, x1 - x0) * Math.max(0, y1 - y0) / Math.max(1, Math.min(r.width, p.width) * Math.min(r.height, p.height)) };
 }), isPhoto);
@@ -103,6 +103,6 @@ await pool(jobs, 3, async ({ pg, cfg }) => {
 await browser.close(); stop();
 rows.sort((p, q) => p.name.localeCompare(q.name));
 fs.writeFileSync(path.join(out, control ? 'control.json' : 'compare.json'), JSON.stringify(rows, null, 1));
-for (const r of rows) console.log([r.page.padEnd(5), (r.w + 'x' + r.h).padEnd(9), r.dpr + 'x', r.mode.padEnd(3), r.file.padEnd(26), ('needs ' + r.needs + 'px').padEnd(13), ('got ' + r.used).padEnd(36), 'similarity ' + r.mean.toFixed(4), 'worst 1% ' + r.worst.toFixed(3), 'colour ' + r.shift.join(' '), r.offset && (r.offset[0] || r.offset[1]) ? 'drawn ' + r.offset.join(', ') + ' px apart' : '', r.off >= 0.01 ? 'NOT ALIGNED: ' + r.off + 'px' : ''].join('  '));
+for (const r of rows) console.log([r.page.padEnd(5), (r.w + 'x' + r.h).padEnd(9), r.dpr + 'x', r.mode.padEnd(3), r.file.padEnd(26), ('needs ' + r.needs + 'px').padEnd(13), ('got ' + r.used).padEnd(38), 'similarity ' + r.mean.toFixed(4), 'worst 1% ' + r.worst.toFixed(3), 'colour ' + r.shift.join(' '), r.offset && (r.offset[0] || r.offset[1]) ? 'drawn ' + r.offset.join(', ') + ' px apart' : '', r.off >= 0.01 ? 'NOT ALIGNED: ' + r.off + 'px' : ''].join('  '));
 const worst = rows.reduce((m, r) => Math.min(m, r.mean), 1);
 console.log(`\n${rows.length} comparisons; lowest similarity ${worst.toFixed(4)}; largest colour difference ${Math.max(...rows.flatMap((r) => r.shift.map(Math.abs))).toFixed(2)} of 255`);

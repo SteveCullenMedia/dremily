@@ -11,7 +11,7 @@ export const { chromium } = require('playwright');
 export const sharp = require('sharp');
 const here = path.dirname(fileURLToPath(import.meta.url));
 
-export const PHOTO_PAGES = [{ name: 'home', path: '/' }, { name: 'about', path: '/about/' }];
+export const PHOTO_PAGES = [{ name: 'home', path: '/' }, { name: 'about', path: '/about/' }, { name: 'contact', path: '/contact/' }, { name: 'services', path: '/services/' }];
 export const SCREENS = [[390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]];
 export const isPhoto = 'img[src$=".jpg"]';
 
@@ -52,10 +52,12 @@ export { similarity } from './make-images.mjs';
 export const raw = async (png) => { const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true }); return { data, w: info.width, h: info.height }; };
 
 /**
- * Two pictures of the same photo, lined up to an eighth of a device pixel. Chromium can draw the
- * original JPEG a fraction of a pixel away from where it draws a copy of another size (it decodes
- * large JPEGs at a reduced size first); the files themselves are not offset. Where an offset is
- * found, each picture is moved half of it towards the other before they are compared.
+ * Two pictures of the same photo, lined up to an eighth of a device pixel (searching up to one
+ * pixel each way). Chromium can draw a JPEG a fraction of a pixel away from where it draws the
+ * same picture from a file of another size: it decodes a JPEG at a reduced size (in eighths)
+ * when it will be drawn small, and rounds that size to whole pixels. The files themselves are not
+ * offset. Where an offset is found, each picture is moved half of it towards the other before
+ * they are compared.
  */
 export async function register(pngA, pngB) {
   const A = await raw(pngA), B = await raw(pngB);
@@ -63,7 +65,7 @@ export async function register(pngA, pngB) {
   const { w, h } = A;
   const moved = async (png, dx, dy) => (dx || dy ? (await sharp(png).removeAlpha().affine([1, 0, 0, 1], { idx: dx, idy: dy, interpolator: 'bicubic', background: '#808080' }).extract({ left: 0, top: 0, width: w, height: h }).raw().toBuffer()) : (await raw(png)).data);
   const cost = async (dx, dy) => { const b = await moved(pngB, dx, dy); let e = 0; for (let y = 4; y < h - 4; y += 2) for (let x = 4; x < w - 4; x += 2) { const j = (y * w + x) * 3, d = A.data[j + 1] - b[j + 1]; e += d * d; } return e; };
-  const steps = [-0.5, -0.375, -0.25, -0.125, 0, 0.125, 0.25, 0.375, 0.5];
+  const steps = []; for (let v = -1; v <= 1; v += 0.125) steps.push(v);
   let dx = 0, dy = 0, best = await cost(0, 0);
   for (const v of steps) { if (!v) continue; const c = await cost(v, 0); if (c < best * 0.97) { best = c; dx = v; } }
   for (const v of steps) { if (!v) continue; const c = await cost(dx, v); if (c < best * 0.97) { best = c; dy = v; } }
