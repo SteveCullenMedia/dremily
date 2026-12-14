@@ -62,6 +62,7 @@ a:hover > .ct-down { transform: rotate(90deg) translateX(5px); }
 .ct-way .gs__d { max-width: 24rem; }
 .ct-way .gs__n { font-size: clamp(4.5rem, 7vw, 7.25rem); }
 .ct-way .cta { width: 100%; }
+.ct-way .cta__main { white-space: normal; }   /* a long label wraps inside its button on a narrow phone, never past its edge */
 .ct-way__tel { margin-top: 1.75rem !important; }
 .ct-tel { display: inline-block; padding-block: .3rem; font-family: var(--font-display); font-weight: var(--display-weight); font-variant-numeric: lining-nums; font-size: clamp(1.9rem, 2.7vw, 2.6rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--head); text-decoration: none; white-space: nowrap; background: linear-gradient(var(--green-700), var(--green-700)) 0 100% / 100% 3px no-repeat; }
 .ct-tel:hover { background-image: linear-gradient(var(--green-900), var(--green-900)); }

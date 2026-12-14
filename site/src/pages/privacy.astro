@@ -11,7 +11,7 @@ import docJs from '../scripts/doc.js?url';
 
 /* The date this page was last changed, as it should read, for example 'January 4, 2027'. While it
    is null the line is not shown. To be set at launch: see notes/legal-pages.md. */
-const lastUpdated: string | null = null;
+const lastUpdated: string | null = 'December 14, 2026';
 
 const title = 'Website Privacy | Dr. Emily';
 const description = 'How this website handles information: no forms, no accounts, no cookies and no advertising trackers. Anything personal goes through the secure client portal, which is run by SimplePractice.';
@@ -40,7 +40,7 @@ const toc = [
       <p><a class="tlink doc-back" href="/"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg> Back to the home page</a></p>
       <p class="label">Dr. Emily Wojniak-Heselton, LLC</p>
       <h1 class="h-xl" id="wp-title">Website <em>Privacy</em></h1>
-      <p class="lede">This website does not collect private information. Anything personal goes through the secure client portal, which is run by SimplePractice.</p>
+      <p class="lede">This website does not ask you for personal information. Anything personal goes through the secure client portal, which is run by SimplePractice.</p>
       {lastUpdated && <p class="doc-open__date">Last updated: {lastUpdated}</p>}
     </div>
   </section>
@@ -77,7 +77,7 @@ const toc = [
         <ul>
           <li>which page;</li>
           <li>the day;</li>
-          <li>the domain of the site that referred you, if there was one;</li>
+          <li>for the first page of a visit only, the domain of the site that referred you, if there was one;</li>
           <li>the approximate place: country, state and city. The host works this out from your network address, and the address itself is not stored; and</li>
           <li>the type of device: phone, tablet or computer.</li>
         </ul>
