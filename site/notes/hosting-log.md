@@ -272,3 +272,21 @@ Only `site/src/scripts/fx.js` and `site/src/styles/fx.css` differ from the previ
 Rollback: `f9adbd27` (commit `06229ec`); redeploy the build of that commit if needed.
 
 Verified live: home 200; `robots.txt` "Allow: /" with the sitemap line; no robots meta on Home (the 404 page and the private `/stats/` page keep theirs, as designed); `/stats/` and `/api/stats` 401 without credentials; a made-up path 404 with noindex; empty `POST /api/m` 204; `www.dremilywh.com/` ends at `https://www.dremilypsych.com/` (200); the live `_astro/fx.CReiFMi0.css` is byte-identical to the build (24302 bytes) and contains `fx-breeze`. Cloudflare reports `a67c646c` as the current production deployment.
+
+### 14 December 2026, 8:40 pm Eastern (15 December, 01:40 UTC): third redirect rule on `dremilywh.com`
+
+Approved by Steve through the coordinator. The seven pages that exist on the new site were falling into the catch-all and landing on `clientsecure.me`, where they 404.
+
+Redirect ruleset of the zone (phase `http_request_dynamic_redirect`), read in full before and after. The first and last rules are unchanged, character for character; DNS records, proxying and mail were not touched.
+
+| # | Rule | Before | After |
+|---|---|---|---|
+| 1 | Old home page to new site | `/`, `/home`, `/home/` on both hosts to `https://www.dremilypsych.com/`, 302, query kept | unchanged |
+| 2 | Seven new-site pages to new site | did not exist | **new.** Hosts `dremilywh.com` and `www.dremilywh.com`; paths `/about`, `/services`, `/fees`, `/contact`, `/media`, `/privacy-practices`, `/accessibility`, each with and without a trailing slash; to `https://www.dremilypsych.com` + the path + `/` (target `concat("https://www.dremilypsych.com", wildcard_replace(http.request.uri.path, "*/", "${1}"), "/")`, so exactly one trailing slash), 302, query kept |
+| 3 | Everything else to the client portal | both hosts, any path, to `https://emily-wojniak-heselton.clientsecure.me` + path, 302, query kept (was rule 2) | unchanged, now third |
+
+Saved at about 01:37 UTC; the rule took effect within seconds. The ruleset went from version 1 to version 2.
+
+Verified with curl from this session: all 56 combinations (2 hosts x http and https x 7 paths x with and without trailing slash, with `?x=1`) answer 302 straight to `https://www.dremilypsych.com/<path>/?x=1` and end on 200 after one hop, no loop; the full set run twice, clean (one single request on the first pass reached the catch-all, repeated eight-for-eight clean immediately after, put down to a moment of propagation). Unchanged as before: `/` and `/home` to the new home page; `/sign-in`, `/request/service?x=1`, `/privacy`, a made-up path, `/about/team` and `/privacy-practices-x` to `clientsecure.me` with the same path. MX and all four TXT records unchanged on both public resolvers; A and CNAME still Proxied; no DS record.
+
+Rollback: delete rule 2 (put the two-rule body of 14 December, 3:18 pm, back with `PUT`).
