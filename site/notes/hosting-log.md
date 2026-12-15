@@ -314,3 +314,17 @@ This session's token cannot reach Web Analytics (account and zone calls returned
 Verified: the beacon error was still present for a few minutes after the change, then stopped. Two checks in headless Chromium afterwards showed no console errors on the home page, and home returned 200.
 
 Rollback: Speed, Real user monitoring, Enable Globally (not recommended; it brings the console error back).
+
+### 15 December 2026: hero headline fix deployed
+
+Approved by Steve (through the coordinator, then directly in the operations session). One-line CSS change in `site/src/styles/fx.css`: the hero headline's word mask is wider, so the italic "f" in "forward" is not clipped on iPad and Safari.
+
+| What | Old | New | When |
+|---|---|---|---|
+| Pages production deployment, project `dremilypsych`, branch `main` | `7c88ba01` (commit `d10aabf`) | `06069bdf-a5f4-4fe2-967f-1b7e6bc43b82` (commit `fa37be0`) | December 15, 2026 |
+
+Rollback: `7c88ba01` (commit `d10aabf`).
+
+Verified live: home 200; `robots.txt` "Allow: /"; `/stats/` 401; empty `POST /api/m` 204; a made-up path 404; the live `fx.DUTbP2_1.css` contains `inset(-.4em -.3em -.3em -.3em)`; the Christmas theme shows (`data-season="christmas"`) with no console errors at 1440 and 1024 wide; the hero looks right at both widths. The fix itself was only checked in Chromium; it was reported on iPad and Safari, which this session cannot test, so Steve should look on the iPad.
+
+Status of the Cloudflare Web Analytics beacon, for anyone who asks: it is off and finished. See the entry "Cloudflare Web Analytics beacon turned off" above. Nothing more is needed.
