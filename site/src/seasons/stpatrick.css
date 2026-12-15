@@ -73,7 +73,7 @@
 .header.is-compact .stseason__drift { opacity: 0; }   /* once the reader is scrolling, the drifting stops; the plait and its clovers stay */
 
 /* a small courtesy: the line that grows under a menu item on hover is gold for the week */
-[data-season="stpatrick"] .nav__list :is(a, button), [data-season="stpatrick"] .nav__portal { background-image: linear-gradient(var(--st-gold), var(--st-gold)); }
+@media (min-width: 68.75rem) { [data-season="stpatrick"] .nav__list :is(a, button), [data-season="stpatrick"] .nav__portal { background-image: linear-gradient(var(--st-gold), var(--st-gold)); } }   /* the desktop menu only: the folded menu has no such line */
 
 /* motion, only under .fx */
 .fx[data-season="stpatrick"] .stseason__leaf { animation: st-fall var(--t) linear var(--d) infinite, st-rock var(--r) ease-in-out var(--d) infinite alternate; }

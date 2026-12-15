@@ -60,7 +60,10 @@
 @keyframes sk-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sk-grow { from { scale: calc(var(--sk-k) * .2); opacity: 0; } to { scale: var(--sk-k); opacity: 1; } }
 @keyframes sk-sway { from { rotate: -2.5deg; } to { rotate: 2.5deg; } }
-@keyframes sk-fall { 0% { translate: 0 0; opacity: 0; } 12%, 58% { opacity: var(--o); } 100% { translate: var(--dx) calc(var(--sk-fall) * var(--f)); opacity: 0; } }
+@keyframes sk-fall { 0% { translate: 0 0; opacity: 0; } 12%, 58% { opacity: var(--o); } 100% { translate: var(--dx) min(calc(var(--sk-fall) * var(--f)), var(--stop, 100vh)); opacity: 0; } }
+/* added for the site, for contrast: a pencil or book at full strength behind "Client Portal" (set in a softer green than the menu) would take it to 3.7:1.
+   The few that can pass behind it on desktop widths (marked --clear-d) stop just above the lettering, which they reach already faded out. The rest fall as designed */
+@media (min-width: 68.75rem) { :root .school__drop--clear-d { --stop: calc(31px + 13px - var(--s)); } }
 @keyframes sk-rock { from { rotate: calc(var(--a) * -1); } to { rotate: var(--a); } }
 @media (prefers-reduced-motion: reduce) { .school__fall, .school__ticks, .school__plant, .school__yr b { transition: none; } }
 @media print, (forced-colors: active) { [data-season="school"] .school { display: none; } }

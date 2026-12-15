@@ -45,7 +45,14 @@
   .fx[data-season="valentine"] .vseason__bead { animation: s-breathe 3.6s ease-in-out calc(var(--i) * .45s) infinite; }
 }
 @keyframes s-open { from { clip-path: inset(0 50%); } to { clip-path: inset(0 0); } }
-@keyframes s-fall { 0% { translate: 0 0; opacity: 0; } 12%, 58% { opacity: var(--o); } 100% { translate: var(--dx) calc(var(--fall) * var(--f)); opacity: 0; } }
+@keyframes s-fall { 0% { translate: 0 0; opacity: 0; } 12%, 58% { opacity: var(--o); } 100% { translate: var(--dx) min(calc(var(--fall) * var(--f)), var(--stop, 100vh)); opacity: 0; } }
+/* added for the site, for contrast: at full strength a heart behind the menu's lettering would take it below 4.5:1 (measured: 3.8:1, and 2.3:1 for "Client Portal").
+   So the hearts that can pass behind a word (marked --clear-d on desktop widths, --clear-t and --clear-p where the Menu button shows) stop just above the lettering,
+   which they reach already faded out. Every other heart falls as designed. --band is where the lettering begins, measured from the header's top edge */
+.vseason-fall { --band: 31px; }
+@media (max-width: 30rem) { .vseason-fall { --band: 23px; } .vseason__drop--clear-p { --stop: calc(var(--band) + 7px - var(--s)); } }
+@media (min-width: 30.01rem) and (max-width: 68.74rem) { .vseason__drop--clear-t { --stop: calc(var(--band) + 7px - var(--s)); } }
+@media (min-width: 68.75rem) { .vseason__drop--clear-d { --stop: calc(var(--band) + 7px - var(--s)); } }
 @keyframes s-rock { from { rotate: calc(var(--a) * -1); } to { rotate: var(--a); } }
 @keyframes s-breathe { 0%, 100% { transform: scale(1); opacity: .72; } 50% { transform: scale(var(--s-pulse, 1.06)); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .vseason-fall { transition: none; } }

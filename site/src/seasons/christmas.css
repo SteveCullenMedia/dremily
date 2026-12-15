@@ -42,7 +42,14 @@
 @media (max-width: 30rem) { :root .season__flake--wide { display: none; } }
 .fx[data-season="christmas"] .season__flake { animation: xm-fall var(--t) linear var(--d) infinite, xm-sway 5.5s ease-in-out var(--d) infinite alternate; }
 .fx[data-season="christmas"] .season__flake--crystal { animation: xm-fall var(--t) linear var(--d) infinite, xm-sway 6.5s ease-in-out var(--d) infinite alternate, xm-turn var(--t) linear var(--d) infinite; }
-@keyframes xm-fall { 0% { translate: 0 0; opacity: 0; } 14% { opacity: var(--o); } 58% { opacity: var(--o); } 100% { translate: var(--dx) calc(var(--fall) * var(--f, 1)); opacity: 0; } }
+@keyframes xm-fall { 0% { translate: 0 0; opacity: 0; } 14% { opacity: var(--o); } 58% { opacity: var(--o); } 100% { translate: var(--dx) min(calc(var(--fall) * var(--f, 1)), var(--stop, 100vh)); opacity: 0; } }
+/* added for the site, for contrast: at full strength a flake behind the menu's lettering would take it below 4.5:1 (measured: 2.3:1, and 1.8:1 for "Client Portal").
+   So the flakes that can pass behind a word (marked --clear-d on desktop widths, --clear-t and --clear-p where the Menu button shows) stop just above the lettering,
+   which they reach already faded out. Every other flake falls as designed. --band is where the lettering begins, measured from the header's top edge */
+.season { --band: 31px; }
+@media (max-width: 30rem) { :root .season { --band: 23px; } :root .season__flake--clear-p { --stop: calc(var(--band) + 4px - var(--s)); } }
+@media (min-width: 30.01rem) and (max-width: 68.74rem) { :root .season__flake--clear-t { --stop: calc(var(--band) + 4px - var(--s)); } }
+@media (min-width: 68.75rem) { :root .season__flake--clear-d { --stop: calc(var(--band) + 4px - var(--s)); } }
 @keyframes xm-sway { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
 @keyframes xm-turn { to { rotate: 110deg; } }
 .header.is-compact .season__snow { opacity: 0; }   /* once the reader is scrolling, the snow stops; only the lights stay */

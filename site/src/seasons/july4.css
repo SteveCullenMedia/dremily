@@ -75,6 +75,12 @@
   12% { opacity: calc(var(--o) * .9); scale: 1.02 1.1; translate: 0 2px; }
   27%, 100% { opacity: 0; scale: 1.04 1.26; translate: 0 6px; }
 }
+/* added for the site, for contrast: a shell at full strength behind the menu's lettering would take it below 4.5:1 (measured: 2.5:1).
+   The shells that can open behind a word are dimmed at the widths where that can happen: --dim-d behind the cream menu items, --dim-dp behind "Client Portal"
+   (a softer green, so it needs more), --dim-t and --dim-p behind the Menu button. Every other shell is as designed. (!important only because --o is set on the element.) */
+@media (min-width: 68.75rem) { :root .jseason__burst--dim-d { --o: .24 !important; } :root .jseason__burst--dim-dp { --o: .1 !important; } }
+@media (min-width: 30.01rem) and (max-width: 68.74rem) { :root .jseason__burst--dim-t { --o: .24 !important; } }
+@media (max-width: 30rem) { :root .jseason__burst--dim-p { --o: .24 !important; } }
 .header.is-compact .jseason__sky { opacity: 0; }   /* once the reader is scrolling, the fireworks stop; only the star line stays */
 @media (prefers-reduced-motion: reduce) { .jseason, .jseason__stars, .jseason__sky { transition: none; } }
 /* added for the site, as the other themes have it: no decoration on paper or in forced colours */
