@@ -342,3 +342,17 @@ Built with `npm ci` and `npm run build:launch` (`SITE_NOINDEX=false`); the built
 Rollback: redeploy `06069bdf` (commit `fa37be0`).
 
 Verified live: home 200; `robots.txt` "Allow: /"; `/stats/` 401; empty `POST /api/m` 204; a made-up path 404; the live `fx.M1ANHBts.css` has the new `.fxc` rule and no `will-change` on it; the Christmas theme shows (`data-season="christmas"`). In headless Chromium the second headline line (`.hero__l2`) measured the same before and after: 715 px wide at 1180, 878 at 1440, 613 at 1024. No console errors at any of the three widths. Screenshots at 1440 and 1024 show the italic "f" whole once the headline animation settles. As before, this was checked only in Chromium; Steve should look on the iPad.
+
+### 15 December 2026: hero headline letter padding widened (third iPad fix)
+
+Steve reported the italic "f" still showed a small clip on his iPad while the letters land. One-rule CSS change in `site/src/styles/fx.css` (commit `4b1ecd5`, branch `claude/compassionate-einstein-cmyg6i`): `.fxc` side padding widened from `.14em` to `.32em`, with matching negative margins, so the headline box does not move.
+
+| What | Old | New | When |
+|---|---|---|---|
+| Pages production deployment, project `dremilypsych`, branch `main` | `3867b1c4-b80c-422e-ace4-478aee3e90a6` (commit `4e46b60`) | `393fbf61-8edc-479a-9fee-3a757815f953` (commit `4b1ecd5`) | December 15, 2026 |
+
+Built with `npm ci` and `npm run build:launch` (`SITE_NOINDEX=false`); the built `fx.DKuIX2OE.css` has `padding: .22em .32em .3em`, and `dist/seasons/` was present.
+
+Rollback: redeploy `3867b1c4` (commit `4e46b60`).
+
+Verified live: home 200; `robots.txt` "Allow: /"; `/stats/` 401; empty `POST /api/m` 204; a made-up path 404; the live `fx.DKuIX2OE.css` has the new rule; the Christmas theme shows (`data-season="christmas"`). In headless Chromium `.hero__l2` measured 715 px wide at 1180, 878 at 1440, 613 at 1024 (unchanged). No console errors at any of the three widths. Checked only in Chromium; Steve should look on the iPad.
