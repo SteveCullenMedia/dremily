@@ -1,0 +1,67 @@
+/* Dr. Emily · seasonal header: New Year's Day, "Just past midnight" (December 28 to January 2).
+   Loaded only while this theme is showing: src/data/seasons.ts decides the dates and notes/seasons.md explains how.
+   Everything hangs off data-season on <html>. The layer (newyear.html) is aria-hidden, sits behind the logo,
+   menu and buttons (z-index -1 inside .header__bar), takes no clicks and changes no size or position.
+   Motion runs only under html.fx, which is absent with reduced motion and when "Motion effects" is off. */
+[data-season="newyear"] {
+  --ny-silver: #D9DFE1;      /* the line, the dial and most of the sparkles: a cool silver */
+  --ny-ivory: #FBF8EA;       /* the brightest sparkles and the clock's hands */
+  --ny-champagne: #EAD6B8;   /* the fizz, and a few sparkles */
+  --ny-bud: #BFD9A6;         /* new growth: the second hand and the two buds */
+  --ny-spark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 .6C8.35 5 11 7.65 15.4 8C11 8.35 8.35 11 8 15.4C7.65 11 5 8.35 .6 8C5 7.65 7.65 5 8 .6Z'/%3E%3C/svg%3E");
+  --ny-medal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 24'%3E%3Cpath d='M22.6 13C17 13.4 10.5 12.4 4.6 8.4' fill='none' stroke='%23A7BBA1' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M18.2 13.1C17.9 10 16 7.6 13.2 6.6C13.4 9.7 15.2 12 18.2 13.1ZM14.4 12.7C12 13.2 10.1 14.8 9.2 17.2C11.8 16.9 13.7 15.3 14.4 12.7ZM10.8 11.5C10.6 9.1 9.3 7.2 7.1 6.2C7.2 8.6 8.5 10.5 10.8 11.5Z' fill='%23A7BBA1'/%3E%3Cpath d='M5.2 8.9C4.8 7.1 3.4 5.9 1.4 5.6C1.8 7.4 3.2 8.6 5.2 8.9Z' fill='%23BFD9A6'/%3E%3Cg transform='translate(72 0) scale(-1 1)'%3E%3Cpath d='M22.6 13C17 13.4 10.5 12.4 4.6 8.4' fill='none' stroke='%23A7BBA1' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M18.2 13.1C17.9 10 16 7.6 13.2 6.6C13.4 9.7 15.2 12 18.2 13.1ZM14.4 12.7C12 13.2 10.1 14.8 9.2 17.2C11.8 16.9 13.7 15.3 14.4 12.7ZM10.8 11.5C10.6 9.1 9.3 7.2 7.1 6.2C7.2 8.6 8.5 10.5 10.8 11.5Z' fill='%23A7BBA1'/%3E%3Cpath d='M5.2 8.9C4.8 7.1 3.4 5.9 1.4 5.6C1.8 7.4 3.2 8.6 5.2 8.9Z' fill='%23BFD9A6'/%3E%3C/g%3E%3Ccircle cx='36' cy='12' r='10.6' fill='%231B2C15' fill-opacity='.38' stroke='%23D9DFE1' stroke-width='1.15'/%3E%3Cpath d='M36 3V4.7M36 19.3V21M27 12H28.7M43.3 12H45' fill='none' stroke='%23FBF8EA' stroke-width='1.1' stroke-linecap='round'/%3E%3Cg fill='%23D9DFE1'%3E%3Ccircle cx='40.25' cy='4.64' r='.5'/%3E%3Ccircle cx='43.36' cy='7.75' r='.5'/%3E%3Ccircle cx='43.36' cy='16.25' r='.5'/%3E%3Ccircle cx='40.25' cy='19.36' r='.5'/%3E%3Ccircle cx='31.75' cy='19.36' r='.5'/%3E%3Ccircle cx='28.64' cy='16.25' r='.5'/%3E%3Ccircle cx='28.64' cy='7.75' r='.5'/%3E%3Ccircle cx='31.75' cy='4.64' r='.5'/%3E%3C/g%3E%3Cpath d='M36 12L36.2 7.2' fill='none' stroke='%23FBF8EA' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M36 12L39.1 5' fill='none' stroke='%23FBF8EA' stroke-width='1.05' stroke-linecap='round'/%3E%3Ccircle cx='36' cy='12' r='1.15' fill='%23FBF8EA'/%3E%3C/svg%3E");
+}
+[data-season="newyear"] .header__bar { isolation: isolate; }
+.nyseason { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity .6s, visibility 0s .6s;
+  --ny-b: 12px;       /* how far the line sits above the header's lower edge */
+  --ny-k: 1;          /* size of everything on the line */
+  --ny-u: 1px;        /* spacing along the line */
+  --ny-fade: 3rem;    /* the line fades out at both ends */
+  --ny-rise: 92px; }  /* how far the fizz travels */
+[data-season="newyear"] .nyseason { visibility: visible; opacity: 1; transition: opacity .6s; }
+@media (max-width: 30rem) { :root .nyseason { --ny-b: 9.5px; --ny-k: .74; --ny-u: .8px; --ny-fade: 1rem; --ny-rise: 76px; } }   /* phones: finer and closer together */
+.header.is-compact .nyseason { --ny-b: 9px; --ny-k: .7; }                                        /* after scrolling: slimmer, same places */
+
+/* the line: one silver hairline along the lower edge, fading at both ends, open in the middle for the clock */
+.nyseason__line { position: absolute; left: 0; right: 0; bottom: var(--ny-b); height: 0; transition: bottom .3s var(--ease); }
+.nyseason__line::before { content: ""; position: absolute; left: 0; right: 0; top: -.5px; height: 1px; background: var(--ny-silver); opacity: .4; --g: calc(37px * var(--ny-k));
+  -webkit-mask: linear-gradient(90deg, transparent, #000 var(--ny-fade), #000 calc(50% - var(--g)), transparent 0, transparent calc(50% + var(--g)), #000 0, #000 calc(100% - var(--ny-fade)), transparent);
+  mask: linear-gradient(90deg, transparent, #000 var(--ny-fade), #000 calc(50% - var(--g)), transparent 0, transparent calc(50% + var(--g)), #000 0, #000 calc(100% - var(--ny-fade)), transparent); }
+
+/* the sparkles: four-point stars in three sizes, placed outward from the centre. The larger ones sit on the line,
+   the smallest float a little above it, and plain dots keep the rhythm. Each is one empty element */
+.nyseason__star { --s: 8; --w: calc(var(--s) * var(--ny-k) * 1px); position: absolute; left: calc(50% + var(--x) * var(--ny-u)); top: calc(var(--y, 0) * var(--ny-k) * -1px); width: var(--w); height: var(--w); margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2);
+  background: var(--ny-silver); opacity: .88; -webkit-mask: var(--ny-spark) center / contain no-repeat; mask: var(--ny-spark) center / contain no-repeat; }
+.nyseason__star--l { --s: 12; background: var(--ny-ivory); }
+.nyseason__star--s { --s: 6; }
+.nyseason__star--s:nth-child(3n) { background: var(--ny-champagne); }
+.nyseason__star--dot { --s: 2.6; -webkit-mask: none; mask: none; border-radius: 50%; opacity: .7; }
+@media (max-width: 30rem) { :root .nyseason__star--far { display: none; } }   /* a phone is narrow: only the nearest are needed there */
+
+/* the centre: a small clock face in fine line, its hands just past midnight, with a sprig of the logo's leaf on each side
+   and a new bud at each tip. One element showing one drawing; its ::after is the second hand */
+.nyseason__mid { position: absolute; left: 50%; bottom: var(--ny-b); width: calc(66px * var(--ny-k)); height: calc(22px * var(--ny-k)); translate: -50% 50%; background: var(--ny-medal) center / 100% 100% no-repeat; transition: bottom .3s var(--ease), width .3s var(--ease), height .3s var(--ease); }
+.nyseason__mid::after { content: ""; position: absolute; left: calc(50% - .5px); bottom: 50%; width: 1px; height: 41%; border-radius: 1px; background: var(--ny-bud); transform-origin: 50% 100%; rotate: 222deg; }
+
+/* the fizz: fine champagne rings that rise from the lower edge. Each is bright only in the clear band under the
+   logo and the menu; before it reaches their lettering it has thinned to a ghost (11%), and it is gone by the top */
+.nyseason__fizz { position: absolute; inset: 0; transition: opacity .4s; }
+.nyseason__bub { position: absolute; left: var(--x); bottom: -10px; width: var(--s); height: var(--s); border: 1px solid var(--ny-champagne); border-radius: 50%; opacity: 0; }
+@media (max-width: 30rem) { :root .nyseason__bub--wide { display: none; } }
+.header.is-compact .nyseason__fizz { opacity: 0; }   /* once the reader is scrolling, the fizz stops; the line and the clock stay */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* each sparkle dims and swells back on its own beat: three tempos, and a different start for every one */
+  .fx[data-season="newyear"] .nyseason__star:not(.nyseason__star--dot) { animation: ny-twinkle 6.4s ease-in-out var(--d, 0s) infinite; }
+  .fx[data-season="newyear"] .nyseason__star:nth-child(3n+1):not(.nyseason__star--dot) { animation-duration: 8.6s; }
+  .fx[data-season="newyear"] .nyseason__star:nth-child(5n+2):not(.nyseason__star--dot) { animation-duration: 5.2s; }
+  /* the one slow movement: the second hand goes round once a minute */
+  .fx[data-season="newyear"] .nyseason__mid::after { animation: ny-sweep 60s linear infinite; }
+  .fx[data-season="newyear"] .nyseason__bub { animation: ny-rise var(--t) linear var(--d) infinite, ny-wobble 4.6s ease-in-out var(--d) infinite alternate; }
+}
+@keyframes ny-twinkle { 0%, 100% { opacity: .34; scale: .72; } 42%, 58% { opacity: 1; scale: 1.1; } }
+@keyframes ny-sweep { from { rotate: 222deg; } to { rotate: 582deg; } }
+@keyframes ny-rise { 0% { translate: 0 0; opacity: 0; } 6%, 19% { opacity: var(--o); } 31% { opacity: .11; } 84% { opacity: .09; } 100% { translate: var(--dx) calc(var(--ny-rise) * -1); opacity: 0; } }
+@keyframes ny-wobble { from { transform: translateX(-2.5px); } to { transform: translateX(2.5px); } }
+@media (prefers-reduced-motion: reduce) { .nyseason, [data-season="newyear"] .nyseason, .nyseason__line, .nyseason__mid, .nyseason__fizz { transition: none; } }
+@media print, (forced-colors: active) { .nyseason { display: none; } }

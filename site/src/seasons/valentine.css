@@ -1,0 +1,53 @@
+/* Dr. Emily · seasonal header: Valentine's Day, the string of hearts (February 7 to February 14).
+   Loaded only while this theme is showing: src/data/seasons.ts decides the dates and notes/seasons.md explains how.
+   Everything hangs off data-season on <html>. The layer (valentine.html) is aria-hidden, sits behind the logo,
+   menu and buttons (z-index -1 inside .header__bar), takes no clicks and changes no size or position.
+   Motion runs only under html.fx, which is absent with reduced motion and when "Motion effects" is off.
+   Two layers here: the falling hearts (.vseason-fall) and the string (.vseason). */
+[data-season="valentine"] { --v-blush: #F3D3D6; --v-rose: #E9AAB5; --v-garnet: #9C3A52; }
+[data-season="valentine"] .header__bar { isolation: isolate; }
+.vseason { display: none; --s-inset: .3125rem; }
+[data-season="valentine"] .vseason { display: block; position: absolute; z-index: -1; left: 0; right: 0; bottom: var(--s-inset); height: 0; pointer-events: none; }
+.header.is-compact .vseason { --s-inset: .1875rem; }   /* after scrolling: the string sits a little lower */
+/* the line strung with small hearts */
+.vseason__string { --s-p: 9rem; display: block; position: absolute; left: 0; right: 0; bottom: -.4375rem; height: .875rem; overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); mask: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); }
+/* the thread, broken for .5625rem either side of each heart; one heart is always at the centre */
+.vseason__thread { position: absolute; left: 0; right: 0; top: calc(50% - .5px); height: 1px; background: rgba(243, 211, 214, .62);
+  -webkit-mask: linear-gradient(90deg, #000 calc(50% - .5625rem), transparent 0, transparent calc(50% + .5625rem), #000 0) center / var(--s-p) 100% repeat-x;
+  mask: linear-gradient(90deg, #000 calc(50% - .5625rem), transparent 0, transparent calc(50% + .5625rem), #000 0) center / var(--s-p) 100% repeat-x; }
+/* each heart is its own element (--i counts outward from the centre), so each can move by itself */
+.vseason__bead { position: absolute; top: 50%; left: calc(50% + var(--i) * var(--s-p)); width: .6875rem; height: .6875rem; margin: -.34375rem 0 0 -.34375rem; background: var(--v-blush); opacity: .85;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2021C5.5%2015.5%202.5%2011.8%202.5%208.2C2.5%205.2%204.8%203%207.6%203C9.6%203%2011.2%204.2%2012%206C12.8%204.2%2014.4%203%2016.4%203C19.2%203%2021.5%205.2%2021.5%208.2C21.5%2011.8%2018.5%2015.5%2012%2021Z%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2021C5.5%2015.5%202.5%2011.8%202.5%208.2C2.5%205.2%204.8%203%207.6%203C9.6%203%2011.2%204.2%2012%206C12.8%204.2%2014.4%203%2016.4%203C19.2%203%2021.5%205.2%2021.5%208.2C21.5%2011.8%2018.5%2015.5%2012%2021Z%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
+@media (max-width: 30rem) { .vseason { --s-inset: .25rem; } .vseason__string { --s-p: 7.5rem; } .vseason__bead { width: .625rem; height: .625rem; margin: -.3125rem 0 0 -.3125rem; } }
+/* the falling hearts: a second aria-hidden layer filling the bar, behind the logo and menu like the first.
+   Each heart is one empty element with its own place, size, speed, start time and rock (set inline).
+   They are invisible unless motion is on, drift down inside the header only, and fade before the string. */
+.vseason-fall { display: none; --fall: 70px; }
+[data-season="valentine"] .vseason-fall { display: block; position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; transition: opacity .4s; }
+.vseason__drop { position: absolute; top: -12px; left: var(--x); width: var(--s); height: var(--s); opacity: 0; background: var(--v-blush); transform-origin: 50% -250%;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2021C5.5%2015.5%202.5%2011.8%202.5%208.2C2.5%205.2%204.8%203%207.6%203C9.6%203%2011.2%204.2%2012%206C12.8%204.2%2014.4%203%2016.4%203C19.2%203%2021.5%205.2%2021.5%208.2C21.5%2011.8%2018.5%2015.5%2012%2021Z%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2021C5.5%2015.5%202.5%2011.8%202.5%208.2C2.5%205.2%204.8%203%207.6%203C9.6%203%2011.2%204.2%2012%206C12.8%204.2%2014.4%203%2016.4%203C19.2%203%2021.5%205.2%2021.5%208.2C21.5%2011.8%2018.5%2015.5%2012%2021Z%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
+.vseason__drop--line { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2021C5.5%2015.5%202.5%2011.8%202.5%208.2C2.5%205.2%204.8%203%207.6%203C9.6%203%2011.2%204.2%2012%206C12.8%204.2%2014.4%203%2016.4%203C19.2%203%2021.5%205.2%2021.5%208.2C21.5%2011.8%2018.5%2015.5%2012%2021Z%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2021C5.5%2015.5%202.5%2011.8%202.5%208.2C2.5%205.2%204.8%203%207.6%203C9.6%203%2011.2%204.2%2012%206C12.8%204.2%2014.4%203%2016.4%203C19.2%203%2021.5%205.2%2021.5%208.2C21.5%2011.8%2018.5%2015.5%2012%2021Z%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E"); }
+.vseason__drop--rose { background: var(--v-rose); }
+.vseason__drop--deep { background: var(--v-garnet); }
+.header.is-compact .vseason-fall { opacity: 0; }   /* once the reader is scrolling, the falling stops; the string stays */
+@media (max-width: 68.74rem) { .vseason__drop--wide { display: none; } }   /* wherever the Menu button shows, only the 7 that keep clear of it */
+@media (max-width: 30rem) { .vseason-fall { --fall: 56px; } }
+/* the menu's own underline (hover and current page) takes the blush for the week */
+@media (min-width: 68.75rem) {
+  [data-season="valentine"] .nav__list :is(a, button) { background-image: linear-gradient(var(--v-blush), var(--v-blush)); }
+}
+/* Motion: only with the site's own "fx" class (the Motion effects switch), which the site never sets
+   for visitors whose device asks for reduced motion. Everything is transform and opacity. */
+@media (prefers-reduced-motion: no-preference) {
+  .fx[data-season="valentine"] .vseason__string { animation: s-open 1.6s var(--ease) both; }
+  .fx[data-season="valentine"] .vseason__drop { animation: s-fall var(--t) linear var(--d) infinite, s-rock var(--r) ease-in-out var(--rd) infinite alternate; }
+  .fx[data-season="valentine"] .vseason__bead { animation: s-breathe 3.6s ease-in-out calc(var(--i) * .45s) infinite; }
+}
+@keyframes s-open { from { clip-path: inset(0 50%); } to { clip-path: inset(0 0); } }
+@keyframes s-fall { 0% { translate: 0 0; opacity: 0; } 12%, 58% { opacity: var(--o); } 100% { translate: var(--dx) calc(var(--fall) * var(--f)); opacity: 0; } }
+@keyframes s-rock { from { rotate: calc(var(--a) * -1); } to { rotate: var(--a); } }
+@keyframes s-breathe { 0%, 100% { transform: scale(1); opacity: .72; } 50% { transform: scale(var(--s-pulse, 1.06)); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .vseason-fall { transition: none; } }
+/* added for the site, as the other themes have it: no decoration on paper or in forced colours */
+@media print, (forced-colors: active) { [data-season="valentine"] :is(.vseason, .vseason-fall) { display: none; } }

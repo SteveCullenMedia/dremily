@@ -1,0 +1,102 @@
+/* Dr. Emily · seasonal header: Halloween, a small night scene (October 24 to October 31).
+   Loaded only while this theme is showing: src/data/seasons.ts decides the dates and notes/seasons.md explains how.
+   Everything hangs off data-season on <html>. The layer (halloween.html) is aria-hidden, sits behind the logo,
+   menu and buttons (z-index -1 inside .header__bar), takes no clicks and changes no size or position.
+   Motion runs only under html.fx, which is absent with reduced motion and when "Motion effects" is off.
+   data-season-day (1 on October 24 to 8 on October 31) sits beside data-season, and the moon fills night by night. */
+[data-season="halloween"] .header__bar { isolation: isolate; }
+
+.hwseason {
+  --hw-pumpkin: #E8892F; --hw-moon: #F7E8B5; --hw-candle: #FFE2A0; --hw-plum: #5B3A6E;
+  --hw-lh: 17px;      /* height of the pumpkin line; every drawing on it is sized from --hw-u, one seventeenth of this */
+  --hw-u: calc(var(--hw-lh) / 17);
+  --hw-sky: 22px;     /* height of the star strip */
+  --hw-ms: 22px;      /* the moon's width */
+  --hw-mt: 11px;      /* the moon's distance from the top */
+  --hw-bat: 1;        /* the bats' size */
+  --hw-by: 4px;       /* how far below the top edge the bats fly */
+  --hw-bob: 4px;      /* how far they rise and dip */
+  --hw-n: 1;          /* which repeat of the line carries the lantern (0 is the first) */
+  --hw-day: 2;        /* 1 on October 24 ... 8 on October 31: sets the moon's phase (see the data-season-day rules) */
+  position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  visibility: hidden; opacity: 0; transition: opacity .6s, visibility 0s .6s;
+  /* dusk: a plum glow in the corner of the sky where the moon is, fading out towards the menu. Plum on this green is
+     as dark as the green itself, so the cream menu text keeps its contrast (measured: 8.4:1 at the darkest point) */
+  background:
+    radial-gradient(30rem 8.5rem at 100% 0, rgba(91, 58, 110, .7), rgba(91, 58, 110, 0) 70%);
+}
+[data-season="halloween"] .hwseason { visibility: visible; opacity: 1; transition: opacity .6s; }
+.hwseason > * { position: absolute; }
+
+/* ---- sky: a few small stars, in one repeating picture, kept to the top strip ---- */
+.hwseason__sky { left: 0; right: 0; top: 2px; height: var(--hw-sky); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 22' fill='%23F7E8B5'%3E%3Ccircle cx='18' cy='6' r='0.8' opacity='0.5'/%3E%3Cpath opacity='0.7' transform='translate(74 12) scale(1)' d='M0-3Q0 0 3 0Q0 0 0 3Q0 0-3 0Q0 0 0-3Z'/%3E%3Ccircle cx='131' cy='4.5' r='0.6' opacity='0.45'/%3E%3Ccircle cx='188' cy='15' r='0.9' opacity='0.4'/%3E%3Cpath opacity='0.55' transform='translate(246 6) scale(0.7)' d='M0-3Q0 0 3 0Q0 0 0 3Q0 0-3 0Q0 0 0-3Z'/%3E%3Ccircle cx='305' cy='11' r='0.7' opacity='0.5'/%3E%3Ccircle cx='352' cy='4' r='0.9' opacity='0.35'/%3E%3Cpath opacity='0.65' transform='translate(410 14) scale(1.15)' d='M0-3Q0 0 3 0Q0 0 0 3Q0 0-3 0Q0 0 0-3Z'/%3E%3Ccircle cx='463' cy='7' r='0.6' opacity='0.5'/%3E%3Ccircle cx='497' cy='17' r='0.8' opacity='0.35'/%3E%3C/svg%3E") 0 0 / auto 100% repeat-x; opacity: .9; }
+
+/* ---- the moon, in the right-hand gutter, and the small surprise: it fills night by night. A thin crescent on
+        October 24, a half moon on the 27th, full on the 31st. Nights 1 to 3 are a disc with a second disc cut out
+        of it; nights 4 to 7 are the lit half plus a widening ellipse; night 8 is the whole disc ---- */
+.hwseason__moon { top: var(--hw-mt); right: calc(var(--gut, 1.25rem) / 2 - var(--hw-ms) / 2); width: var(--hw-ms); height: var(--hw-ms); transition: top .3s var(--ease), width .3s var(--ease), height .3s var(--ease); }
+.hwseason__moon::before { content: ""; position: absolute; inset: -110%; background: radial-gradient(closest-side, rgba(247, 232, 181, .3), rgba(247, 232, 181, .08) 55%, rgba(247, 232, 181, 0)); opacity: calc(.4 + var(--hw-day) * .075); }
+.hwseason__moon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; rotate: 22deg; background: var(--hw-moon);
+  -webkit-mask: radial-gradient(circle calc(var(--hw-ms) * .5) at calc(50% - var(--hw-ms) * (.09 + var(--hw-day) * .11)) 50%, transparent 90%, #000 100%);
+          mask: radial-gradient(circle calc(var(--hw-ms) * .5) at calc(50% - var(--hw-ms) * (.09 + var(--hw-day) * .11)) 50%, transparent 90%, #000 100%); }
+[data-season-day="1"] .hwseason { --hw-day: 1; } [data-season-day="2"] .hwseason { --hw-day: 2; }
+[data-season-day="3"] .hwseason { --hw-day: 3; } [data-season-day="4"] .hwseason { --hw-day: 4; }
+[data-season-day="5"] .hwseason { --hw-day: 5; } [data-season-day="6"] .hwseason { --hw-day: 6; }
+[data-season-day="7"] .hwseason { --hw-day: 7; } [data-season-day="8"] .hwseason { --hw-day: 8; }
+:is([data-season-day="4"], [data-season-day="5"], [data-season-day="6"], [data-season-day="7"]) .hwseason__moon::after { -webkit-mask: none; mask: none;
+  background: radial-gradient(ellipse calc((var(--hw-day) - 4) * 15.5%) 50% at 50% 50%, var(--hw-moon) calc(100% - .7px), rgba(247, 232, 181, 0)), linear-gradient(90deg, rgba(247, 232, 181, 0) calc(50% - .4px), var(--hw-moon) calc(50% + .4px)); }
+[data-season-day="8"] .hwseason__moon::after { -webkit-mask: none; mask: none; background: radial-gradient(circle at 40% 36%, #FBF2CF, var(--hw-moon) 55%, #EBD696); }
+
+/* ---- the line: a hairline vine along the header's lower edge with small pumpkins on it, as one repeating
+        picture. Most are drawn in line only; a few are filled pumpkin orange ---- */
+.hwseason__line { left: 0; right: 0; bottom: 0; height: var(--hw-lh); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 17'%3E%3Cstyle%3E*{vector-effect:non-scaling-stroke}%3C/style%3E%3Cdefs%3E%3Cg id='p'%3E%3Cellipse rx='7.5' ry='5.4'/%3E%3Cellipse rx='3.1' ry='5.4'/%3E%3Cpath d='M-.2-5.4c-.3-1.7.5-2.7 2-2.9' fill='none' stroke='%23A7BBA1' stroke-width='1.2'/%3E%3C/g%3E%3Cpath id='l' d='M0 0C1.5-2.5 4.2-3.3 6.6-2.6C5.4-.3 2.7.7 0 0Z'/%3E%3C/defs%3E%3Cg fill='none' stroke-width='.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='%23A7BBA1' opacity='.9'%3E%3Cpath d='M0 15.1Q45 13.8 90 15.1T180 15.1T270 15.1T360 15.1'/%3E%3Cpath d='M82 14.7c.8-3.4 5.2-4.6 6.3-1.9c.8 2.1-2 3.2-2.9 1.5'/%3E%3Cpath d='M196 15.4c-1.4-3 1-6.2 3.9-5.2c2.2.8 1.6 3.6-.3 3.4'/%3E%3Cpath d='M262 15c1.4-2.6 5.6-3 6.2-.6c.4 1.8-2 2.4-2.6 1'/%3E%3Cpath d='M59 14.6Q61.5 9.6 67.6 6.4'/%3E%3Cpath d='M322 15.2Q320 10.3 314.6 7.5'/%3E%3C/g%3E%3Cg fill='%23829B7A' stroke='none'%3E%3Cuse href='%23l' transform='translate(60.3 12.2) rotate(-8)'/%3E%3Cuse href='%23l' transform='translate(62.6 9.2) rotate(-150) scale(1 -1)'/%3E%3Cuse href='%23l' transform='translate(64.4 7.6) rotate(-42)'/%3E%3Cuse href='%23l' transform='translate(321.2 12.7) rotate(-172) scale(1 -1)'/%3E%3Cuse href='%23l' transform='translate(318.6 9.7) rotate(-30)'/%3E%3Cuse href='%23l' transform='translate(317 8.5) rotate(-138) scale(1 -1)'/%3E%3C/g%3E%3Cuse href='%23p' stroke='%23F3E3C0' transform='translate(25 11.9) scale(.62)'/%3E%3Cuse href='%23p' fill='%23E8892F' stroke='%23A8541A' transform='translate(40.5 9.7)'/%3E%3Cuse href='%23p' stroke='%23E8892F' transform='translate(150 9.6) scale(.78 1.02)'/%3E%3Cuse href='%23p' fill='%23E8892F' stroke='%23A8541A' transform='translate(227 11.6) scale(.86 .66)'/%3E%3Cuse href='%23p' stroke='%23E8892F' transform='translate(241 12.4) scale(.5)'/%3E%3C/g%3E%3C/svg%3E") 0 100% / auto 100% repeat-x; transition: height .3s var(--ease); }
+
+/* ---- the lantern: the one pumpkin that is lit. It is carved with the practice's own leaf sprig, and its
+        candlelight swells and settles very slowly (the one ambient movement) ---- */
+.hwseason__lantern { left: calc(var(--hw-u) * (360 * var(--hw-n) + 99)); bottom: calc(var(--hw-u) * 1.1); width: calc(var(--hw-u) * 22); height: calc(var(--hw-u) * 18); transition: left .3s var(--ease), bottom .3s var(--ease), width .3s var(--ease), height .3s var(--ease); }
+.hwseason__lantern::before { content: ""; position: absolute; inset: -75% -60% -45%; background: radial-gradient(closest-side, rgba(255, 226, 160, .42), rgba(255, 196, 110, .14) 55%, rgba(255, 196, 110, 0)); opacity: .85; }
+.hwseason__lantern::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 18'%3E%3Cg stroke-linecap='round'%3E%3Cellipse cx='11' cy='11' rx='9.7' ry='6.5' fill='%23E8892F' stroke='%23A8541A' stroke-width='.7'/%3E%3Cellipse cx='11' cy='11' rx='4.6' ry='6.5' fill='none' stroke='%23A8541A' stroke-width='.6' opacity='.75'/%3E%3Cpath d='M10.8 4.5c-.3-1.9.6-3 2.3-3.3' fill='none' stroke='%23A7BBA1' stroke-width='1.3'/%3E%3C/g%3E%3Cpath transform='translate(4.9 6.75) scale(.064)' fill='%23FFE2A0' stroke='%23A8541A' stroke-width='5' paint-order='stroke' d='M77.95 68.51 77.91 68.52C76.09 38.35 84.27 25.59 107.38 12.89C112.18 29.91 101.38 56.89 82.71 66.51Q82.55 68.06 82.26 69.53L82.3 69.53Q82.4 71.47 82.9 73.07Q98.19 64.2 115.62 54.66C116.61 34.09 142.27 17.06 174.08 14.95C164.59 41.22 145.18 62.08 118.22 58.49Q100.71 68.21 85.4 77.24Q86.51 78.31 88 79.06C110.01 66.25 135.79 69.83 151.11 84.29C124.88 98.94 121.51 98.82 83.53 81.92C83.64 81.85 83.75 81.77 83.86 81.69Q82.51 80.77 81.45 79.59Q65.09 89.33 51.35 98.25Q53.21 98.82 54.66 99.31C83.11 91.71 97.83 98.05 114.76 117.13C95.18 124.79 74.3 124.53 56.5 104.6Q52.87 104.37 45.7 101.97Q28.93 113.1 16.41 122.92L12.89 118.37Q23.23 110.53 36.25 101.86L35.52 101.45Q38.52 97.17 39.23 89.99C29.61 62.75 39.28 44.78 60.94 26.64C70 44.92 63.71 72.18 44.03 87.31Q44.39 92.51 43.59 97.04Q56.24 88.86 71.16 79.97L70.77 79.48Q76.1 75.75 77.95 68.51Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.fx[data-season="halloween"] .hwseason__lantern::before { animation: hw-candle 5.6s ease-in-out infinite alternate; }
+@keyframes hw-candle { from { opacity: .5; transform: scale(.9); } to { opacity: 1; transform: scale(1.06); } }
+
+/* ---- the bats. Each is a body and two wings. A full-width track carries the bat across the header, the bat
+        itself rises and dips a little as it goes, and the wings beat softly and then hold for a glide.
+        With motion off they do not fly: see the sleeper below ---- */
+.hwseason__bat { inset: 0; display: none; transition: opacity .4s; }
+.hwseason__fly { position: absolute; left: 0; top: var(--hw-by); width: 26px; height: 9px; scale: var(--hw-bat); transform-origin: 50% 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 7.2'%3E%3Cpath d='M2.5 6.8C1.2 6.8.8 5.2 1 3.7C.4 3.1.5 1.7.7.5L1.9 1.6H3.1L4.3.5C4.5 1.7 4.6 3.1 4 3.7C4.2 5.2 3.8 6.8 2.5 6.8Z' fill='%235B3A6E' stroke='%23CBB2DA' stroke-width='.7' stroke-linejoin='round'/%3E%3C/svg%3E") 50% 100% / 5px 7.2px no-repeat; }
+.hwseason__wing { position: absolute; top: 0; left: 14.2px; width: 11px; height: 7px; transform-origin: 0 35%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -.7 11 7'%3E%3Cpath d='M0 2.2C2.4.2 6-.2 10.6.9C9.2 1.6 8.7 2.6 8.8 3.8C7.4 3 6.2 3.4 5.7 4.8C4.6 3.9 3.4 4.2 2.9 5.6C2.1 4.8 1 4.7 0 5.2Z' fill='%235B3A6E' fill-opacity='.72' stroke='%23CBB2DA' stroke-width='.7' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.hwseason__wing + .hwseason__wing { left: 11.8px; scale: -1 1; }
+.hwseason__bat--b .hwseason__fly { top: calc(var(--hw-by) + 7px); scale: calc(var(--hw-bat) * .72); opacity: .8; }
+.fx[data-season="halloween"] .hwseason__bat { display: block; animation: hw-cross-a 54s linear -9s infinite; }
+.fx[data-season="halloween"] .hwseason__bat--b { animation: hw-cross-b 71s linear -61s infinite; }
+.fx[data-season="halloween"] .hwseason__fly { animation: hw-bob 4.6s ease-in-out infinite alternate; }
+.fx[data-season="halloween"] .hwseason__wing { animation: hw-flap 3.2s ease-in-out infinite; }
+.fx[data-season="halloween"] .hwseason__bat--b .hwseason__wing { animation-duration: 2.7s; animation-delay: -1.1s; }
+@keyframes hw-cross-a { from { translate: -40px 0; } 62%, to { translate: 100% 0; } }
+@keyframes hw-cross-b { from { translate: 100% 0; } 66%, to { translate: -40px 0; } }
+@keyframes hw-bob { from { transform: translateY(0) rotate(-4deg); } 55% { transform: translateY(var(--hw-bob)) rotate(3deg); } to { transform: translateY(calc(var(--hw-bob) * .4)) rotate(-1deg); } }
+@keyframes hw-flap { 0%, 44%, 100% { transform: rotate(-6deg) scaleX(1); } 11%, 33% { transform: rotate(24deg) scaleX(.74); } 22% { transform: rotate(-12deg) scaleX(1); } }
+
+/* ---- the sleeper: with motion off, one bat hangs asleep from the header's top edge instead ---- */
+.hwseason__sleeper { top: 0; left: 46%; width: calc(14px * var(--hw-bat)); height: calc(19.25px * var(--hw-bat)); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 22'%3E%3Cg fill='%235B3A6E' stroke='%23CBB2DA' stroke-width='.75' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M7 0V2.6M9 0V2.6' fill='none'/%3E%3Cpath d='M8 14.2c1.7 0 2.7 1.1 2.7 2.5L11.4 21L9.3 19.1H6.7L4.6 21L5.3 16.7C5.3 15.3 6.3 14.2 8 14.2Z'/%3E%3Cpath d='M8 2.2L12.9 4.4C13.4 8.4 12.4 12.6 10.5 15.8L8 13.6L5.5 15.8C3.6 12.6 2.6 8.4 3.1 4.4Z'/%3E%3Cpath d='M8 3.6V13.2' fill='none' stroke-width='.6'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.fx[data-season="halloween"] .hwseason__sleeper { display: none; }
+
+/* ---- after scrolling (the compact header, 48rem and up): everything slims with the header and the bats are gone ---- */
+.header.is-compact .hwseason { --hw-lh: 11px; --hw-sky: 14px; --hw-ms: 16px; --hw-mt: 7px; --hw-bat: .8; }
+.header.is-compact .hwseason__bat { opacity: 0; }
+
+/* ---- phones: a finer line, a smaller moon, one bat ---- */
+@media (max-width: 47.99rem) {
+  .hwseason { --hw-lh: 11px; --hw-sky: 12px; --hw-ms: 12px; --hw-mt: 6px; --hw-bat: .7; --hw-by: 2px; --hw-bob: 2.5px; --hw-n: 0;
+    background: radial-gradient(12rem 6rem at 100% 0, rgba(91, 58, 110, .7), rgba(91, 58, 110, 0) 70%); }
+  .hwseason__bat--b { display: none !important; }
+  .hwseason__sleeper { left: 61%; }
+  .fx[data-season="halloween"] .hwseason__bat { animation-duration: 34s; }
+}
+
+/* ---- the narrowest phones: below 368px the Menu button reaches the gutter, so the moon tucks into the very corner, and below 340px it is left out ---- */
+@media (max-width: 22.99rem) { .hwseason { --hw-ms: 9px; --hw-mt: 3px; } .hwseason__moon { right: 3px; } }
+@media (max-width: 21.24rem) { .hwseason__moon { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { .hwseason, [data-season="halloween"] .hwseason, .hwseason * { transition: none; } }
+@media print, (forced-colors: active) { .hwseason { display: none; } }

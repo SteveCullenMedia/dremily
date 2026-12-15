@@ -8,6 +8,7 @@ import Footer from '../components/Footer.astro';
 import ContactBar from '../components/ContactBar.astro';
 import StructuredData from '../components/StructuredData.astro';
 import { SITE_URL, NOINDEX, practice } from '../data/site';
+import { LOADER as seasonJs } from '../seasons/files';   /* seasonal header themes: notes/seasons.md; empty when they are switched off */
 
 import siteCss from '../styles/site.css?url';
 import fxCss from '../styles/fx.css?url';
@@ -72,7 +73,7 @@ const imageAlt = 'Dr. Emily. Emily Wojniak-Heselton, PhD. Psychological Evaluati
 {page === 'media-contributions' && <link rel="stylesheet" href={mediaCss}>}
 <link rel="stylesheet" href={productionCss}>
 <slot name="head" />
-<script is:inline src={bootJs}></script>
+{seasonJs && <script is:inline src={seasonJs}></script>}<script is:inline src={bootJs}></script>
 {!noindex && <StructuredData />}
 </head>
 <body>

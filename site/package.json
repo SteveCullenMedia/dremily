@@ -11,7 +11,9 @@
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "check": "node tools/dom.mjs && node tools/layout.mjs && node tools/audit.mjs && node tools/motion.mjs && node tools/behaviour.mjs",
     "stats:dev": "ASTRO_TELEMETRY_DISABLED=1 WRANGLER_SEND_METRICS=false node tools/stats-dev.mjs",
-    "stats:test": "ASTRO_TELEMETRY_DISABLED=1 WRANGLER_SEND_METRICS=false node tools/stats-e2e.mjs"
+    "stats:test": "ASTRO_TELEMETRY_DISABLED=1 WRANGLER_SEND_METRICS=false node tools/stats-e2e.mjs",
+    "seasons:list": "node tools/seasons-list.mjs",
+    "seasons:test": "node tools/seasons-test.mjs"
   },
   "engines": {
     "node": ">=22"

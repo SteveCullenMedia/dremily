@@ -1,0 +1,81 @@
+/* Dr. Emily · seasonal header: Fourth of July, ivory and gold (June 27 to July 5).
+   Loaded only while this theme is showing: src/data/seasons.ts decides the dates and notes/seasons.md explains how.
+   Everything hangs off data-season on <html>. The layer (july4.html) is aria-hidden, sits behind the logo,
+   menu and buttons (z-index -1 inside .header__bar), takes no clicks and changes no size or position.
+   Motion runs only under html.fx, which is absent with reduced motion and when "Motion effects" is off. */
+/* two colours and seven small pictures (the star line, one star, five shells), used only by the decoration */
+.jseason {
+  --j4-ivory: #F4E7C5;
+  --j4-gold: #C9A75D;
+  --tile-stars: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 288 16%22 width=%22288%22 height=%2216%22%3E%3Cpath d=%22M34.2 8H87.6M104.4 8H157.8M178.2 8H231.6M248.4 8H288M0 8H13.8%22 fill=%22none%22 stroke=%22%23F4E7C5%22 stroke-opacity=%22.5%22 stroke-width=%22.8%22/%3E%3Cpath d=%22M24 2.75L25.41 6.51L29.42 6.69L26.28 9.19L27.35 13.06L24 10.84L20.65 13.06L21.72 9.19L18.58 6.69L22.59 6.51Z%22 fill=%22none%22 stroke=%22%23F4E7C5%22 stroke-width=%22.95%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M96 4.4L97.01 6.91L99.71 7.09L97.63 8.83L98.29 11.46L96 10.02L93.71 11.46L94.37 8.83L92.29 7.09L94.99 6.91Z%22 fill=%22%23C9A75D%22/%3E%3Cpath d=%22M168 2.75L169.41 6.51L173.42 6.69L170.28 9.19L171.35 13.06L168 10.84L164.65 13.06L165.72 9.19L162.58 6.69L166.59 6.51Z%22 fill=%22none%22 stroke=%22%23F4E7C5%22 stroke-width=%22.95%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M240 4.4L241.01 6.91L243.71 7.09L241.63 8.83L242.29 11.46L240 10.02L237.71 11.46L238.37 8.83L236.29 7.09L238.99 6.91Z%22 fill=%22%23C9A75D%22/%3E%3C/svg%3E");
+  --tile-star: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 2.75L9.41 6.51L13.42 6.69L10.28 9.19L11.35 13.06L8 10.84L4.65 13.06L5.72 9.19L2.58 6.69L6.59 6.51Z%22 fill=%22%23F4E7C5%22/%3E%3C/svg%3E");
+  --tile-peony: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cg fill=%22none%22 stroke=%22%23C9A75D%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M52 41.2L54.7 29.5M55.6 43L63.1 33.6M58.1 46.1L68.9 40.9M59 50L71 50M58.1 53.9L68.9 59.1M55.6 57L63.1 66.4M52 58.8L54.7 70.5M48 58.8L45.3 70.5M44.4 57L36.9 66.4M41.9 53.9L31.1 59.1M41 50L29 50M41.9 46.1L31.1 40.9M44.4 43L36.9 33.6M48 41.2L45.3 29.5%22 stroke-width=%221.1%22 opacity=%22.5%22/%3E%3Cpath d=%22M50 37L50 11.5M55.6 38.3L66.7 15.3M60.2 41.9L80.1 26M62.7 47.1L87.5 41.4M62.7 52.9L87.5 58.6M60.2 58.1L80.1 74M55.6 61.7L66.7 84.7M50 63L50 88.5M44.4 61.7L33.3 84.7M39.8 58.1L19.9 74M37.3 52.9L12.5 58.6M37.3 47.1L12.5 41.4M39.8 41.9L19.9 26M44.4 38.3L33.3 15.3%22 stroke-width=%221.4%22 opacity=%22.85%22/%3E%3Cg fill=%22%23F4E7C5%22 stroke=%22none%22%3E%3Ccircle cx=%2250%22 cy=%225.5%22 r=%222.1%22/%3E%3Ccircle cx=%2269.3%22 cy=%229.9%22 r=%222.1%22/%3E%3Ccircle cx=%2284.8%22 cy=%2222.3%22 r=%222.1%22/%3E%3Ccircle cx=%2293.4%22 cy=%2240.1%22 r=%222.1%22/%3E%3Ccircle cx=%2293.4%22 cy=%2259.9%22 r=%222.1%22/%3E%3Ccircle cx=%2284.8%22 cy=%2277.7%22 r=%222.1%22/%3E%3Ccircle cx=%2269.3%22 cy=%2290.1%22 r=%222.1%22/%3E%3Ccircle cx=%2250%22 cy=%2294.5%22 r=%222.1%22/%3E%3Ccircle cx=%2230.7%22 cy=%2290.1%22 r=%222.1%22/%3E%3Ccircle cx=%2215.2%22 cy=%2277.7%22 r=%222.1%22/%3E%3Ccircle cx=%226.6%22 cy=%2259.9%22 r=%222.1%22/%3E%3Ccircle cx=%226.6%22 cy=%2240.1%22 r=%222.1%22/%3E%3Ccircle cx=%2215.2%22 cy=%2222.3%22 r=%222.1%22/%3E%3Ccircle cx=%2230.7%22 cy=%229.9%22 r=%222.1%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --tile-chrys: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cg fill=%22none%22 stroke=%22%23C9A75D%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M50 13L50 42M56.3 24.3L51.7 43.2M67.2 17.2L53.7 42.9M67.6 30.2L54.6 44.8M80.5 29L56.6 45.5M74.8 40.6L56.5 47.5M86.7 45.5L57.9 49M76.3 53.2L56.9 50.8M84.6 63.1L57.5 52.8M71.8 65.1L55.8 54M74.5 77.7L55.3 56M62.3 73.5L53.3 56.2M58.9 85.9L51.9 57.8M50 76.5L50 57M41.1 85.9L48.1 57.8M37.7 73.5L46.7 56.2M25.5 77.7L44.7 56M28.2 65.1L44.2 54M15.4 63.1L42.5 52.8M23.7 53.2L43.1 50.8M13.3 45.5L42.1 49M25.2 40.6L43.5 47.5M19.5 29L43.4 45.5M32.4 30.2L45.4 44.8M32.8 17.2L46.3 42.9M43.7 24.3L48.3 43.2%22 stroke-width=%221%22 opacity=%22.7%22 stroke-dasharray=%2215 2 5 2.5 2 3 1 99%22/%3E%3Cpath d=%22M50 10.5L50 3.5M56.9 21.8L58 17.5M68.4 15L71.6 8.8M69.2 28.3L72.2 24.9M82.5 27.6L88.3 23.6M77.1 39.7L81.3 38.1M89.2 45.2L96.2 44.4M78.8 53.5L83.3 54M86.9 64L93.5 66.5M73.9 66.5L77.6 69M76.2 79.6L80.8 84.8M63.5 75.7L65.6 79.7M59.5 88.4L61.1 95.1M50 79L50 83.5M40.5 88.4L38.9 95.1M36.5 75.7L34.4 79.7M23.8 79.6L19.2 84.8M26.1 66.5L22.4 69M13.1 64L6.5 66.5M21.2 53.5L16.7 54M10.8 45.2L3.8 44.4M22.9 39.7L18.7 38.1M17.5 27.6L11.7 23.6M30.8 28.3L27.8 24.9M31.6 15L28.4 8.8M43.1 21.8L42 17.5%22 stroke=%22%23F4E7C5%22 stroke-width=%221.3%22/%3E%3C/g%3E%3C/svg%3E");
+  --tile-willow: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cg fill=%22none%22 stroke=%22%23C9A75D%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M44.3 29.5Q9.6 26.2 6.7 66.2M46.4 29.1Q23.9 23.4 21.2 56.4M45.7 27.9Q19.5 15.3 17.3 55.3M47.8 28.2Q34.6 17.3 33 50.3M48.4 27Q38.7 8.9 37.9 48.9M50 27.9Q50 15 50 48M51.6 27Q61.3 8.9 62.1 48.9M52.2 28.2Q65.4 17.3 67 50.3M54.3 27.9Q80.5 15.3 82.7 55.3M53.6 29.1Q76.1 23.4 78.8 56.4M55.7 29.5Q90.4 26.2 93.3 66.2M53.9 30.5Q78.1 33.6 81 66.6M44.4 30.7Q10.2 35.3 7.3 75.3%22 stroke-width=%221.15%22 opacity=%22.85%22 stroke-dasharray=%2219 1.8 6 2 4.5 2.3 3.5 2.6 2.5 2.9 2 3.1 1.5 3.3 1.2 3.5 1 3.7 1 99%22/%3E%3Cg fill=%22%23F4E7C5%22 stroke=%22none%22%3E%3Ccircle cx=%226.7%22 cy=%2267.7%22 r=%221.2%22/%3E%3Ccircle cx=%2221.2%22 cy=%2257.9%22 r=%221.2%22/%3E%3Ccircle cx=%2217.3%22 cy=%2256.8%22 r=%221.2%22/%3E%3Ccircle cx=%2233%22 cy=%2251.8%22 r=%221.2%22/%3E%3Ccircle cx=%2237.9%22 cy=%2250.4%22 r=%221.2%22/%3E%3Ccircle cx=%2250%22 cy=%2249.5%22 r=%221.2%22/%3E%3Ccircle cx=%2262.1%22 cy=%2250.4%22 r=%221.2%22/%3E%3Ccircle cx=%2267%22 cy=%2251.8%22 r=%221.2%22/%3E%3Ccircle cx=%2282.7%22 cy=%2256.8%22 r=%221.2%22/%3E%3Ccircle cx=%2278.8%22 cy=%2257.9%22 r=%221.2%22/%3E%3Ccircle cx=%2293.3%22 cy=%2267.7%22 r=%221.2%22/%3E%3Ccircle cx=%2281%22 cy=%2268.1%22 r=%221.2%22/%3E%3Ccircle cx=%227.3%22 cy=%2276.8%22 r=%221.2%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --tile-ring: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cg fill=%22none%22 stroke=%22%23C9A75D%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M50 17.5L50 11.5M60 19.1L61.9 13.4M69.1 23.7L72.6 18.9M76.3 30.9L81.1 27.4M80.9 40L86.6 38.1M82.5 50L88.5 50M80.9 60L86.6 61.9M76.3 69.1L81.1 72.6M69.1 76.3L72.6 81.1M60 80.9L61.9 86.6M50 82.5L50 88.5M40 80.9L38.1 86.6M30.9 76.3L27.4 81.1M23.7 69.1L18.9 72.6M19.1 60L13.4 61.9M17.5 50L11.5 50M19.1 40L13.4 38.1M23.7 30.9L18.9 27.4M30.9 23.7L27.4 18.9M40 19.1L38.1 13.4%22 stroke-width=%221.5%22 opacity=%22.9%22/%3E%3Cg fill=%22%23F4E7C5%22 stroke=%22none%22%3E%3Ccircle cx=%2250%22 cy=%226%22 r=%221.8%22/%3E%3Ccircle cx=%2275.9%22 cy=%2214.4%22 r=%221.8%22/%3E%3Ccircle cx=%2291.8%22 cy=%2236.4%22 r=%221.8%22/%3E%3Ccircle cx=%2291.8%22 cy=%2263.6%22 r=%221.8%22/%3E%3Ccircle cx=%2275.9%22 cy=%2285.6%22 r=%221.8%22/%3E%3Ccircle cx=%2250%22 cy=%2294%22 r=%221.8%22/%3E%3Ccircle cx=%2224.1%22 cy=%2285.6%22 r=%221.8%22/%3E%3Ccircle cx=%228.2%22 cy=%2263.6%22 r=%221.8%22/%3E%3Ccircle cx=%228.2%22 cy=%2236.4%22 r=%221.8%22/%3E%3Ccircle cx=%2224.1%22 cy=%2214.4%22 r=%221.8%22/%3E%3C/g%3E%3Cg fill=%22%23C9A75D%22 stroke=%22none%22 opacity=%22.75%22%3E%3Ccircle cx=%2250%22 cy=%2240.5%22 r=%221.3%22/%3E%3Ccircle cx=%2257.4%22 cy=%2244.1%22 r=%221.3%22/%3E%3Ccircle cx=%2259.3%22 cy=%2252.1%22 r=%221.3%22/%3E%3Ccircle cx=%2254.1%22 cy=%2258.6%22 r=%221.3%22/%3E%3Ccircle cx=%2245.9%22 cy=%2258.6%22 r=%221.3%22/%3E%3Ccircle cx=%2240.7%22 cy=%2252.1%22 r=%221.3%22/%3E%3Ccircle cx=%2242.6%22 cy=%2244.1%22 r=%221.3%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --tile-cross: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cg fill=%22none%22 stroke=%22%23C9A75D%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M50 41L50 24M57.8 45.5L72.5 37M57.8 54.5L72.5 63M50 59L50 76M42.2 54.5L27.5 63M42.2 45.5L27.5 37%22 stroke-width=%221.3%22 opacity=%22.55%22 stroke-dasharray=%229 2 3 2 1.5 99%22/%3E%3Cpath d=%22M52.1 12.9L56.4 8.6M52.1 17.1L56.4 21.4M47.9 17.1L43.6 21.4M47.9 12.9L43.6 8.6M83.2 33.3L89 34.8M79.5 35.4L78 41.2M77.4 31.7L71.6 30.2M81.1 29.6L82.6 23.8M81.1 70.4L82.6 76.2M77.4 68.3L71.6 69.8M79.5 64.6L78 58.8M83.2 66.7L89 65.2M47.9 87.1L43.6 91.4M47.9 82.9L43.6 78.6M52.1 82.9L56.4 78.6M52.1 87.1L56.4 91.4M16.8 66.7L11 65.2M20.5 64.6L22 58.8M22.6 68.3L28.4 69.8M18.9 70.4L17.4 76.2M18.9 29.6L17.4 23.8M22.6 31.7L28.4 30.2M20.5 35.4L22 41.2M16.8 33.3L11 34.8%22 stroke=%22%23F4E7C5%22 stroke-width=%221.5%22/%3E%3Cg fill=%22%23F4E7C5%22 stroke=%22none%22%3E%3Ccircle cx=%2250%22 cy=%2215%22 r=%221.5%22/%3E%3Ccircle cx=%2280.3%22 cy=%2232.5%22 r=%221.5%22/%3E%3Ccircle cx=%2280.3%22 cy=%2267.5%22 r=%221.5%22/%3E%3Ccircle cx=%2250%22 cy=%2285%22 r=%221.5%22/%3E%3Ccircle cx=%2219.7%22 cy=%2267.5%22 r=%221.5%22/%3E%3Ccircle cx=%2219.7%22 cy=%2232.5%22 r=%221.5%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+[data-season="july4"] .header__bar { isolation: isolate; }
+.jseason { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity .6s, visibility 0s .6s; --gh: 13px; --edge: 2px; --fade: 3rem; }
+[data-season="july4"] .jseason { visibility: visible; opacity: 1; transition: opacity .6s; }
+@media (max-width: 30rem) { :root .jseason { --gh: 8px; --edge: 1px; --fade: 1rem; } }
+.header.is-compact .jseason { --gh: 7px; --edge: 1px; }
+
+/* the star line: one small repeating picture (a hairline with four stars on it), fading out at both ends */
+.jseason__stars { --period: calc(var(--gh) * 18); position: absolute; left: 0; right: 0; bottom: var(--edge); height: var(--gh); background: var(--tile-stars) left bottom / auto 100% repeat-x; transition: height .3s var(--ease), bottom .3s var(--ease);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); mask: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
+
+/* the shimmer: each outlined star has a solid twin lying on it, invisible at rest; under .fx the twins
+   fill and empty slowly, each on its own beat, so a few stars are lit at any moment */
+.jseason__glint { position: absolute; bottom: 0; left: calc(var(--period) * (.5 * var(--i) + .08333) - var(--gh) / 2); width: var(--gh); height: var(--gh); opacity: 0; background: var(--tile-star) center / contain no-repeat; }
+.fx[data-season="july4"] .jseason__glint { animation: j4-glint 9s ease-in-out calc(var(--i) * -3.7s) infinite; }
+@keyframes j4-glint { 0%, 30%, 100% { opacity: 0; scale: .92; } 52%, 60% { opacity: .9; scale: 1.08; } }
+
+/* the fireworks: five kinds of shell, each one small picture in gold line with ivory sparks.
+   Each element is one firework: ::after is the thin trail that rises to the burst point, ::before is the shell.
+   A shell opens in half a second, hangs, then fades slowly as it sinks (the willow also lengthens as it falls).
+   Seven places on a desktop, three on a phone. They share one 24 second cycle and start 3.4 seconds apart;
+   one firework lasts 6.5 seconds from launch to gone, so no more than two are ever in view (one on a phone). */
+.jseason__sky { position: absolute; inset: 0; transition: opacity .4s; }
+.jseason__burst { --d: var(--s); --r: var(--rise); --cy: .5; position: absolute; left: var(--x); top: var(--y); width: var(--d); height: var(--d); margin: calc(var(--d) * var(--cy) * -1) 0 0 calc(var(--d) / -2); }
+@media (max-width: 30rem) { :root .jseason__burst { --d: var(--ps); --r: var(--prise); left: var(--px); top: var(--py); } }
+@media (max-width: 30rem) { :root .jseason__burst--wide { display: none; } }
+.jseason__burst--peony { --shell: var(--tile-peony); }
+.jseason__burst--chrys { --shell: var(--tile-chrys); }
+.jseason__burst--ring { --shell: var(--tile-ring); }
+.jseason__burst--cross { --shell: var(--tile-cross); }
+.jseason__burst--willow { --shell: var(--tile-willow); --cy: .3; }   /* the willow bursts near the top of its picture and hangs below */
+.jseason__burst::before, .jseason__burst::after { content: ""; position: absolute; opacity: 0; }
+.jseason__burst::before { inset: 0; background: var(--shell) center / contain no-repeat; transform-origin: 50% calc(var(--cy) * 100%); }
+.jseason__burst::after { left: calc(50% - .75px); top: calc(var(--cy) * 100%); width: 1.5px; height: 12px; border-radius: 1px; background: linear-gradient(var(--j4-ivory), var(--j4-gold) 35%, transparent); transform-origin: 50% 0; }
+/* at rest (reduced motion, or "Motion effects" off): three shells stay open, very faint, as a still pattern (two on a phone) */
+[data-season="july4"]:not(.fx) :is(.jseason__burst--still, .jseason__burst--still-d)::before { opacity: calc(var(--o) * .5); }
+@media (max-width: 30rem) { [data-season="july4"]:not(.fx):root .jseason__burst--still-d::before { opacity: 0; } }
+@media (max-width: 30rem) { [data-season="july4"]:not(.fx):root .jseason__burst--still-p::before { opacity: calc(var(--o) * .5); } }
+.fx[data-season="july4"] .jseason__burst::before { animation: j4-shell 24s linear calc(var(--n) * -3.43s) infinite; }
+.fx[data-season="july4"] .jseason__burst--willow::before { animation-name: j4-willow; }
+.fx[data-season="july4"] .jseason__burst::after { animation: j4-rise 24s linear calc(var(--n) * -3.43s) infinite; }
+@keyframes j4-rise {
+  0% { opacity: 0; translate: 0 var(--r); scale: 1 1; animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  .5% { opacity: calc(var(--o) * .9); }
+  2.4% { opacity: calc(var(--o) * .9); translate: 0 0; scale: 1 .6; }
+  2.9%, 100% { opacity: 0; translate: 0 0; scale: 1 .2; }
+}
+@keyframes j4-shell {
+  0%, 2.5% { opacity: 0; scale: .1; translate: 0 0; animation-timing-function: cubic-bezier(.1, .75, .2, 1); }
+  3.1% { opacity: var(--o); }
+  4.6% { opacity: var(--o); scale: 1; translate: 0 0; animation-timing-function: linear; }
+  12% { opacity: calc(var(--o) * .86); scale: 1.03; translate: 0 2px; }
+  27%, 100% { opacity: 0; scale: 1.06; translate: 0 7px; }
+}
+@keyframes j4-willow {
+  0%, 2.5% { opacity: 0; scale: .1; translate: 0 0; animation-timing-function: cubic-bezier(.1, .75, .2, 1); }
+  3.1% { opacity: var(--o); }
+  4.6% { opacity: var(--o); scale: 1; translate: 0 0; animation-timing-function: linear; }
+  12% { opacity: calc(var(--o) * .9); scale: 1.02 1.1; translate: 0 2px; }
+  27%, 100% { opacity: 0; scale: 1.04 1.26; translate: 0 6px; }
+}
+.header.is-compact .jseason__sky { opacity: 0; }   /* once the reader is scrolling, the fireworks stop; only the star line stays */
+@media (prefers-reduced-motion: reduce) { .jseason, .jseason__stars, .jseason__sky { transition: none; } }
+/* added for the site, as the other themes have it: no decoration on paper or in forced colours */
+@media print, (forced-colors: active) { .jseason { display: none; } }
