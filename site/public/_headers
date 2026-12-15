@@ -18,6 +18,11 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Seasonal header themes (notes/seasons.md): the same arrangement. Each file name carries a hash of
+# its contents, and the pages name the current files, so these too can be kept for a year.
+/seasons/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # Photos, logos and icons keep plain names, so they are kept for a day and then checked again.
 /img/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800

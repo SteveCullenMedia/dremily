@@ -63,6 +63,8 @@ site/
     favicon-32.png, apple-touch-icon.png
   src/
     data/site.ts          site address, the noindex flag, the practice's name, address and phone
+    data/seasons.ts       seasonal header themes: the master switch and the dates (notes/seasons.md)
+    seasons/              each theme's stylesheet and layer, and the date rules
     layouts/Base.astro    the one layout: <head>, header, <main>, footer, contact bar, scripts
     components/
       Header.astro        header and navigation (aria-current on the current page only)
@@ -88,6 +90,18 @@ Stylesheets, scripts and fonts are emitted to `dist/_astro/` with a hash of thei
 - Words and markup: the page files in `src/pages/` and the components. They are plain HTML inside Astro files.
 - Something not yet confirmed by Dr. Emily stays wrapped in `<span class="tbc">…</span>`; a whole block that must stay hidden takes the class `only-tbc`. `python3 tools/open-items.py` lists them all with file and line (NOTES.md is written from that list).
 - The brand rules of 0.4.2 stand: Playfair Display and Jost, deep green `#384E31`, sage `#627B5A`, cream `#FEFCF3`, square corners, the sprig. Always "Dr. Emily". No remote files. See `concepts/v0-4-2/README.md` for the component classes and the motion kit.
+
+## Seasonal header themes
+
+Eleven small decorations dress the header for a few days around a holiday (New Year's Day to Christmas) and take themselves off again. The date, in Ohio time, decides in the visitor's browser, so no deploy is needed on the day. The master switch and every date range are in one file, `src/data/seasons.ts`; the plain-language guide is [notes/seasons.md](notes/seasons.md).
+
+```bash
+npm run seasons:list      # each theme's dates for this year and next, and today's pick
+npm run seasons:test      # the date rules, tested
+SITE_SEASONS=off npm run build   # a build with no themes in it at all (the same as enabled = false)
+```
+
+Add `?season=christmas` (or any theme's name, `off`, or a date such as `2027-10-27`) to a page's address to preview. The browser checks are `tools/seasons-check.mjs`, `tools/seasons-contrast.mjs`, `tools/seasons-smooth.mjs` and `tools/seasons-off.mjs` (notes/seasons.md, section 6).
 
 ## Checking against 0.4.2
 

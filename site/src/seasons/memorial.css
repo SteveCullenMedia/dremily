@@ -1,0 +1,94 @@
+/* Dr. Emily · seasonal header: Memorial Day, "Field's edge" (the seven days before the last Monday of May, and that Monday).
+   Loaded only while this theme is showing: src/data/seasons.ts decides the dates and notes/seasons.md explains how.
+   Everything hangs off data-season on <html>. The layer (memorial.html) is aria-hidden, sits behind the logo,
+   menu and buttons (z-index -1 inside .header__bar), takes no clicks and changes no size or position.
+   Motion runs only under html.fx, which is absent with reduced motion and when "Motion effects" is off. */
+[data-season="memorial"] .header__bar { isolation: isolate; }
+.mdseason { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity .6s, visibility 0s .6s;
+  --md-ivory: 241, 230, 207;   /* the line, the seed heads */
+  --md-edge: 1px;              /* the line's distance from the header's lower edge */
+  --md-k: 1;                   /* size of the planting: 1 on a desktop, smaller on a phone and after scrolling */
+  --md-reach: 1;               /* how far a loose petal is carried */
+  --md-fade: 3rem;             /* the line fades out at both ends */
+  /* the seven small drawings: open poppy, poppy in profile, bud, seed head, loose petal, stem, stem with a leaf */
+  --md-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cellipse cx='3.4' cy='6.2' rx='3.1' ry='3.8' fill='%23983A2C'/%3E%3Cellipse cx='8.6' cy='5.9' rx='3.1' ry='3.8' fill='%23983A2C'/%3E%3Cellipse cx='6.1' cy='8.3' rx='3.9' ry='3' fill='%23C4513F'/%3E%3Cellipse cx='5.9' cy='3.7' rx='4.1' ry='3.2' fill='%23C4513F'/%3E%3Cpath d='M2.8 2.8Q5.9 .5 9 2.7' fill='none' stroke='%23E08672' stroke-width='.75' stroke-linecap='round'/%3E%3Ccircle cx='6' cy='6' r='2.2' fill='%231B2540' opacity='.28'/%3E%3Ccircle cx='6' cy='6' r='1.4' fill='%231B2540'/%3E%3C/svg%3E");
+  --md-cup: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cellipse cx='6' cy='4.7' rx='4.7' ry='2.5' fill='%23983A2C'/%3E%3Cellipse cx='6' cy='4.5' rx='1.9' ry='.85' fill='%231B2540'/%3E%3Cpath d='M1.2 4.4Q1.1 10.5 6 10.9Q10.9 10.5 10.8 4.4Q9.3 6.2 7.8 4.2Q6 6.4 4.2 4.2Q2.7 6.2 1.2 4.4Z' fill='%23C4513F'/%3E%3Cpath d='M2 6.2Q2.3 9.2 4.7 10.2' fill='none' stroke='%23E08672' stroke-width='.75' stroke-linecap='round'/%3E%3C/svg%3E");
+  --md-bud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 12V7.2Q6 2.3 8.5 2.3Q10.1 2.3 10.1 4.3' fill='none' stroke='%23A7BBA1' stroke-width='1' stroke-linecap='round'/%3E%3Cellipse cx='10' cy='6.7' rx='1.75' ry='2.7' fill='%23A7BBA1'/%3E%3Cpath d='M10.1 4.9Q11 6.8 10 9.1' fill='none' stroke='%23C4513F' stroke-width='.85' stroke-linecap='round'/%3E%3C/svg%3E");
+  --md-pod: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cg fill='none' stroke='%23F1E6CF' stroke-linecap='round' stroke-linejoin='round' opacity='.85'%3E%3Cpath d='M3.9 4.9Q2.5 8.4 6 10.8Q9.5 8.4 8.1 4.9' stroke-width='.9'/%3E%3Cpath d='M3.3 4.7H8.7' stroke-width='1'/%3E%3Cpath d='M4.4 4.4 4 3.3M6 4.4V3M7.6 4.4 8 3.3' stroke-width='.7'/%3E%3C/g%3E%3C/svg%3E");
+  --md-petal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M1 4.7Q1.3.9 5.4 1Q9.5 1.3 9 4.5Q8.3 7.4 4.8 7Q1.2 6.8 1 4.7Z' fill='%23E08672'/%3E%3Cpath d='M1.6 4.8Q3.4 3.9 5 4.6' fill='none' stroke='%23983A2C' stroke-width='.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --md-stem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 100' preserveAspectRatio='none'%3E%3Cpath d='M3 100C1.3 70 4.7 36 3 0' fill='none' stroke='%23A7BBA1' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --md-stem-leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 100' preserveAspectRatio='none'%3E%3Cpath d='M2.8 84Q-.6 74 .5 58Q3.6 68 2.8 84Z' fill='%23A7BBA1' opacity='.85'/%3E%3Cpath d='M3 100C1.3 70 4.7 36 3 0' fill='none' stroke='%23A7BBA1' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+[data-season="memorial"] .mdseason { visibility: visible; opacity: 1; transition: opacity .6s; }
+@media (max-width: 30rem) { :root .mdseason { --md-k: .7; --md-reach: .5; --md-fade: 1rem; } }
+.header.is-compact .mdseason { --md-k: .5; }
+
+/* the line: one ivory hairline along the lower edge, fading out at both ends */
+.mdseason__line { position: absolute; left: 0; right: 0; bottom: var(--md-edge); height: 1px; background: rgba(var(--md-ivory), .5); transition: bottom .3s var(--ease);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 var(--md-fade), #000 calc(100% - var(--md-fade)), transparent); mask: linear-gradient(90deg, transparent, #000 var(--md-fade), #000 calc(100% - var(--md-fade)), transparent); }
+
+/* the planting (direction A): poppies standing on the line in loose groups. Each stem is one empty element:
+   ::before is the stem, a fine line that stretches to the height asked for; ::after is what it carries.
+   --x is the group's place along the header, --dx the stem's place in its group, --h its height (17px at most). */
+.mdseason__field, .mdseason__air { position: absolute; left: 0; right: 0; bottom: calc(var(--md-edge) + 1px); height: 0; transition: bottom .3s var(--ease), opacity .4s; }
+.mdseason__stem { --hd: 8px; --top: calc(var(--hd) * .55); position: absolute; left: calc(var(--x) + var(--dx, 0px) * var(--md-k)); bottom: 0; width: 12px; height: var(--h); margin-left: -6px; transform-origin: 50% 100%; scale: var(--md-k); transition: scale .3s var(--ease), left .3s var(--ease); }
+.mdseason__stem::before, .mdseason__stem::after { content: ""; position: absolute; }
+.mdseason__stem::before { left: 3px; width: 6px; top: var(--top); bottom: 0; background: var(--md-stem) center / 100% 100% no-repeat; }
+.mdseason__stem::after { left: calc(50% - var(--hd) / 2); top: 0; width: var(--hd); height: var(--hd); background: var(--md-open) center / contain no-repeat; }
+.mdseason__stem--cup { --top: calc(var(--hd) * .86); }
+.mdseason__stem--cup::after { background-image: var(--md-cup); }
+.mdseason__stem--bud { --top: calc(var(--hd) - 1px); }
+.mdseason__stem--bud::after { background-image: var(--md-bud); }
+.mdseason__stem--pod { --top: calc(var(--hd) * .84); }
+.mdseason__stem--pod::after { background-image: var(--md-pod); }
+.mdseason__stem--leaf::before { background-image: var(--md-stem-leaf); }
+.mdseason__stem--flip { scale: calc(var(--md-k) * -1) var(--md-k); }   /* the same drawing, turned the other way */
+/* a petal or two already lying on the line */
+.mdseason__fallen { position: absolute; left: calc(var(--x) + var(--dx, 0px) * var(--md-k)); bottom: 0; width: 6px; height: 3.5px; margin-left: -3px; opacity: .8; background: var(--md-petal) center / contain no-repeat; transform-origin: 50% 100%; rotate: var(--r, 0deg); scale: var(--md-k); transition: scale .3s var(--ease), left .3s var(--ease); }
+/* a phone has room for fewer: the stems marked --wide are left out, and the groups stand at --px */
+@media (max-width: 30rem) { :root :is(.mdseason__stem, .mdseason__fallen, .mdseason__petal) { left: calc(var(--px) + var(--pdx, var(--dx, 0px)) * var(--md-k)); } }
+@media (max-width: 30rem) { :root .mdseason__stem { height: var(--ph, var(--h)); } }
+@media (max-width: 30rem) { :root :is(.mdseason__stem--wide, .mdseason__fallen--wide, .mdseason__petal--wide) { display: none; } }
+
+/* the loose petal: it starts on the head of one tall poppy, is carried a little way and comes down on the line */
+.mdseason__petal { --md-drop: calc((var(--h) - 7px) * var(--md-k)); position: absolute; left: calc(var(--x) + var(--dx, 0px) * var(--md-k)); bottom: var(--md-drop); width: 6px; height: 4.5px; margin-left: -3px; opacity: 0; background: var(--md-petal) center / contain no-repeat; scale: calc(.5 + var(--md-k) * .5); }
+@media (max-width: 30rem) { :root .mdseason__petal { --md-drop: calc((var(--ph) - 7px) * var(--md-k)); } }
+.header.is-compact .mdseason__air { opacity: 0; }   /* once the reader is scrolling, no petals; the poppies stay, smaller */
+
+/* the motion, under .fx only.
+   The breeze: every 24 seconds each stem leans a few degrees and springs back, one after another from left to right
+   (--w is each stem's turn, --a how far it leans; buds lean most).
+   The petal: as the breeze passes, one petal comes loose and comes down on the line in about six seconds.
+   Three poppies take it in turn (two on a phone, so there every third breeze carries none). Never more than one petal at a time.
+   After that everything is still until the next breeze: about fourteen seconds in every twenty-four. */
+@media (prefers-reduced-motion: no-preference) {
+  .fx[data-season="memorial"] .mdseason__stem { animation: md-breeze 24s ease-in-out calc(var(--w) * 1s) infinite; }
+  .fx[data-season="memorial"] .mdseason__petal { animation: md-petal 72s linear calc(var(--w) * 1s + var(--n) * 24s + .7s) infinite; }
+  @media (max-width: 30rem) { .fx:root[data-season="memorial"] .mdseason__stem { animation-delay: calc(var(--pw) * 1s); } }
+  @media (max-width: 30rem) { .fx:root[data-season="memorial"] .mdseason__petal { animation-delay: calc(var(--pw) * 1s + var(--n) * 24s + .7s); } }
+}
+@keyframes md-breeze {
+  0%, 19%, 100% { rotate: 0deg; }
+  3.75% { rotate: calc(var(--a) * 1deg); }
+  7.9% { rotate: calc(var(--a) * -.4deg); }
+  12% { rotate: calc(var(--a) * .2deg); }
+  15.7% { rotate: calc(var(--a) * -.08deg); }
+}
+@keyframes md-petal {
+  0% { opacity: 0; translate: calc(0px * var(--md-reach)) calc(0 * var(--md-drop)); rotate: 0deg; }
+  0.8% { opacity: 0.92; translate: calc(20px * var(--md-reach)) calc(.017 * var(--md-drop)); rotate: 41deg; }
+  1.6% { opacity: 0.92; translate: calc(39px * var(--md-reach)) calc(.055 * var(--md-drop)); rotate: 69deg; }
+  2.4% { opacity: 0.92; translate: calc(57px * var(--md-reach)) calc(.110 * var(--md-drop)); rotate: 81deg; }
+  3.2% { opacity: 0.92; translate: calc(72px * var(--md-reach)) calc(.179 * var(--md-drop)); rotate: 84deg; }
+  4% { opacity: 0.92; translate: calc(86px * var(--md-reach)) calc(.262 * var(--md-drop)); rotate: 92deg; }
+  4.8% { opacity: 0.92; translate: calc(99px * var(--md-reach)) calc(.357 * var(--md-drop)); rotate: 115deg; }
+  5.6% { opacity: 0.92; translate: calc(109px * var(--md-reach)) calc(.464 * var(--md-drop)); rotate: 152deg; }
+  6.4% { opacity: 0.92; translate: calc(117px * var(--md-reach)) calc(.582 * var(--md-drop)); rotate: 195deg; }
+  7.2% { opacity: 0.92; translate: calc(124px * var(--md-reach)) calc(.711 * var(--md-drop)); rotate: 228deg; }
+  8% { opacity: 0.92; translate: calc(128px * var(--md-reach)) calc(.850 * var(--md-drop)); rotate: 245deg; }
+  8.8% { opacity: 0.75; translate: calc(130px * var(--md-reach)) calc(1 * var(--md-drop)); rotate: 250deg; }
+  10.0%, 100% { opacity: 0; translate: calc(130px * var(--md-reach)) var(--md-drop); rotate: 250deg; }
+}
+@media (prefers-reduced-motion: reduce) { .mdseason, .mdseason__line, .mdseason__field, .mdseason__air, .mdseason__stem, .mdseason__fallen { transition: none; } }
+/* added for the site, as the other themes have it: no decoration on paper or in forced colours */
+@media print, (forced-colors: active) { .mdseason { display: none; } }

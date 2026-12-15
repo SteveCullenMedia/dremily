@@ -1,0 +1,91 @@
+/* Dr. Emily · seasonal header: St. Patrick's Day, "Plait" (March 10 to March 17).
+   Loaded only while this theme is showing: src/data/seasons.ts decides the dates and notes/seasons.md explains how.
+   Everything hangs off data-season on <html>. The layer (stpatrick.html) is aria-hidden, sits behind the logo,
+   menu and buttons (z-index -1 inside .header__bar), takes no clicks and changes no size or position.
+   Motion runs only under html.fx, which is absent with reduced motion and when "Motion effects" is off. */
+[data-season="stpatrick"] {
+  /* three seasonal colours, used only by the decoration */
+  --st-emerald: #3ECC80;   /* the clovers: a clear emerald, well away from the header's own deep olive green */
+  --st-gold: #E6CF8B;      /* the plait and the lucky clover: a pale gold */
+  --st-light: #FFF7DA;     /* the light that runs along the plait, and the glint */
+  /* six small drawings, used as masks so the colours above can be changed in one place */
+  --st-plait: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 14' preserveAspectRatio='none'%3E%3Cpath d='M-3 7.9L-.9 8.9L1.1 10M4.9 11.7L6.9 12.3L9 12.5L11 12.3L13 11.8L15 10.9L17.1 9.9L19.1 8.8M22.9 7.1L24.9 6.5L27 6.3L29 6.5L31 7L33 7.9L35.1 8.9L37.1 10M-3 12.5L-1 12.3L1 11.8L3.1 10.9L5.1 9.9L7.1 8.8M10.9 7.1L12.9 6.5L15 6.3L17 6.5L19 7L21 7.9L23.1 8.9L25.1 10M28.9 11.7L30.9 12.3L32.9 12.5L35 12.3L37 11.8L39 11M-1.1 7.1L.9 6.5L3 6.3L5 6.5L7 7L9 7.9L11.1 8.9L13.1 10M16.9 11.7L18.9 12.3L21 12.5L23 12.3L25 11.8L27 10.9L29.1 9.9L31.1 8.8M34.9 7.1L37 6.5L39 6.3' fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --st-clover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23000' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round' fill='%23000' fill-opacity='0.22'%3E%3Cpath d='M12 11.2Q12.4 17.5 15.6 22.6' fill='none'/%3E%3Cg transform='translate(12 11.2) scale(0.9)'%3E%3Cpath d='M0 0C-1.6-2.2-5-3.6-5-6.6C-5-8.6-3.5-9.8-2-9.8C-1-9.8-.3-9.1 0-8C.3-9.1 1-9.8 2-9.8C3.5-9.8 5-8.6 5-6.6C5-3.6 1.6-2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0C-1.6-2.2-5-3.6-5-6.6C-5-8.6-3.5-9.8-2-9.8C-1-9.8-.3-9.1 0-8C.3-9.1 1-9.8 2-9.8C3.5-9.8 5-8.6 5-6.6C5-3.6 1.6-2.2 0 0Z' transform='rotate(118)'/%3E%3Cpath d='M0 0C-1.6-2.2-5-3.6-5-6.6C-5-8.6-3.5-9.8-2-9.8C-1-9.8-.3-9.1 0-8C.3-9.1 1-9.8 2-9.8C3.5-9.8 5-8.6 5-6.6C5-3.6 1.6-2.2 0 0Z' transform='rotate(-118)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --st-clover4: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23000' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round' fill='%23000' fill-opacity='0.3'%3E%3Cpath d='M12 10.8Q12.2 17.5 14.4 23' fill='none'/%3E%3Cg transform='translate(12 10.8) scale(0.86)'%3E%3Cpath d='M0 0C-1.6-2.2-5-3.6-5-6.6C-5-8.6-3.5-9.8-2-9.8C-1-9.8-.3-9.1 0-8C.3-9.1 1-9.8 2-9.8C3.5-9.8 5-8.6 5-6.6C5-3.6 1.6-2.2 0 0Z' transform='rotate(45)'/%3E%3Cpath d='M0 0C-1.6-2.2-5-3.6-5-6.6C-5-8.6-3.5-9.8-2-9.8C-1-9.8-.3-9.1 0-8C.3-9.1 1-9.8 2-9.8C3.5-9.8 5-8.6 5-6.6C5-3.6 1.6-2.2 0 0Z' transform='rotate(135)'/%3E%3Cpath d='M0 0C-1.6-2.2-5-3.6-5-6.6C-5-8.6-3.5-9.8-2-9.8C-1-9.8-.3-9.1 0-8C.3-9.1 1-9.8 2-9.8C3.5-9.8 5-8.6 5-6.6C5-3.6 1.6-2.2 0 0Z' transform='rotate(225)'/%3E%3Cpath d='M0 0C-1.6-2.2-5-3.6-5-6.6C-5-8.6-3.5-9.8-2-9.8C-1-9.8-.3-9.1 0-8C.3-9.1 1-9.8 2-9.8C3.5-9.8 5-8.6 5-6.6C5-3.6 1.6-2.2 0 0Z' transform='rotate(315)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --st-sprig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23000' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round' fill='%23000' fill-opacity='0'%3E%3Cpath d='M12 11.2Q12.4 17.5 15.6 22.6' fill='none'/%3E%3Cg transform='translate(12 11.2) scale(0.9)'%3E%3Cpath d='M0 0C-1.6-2.2-5-3.6-5-6.6C-5-8.6-3.5-9.8-2-9.8C-1-9.8-.3-9.1 0-8C.3-9.1 1-9.8 2-9.8C3.5-9.8 5-8.6 5-6.6C5-3.6 1.6-2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0C-1.6-2.2-5-3.6-5-6.6C-5-8.6-3.5-9.8-2-9.8C-1-9.8-.3-9.1 0-8C.3-9.1 1-9.8 2-9.8C3.5-9.8 5-8.6 5-6.6C5-3.6 1.6-2.2 0 0Z' transform='rotate(118)'/%3E%3Cpath d='M0 0C-1.6-2.2-5-3.6-5-6.6C-5-8.6-3.5-9.8-2-9.8C-1-9.8-.3-9.1 0-8C.3-9.1 1-9.8 2-9.8C3.5-9.8 5-8.6 5-6.6C5-3.6 1.6-2.2 0 0Z' transform='rotate(-118)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --st-leaflet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 0C-1.6-2.2-5-3.6-5-6.6C-5-8.6-3.5-9.8-2-9.8C-1-9.8-.3-9.1 0-8C.3-9.1 1-9.8 2-9.8C3.5-9.8 5-8.6 5-6.6C5-3.6 1.6-2.2 0 0Z' transform='translate(12 21.5) scale(1.9)' fill='%23000' fill-opacity='.5' stroke='%23000' stroke-width='.85' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --st-glint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0Q8.5 7.5 16 8Q8.5 8.5 8 16Q7.5 8.5 0 8Q7.5 7.5 8 0Z'/%3E%3C/svg%3E");
+}
+[data-season="stpatrick"] .header__bar { isolation: isolate; }
+.stseason { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity .6s, visibility 0s .6s;
+  --gh: 15px;       /* height of the strip along the lower edge */
+  --edge: 2px;      /* its distance from the header's lower edge */
+  --pwn: 144;       /* one clover every 144px (a plain number, so that times can be worked out from it) */
+  --lucky: 3;       /* which clover is the four-leaf one, counting from 0 */
+  --fall: 58px;     /* how far the drifting clovers fall */
+  --run: 2880;      /* how far the light travels along the plait, in px */
+  --shine: 170;     /* the width of the light, in px */
+  --T: 48s;         /* one pass of the light */
+  --pw: calc(var(--pwn) * 1px); --u: calc(var(--gh) / 14); }
+[data-season="stpatrick"] .stseason { visibility: visible; opacity: 1; transition: opacity .6s; }
+@media (max-width: 47.99rem) { :root .stseason { --gh: 11px; --edge: 0px; --pwn: 108; --lucky: 2; --fall: 46px; --run: 760; --shine: 130; --T: 24s; } }   /* phones: a finer plait, a clover every 108px, a shorter run for the light */
+.header.is-compact .stseason { --gh: 12px; --edge: 0px; }   /* after scrolling: slimmer; every clover keeps its place along the header */
+
+/* a breath of emerald rising from the lower edge, so the header's green reads as dressed for the day. It is gone well below the menu text */
+.stseason::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 58%; background: linear-gradient(to top, rgba(62, 204, 128, 0), rgba(62, 204, 128, .15) calc(var(--edge) + var(--u) * 4.6), rgba(62, 204, 128, .05) 55%, rgba(62, 204, 128, 0)); }
+
+/* the plait: a fine three-strand interlace in pale gold along the lower edge, as one small repeating picture
+   (one turn of the plait, a quarter of the distance between two clovers). It fades out on either side of each clover. */
+.stseason__line { position: absolute; left: 0; right: 0; bottom: var(--edge); height: var(--gh); transition: height .3s var(--ease), bottom .3s var(--ease); }
+.stseason__knot { position: absolute; inset: 0;
+  -webkit-mask: linear-gradient(90deg, #000 calc(50% - var(--u) * 27), transparent calc(50% - var(--u) * 11), transparent calc(50% + var(--u) * 11), #000 calc(50% + var(--u) * 27)) left top / var(--pw) 100% repeat-x;
+  mask: linear-gradient(90deg, #000 calc(50% - var(--u) * 27), transparent calc(50% - var(--u) * 11), transparent calc(50% + var(--u) * 11), #000 calc(50% + var(--u) * 27)) left top / var(--pw) 100% repeat-x; }
+.stseason__knot::before { content: ""; position: absolute; inset: 0; background: var(--st-gold); opacity: .9;
+  -webkit-mask: var(--st-plait) left top / calc(var(--pw) / 4) 100% repeat-x; mask: var(--st-plait) left top / calc(var(--pw) / 4) 100% repeat-x; }
+
+/* the clovers: one in every gap of the plait, drawn in emerald line. Each is one empty element */
+.stseason__clover { position: absolute; left: calc(var(--pw) * (var(--i) + .5) - var(--u) * 6.5); top: calc(var(--u) * -.5); width: calc(var(--u) * 13); height: calc(var(--u) * 13); background: var(--st-emerald);
+  -webkit-mask: var(--st-clover) center / contain no-repeat; mask: var(--st-clover) center / contain no-repeat; transition: left .3s var(--ease), top .3s var(--ease), width .3s var(--ease), height .3s var(--ease); }
+@media (max-width: 47.99rem) { :root .stseason__clover:nth-of-type(n+9) { display: none; } }   /* a phone is narrow: the first eight are plenty */
+/* ... and exactly one of them has four leaves. It is the gold one, and it carries a small glint */
+@media (min-width: 48rem) { :root .stseason__clover:nth-of-type(4) { background: var(--st-gold); -webkit-mask-image: var(--st-clover4); mask-image: var(--st-clover4); } }
+@media (max-width: 47.99rem) { :root .stseason__clover:nth-of-type(3) { background: var(--st-gold); -webkit-mask-image: var(--st-clover4); mask-image: var(--st-clover4); } }
+.stseason__glint { position: absolute; left: calc(var(--pw) * (var(--lucky) + .5) + var(--u) * 2.5); top: calc(var(--u) * -3.5); width: calc(var(--u) * 8); height: calc(var(--u) * 8); background: var(--st-light); opacity: .9; scale: .8;
+  -webkit-mask: var(--st-glint) center / contain no-repeat; mask: var(--st-glint) center / contain no-repeat; transition: left .3s var(--ease), top .3s var(--ease), width .3s var(--ease), height .3s var(--ease); }
+
+/* the light: a soft brightness that travels slowly along the plait, left to right, as if the gold thread were catching it.
+   .stseason__shine is a narrow window that slides along; inside it a brighter copy of the plait slides the other way
+   at the same speed, so the copy stays exactly on top of the plait underneath. Only transforms move. At rest it is not shown. */
+.stseason__shine { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--shine) * 1px); overflow: hidden; opacity: 0; translate: -100% 0;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 50%, transparent); mask: linear-gradient(90deg, transparent, #000 50%, transparent); }
+.stseason__shine .stseason__knot { right: auto; width: calc((var(--run) + var(--shine)) * 1px); }
+.stseason__shine .stseason__knot::before { background: var(--st-light); opacity: 1; }
+
+/* the drifting clovers: ten on a desktop, five on a phone, small and faint, falling slowly inside the header only and gone
+   before they reach the plait. Their strongest moment is held low enough that menu text in front of one keeps 4.5:1,
+   and on a desktop they stay clear of the right-hand end, where "Client Portal" is set in a softer green. */
+.stseason__drift { position: absolute; inset: 0; transition: opacity .4s; }
+@media (min-width: 68.75rem) { :root .stseason__drift { right: calc(var(--gut) + 19rem); } }   /* the widths where the menu is set out in the header */
+.stseason__leaf { position: absolute; top: -18px; left: var(--x); width: var(--s); height: var(--s); opacity: 0; background: var(--st-emerald); transform-origin: 50% -200%;
+  -webkit-mask: var(--st-sprig) center / contain no-repeat; mask: var(--st-sprig) center / contain no-repeat; }
+.stseason__leaf--one { -webkit-mask-image: var(--st-leaflet); mask-image: var(--st-leaflet); }   /* a single leaflet, come loose */
+@media (max-width: 47.99rem) { :root .stseason__leaf--wide { display: none; } }
+.header.is-compact .stseason__drift { opacity: 0; }   /* once the reader is scrolling, the drifting stops; the plait and its clovers stay */
+
+/* a small courtesy: the line that grows under a menu item on hover is gold for the week */
+@media (min-width: 68.75rem) { [data-season="stpatrick"] .nav__list :is(a, button), [data-season="stpatrick"] .nav__portal { background-image: linear-gradient(var(--st-gold), var(--st-gold)); } }   /* the desktop menu only: the folded menu has no such line */
+
+/* motion, only under .fx */
+.fx[data-season="stpatrick"] .stseason__leaf { animation: st-fall var(--t) linear var(--d) infinite, st-rock var(--r) ease-in-out var(--d) infinite alternate; }
+.fx[data-season="stpatrick"] .stseason__shine { opacity: 1; animation: st-pass var(--T) linear infinite; }
+.fx[data-season="stpatrick"] .stseason__shine .stseason__knot { animation: st-hold var(--T) linear infinite; }
+/* the glint opens just as the light reaches the four-leaf clover: its start is worked out from where that clover stands */
+.fx[data-season="stpatrick"] .stseason__glint { opacity: 0; animation: st-glint var(--T) linear calc(var(--T) * (var(--pwn) * (var(--lucky) + .5) + var(--shine) * .5) / (var(--run) + var(--shine))) infinite backwards; }
+@keyframes st-fall { 0% { translate: 0 0; opacity: 0; } 12%, 58% { opacity: var(--o); } 100% { translate: var(--dx) calc(var(--fall) * var(--f)); opacity: 0; } }
+@keyframes st-rock { from { rotate: calc(var(--a) * -1); } to { rotate: var(--a); } }
+@keyframes st-pass { from { translate: calc(var(--shine) * -1px) 0; } to { translate: calc(var(--run) * 1px) 0; } }
+@keyframes st-hold { from { translate: calc(var(--shine) * 1px) 0; } to { translate: calc(var(--run) * -1px) 0; } }
+@keyframes st-glint { 0% { opacity: 0; scale: .2; rotate: 0deg; } 1.4% { opacity: 1; scale: 1; rotate: 20deg; } 3.4%, 100% { opacity: 0; scale: .2; rotate: 45deg; } }
+@media (prefers-reduced-motion: reduce) { .stseason, [data-season="stpatrick"] .stseason, .stseason__line, .stseason__clover, .stseason__glint, .stseason__drift { transition: none; } }
+/* added for the site, as the other themes have it: no decoration on paper or in forced colours */
+@media print, (forced-colors: active) { .stseason { display: none; } }

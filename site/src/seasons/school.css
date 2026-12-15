@@ -1,0 +1,85 @@
+/* Dr. Emily · seasonal header: Back to school, the growth chart (August 10 to the day before Labor Day's week).
+   Loaded only while this theme is showing: src/data/seasons.ts decides the dates and notes/seasons.md explains how.
+   Everything hangs off data-season on <html>. The layer (school.html) is aria-hidden, sits behind the logo,
+   menu and buttons (z-index -1 inside .header__bar), takes no clicks and changes no size or position.
+   Motion runs only under html.fx, which is absent with reduced motion and when "Motion effects" is off. */
+.school { display: none; }
+[data-season="school"] .header__bar { isolation: isolate; }
+[data-season="school"] .school { display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  --sk-chalk: 254, 252, 243;
+  --sk-p: 5.5rem;        /* one school year on the ruler; eight small divisions */
+  --sk-pen: 2.875rem;    /* the pencil's length */
+  --sk-run: 6rem;        /* how far the pencil slides as it finishes the line */
+  --sk-k: .9;            /* size of the plants: the tallest stays inside the 20px under the buttons */
+  --sk-t1: 8px; --sk-t2: 3px; --sk-t3: 3px;   /* tick heights: year, half year (where the plant stands), small division */
+  --sk-fall: 58px;
+  --sk-ease: cubic-bezier(.45, 0, .2, 1);
+  --sk-d1: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22rotate(-38 8 8)%22%3E%3Cpath fill=%22%23E9D9B4%22 d=%22M.6 8 4.2 6.1V9.9Z%22/%3E%3Cpath fill=%22%23E6BC4A%22 d=%22M4.2 6.1H12.4V9.9H4.2Z%22/%3E%3Cpath fill=%22%23A7BBA1%22 d=%22M12.4 6.1H13.3V9.9H12.4Z%22/%3E%3Cpath fill=%22%23D9A294%22 d=%22M13.3 6.1H14.6Q15.4 6.1 15.4 6.9V9.1Q15.4 9.9 14.6 9.9H13.3Z%22/%3E%3C/g%3E%3C/svg%3E");
+  --sk-d2: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22rotate(-38 8 8)%22 stroke=%22%23FEFCF3%22 stroke-width=%221.05%22%3E%3Cpath d=%22M.9 8 4 6.3H14.2Q15.1 6.3 15.1 7.2V8.8Q15.1 9.7 14.2 9.7H4Z%22/%3E%3Cpath d=%22M4 6.3V9.7M12.2 6.3V9.7%22/%3E%3C/g%3E%3C/svg%3E");
+  --sk-d3: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg stroke=%22%23FEFCF3%22 stroke-width=%221.05%22%3E%3Cpath d=%22M3.2 2.2H12.2Q12.8 2.2 12.8 2.8V13.2Q12.8 13.8 12.2 13.8H3.2Z%22/%3E%3Cpath d=%22M5.4 2.2V13.8%22/%3E%3Cpath stroke-opacity=%22.7%22 d=%22M7.6 5.3H10.6%22/%3E%3C/g%3E%3C/svg%3E");
+  --sk-d4: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath fill=%22%23C8D6C4%22 d=%22M3 2H12.3Q13 2 13 2.7V13.3Q13 14 12.3 14H3Z%22/%3E%3Cpath stroke=%22%23384E31%22 stroke-width=%22.9%22 d=%22M5.3 2.4V13.6%22/%3E%3Cpath fill=%22%23D9A294%22 d=%22M9.6 14V16L10.5 15.2 11.4 16V14Z%22/%3E%3C/svg%3E");
+  --sk-d5: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg stroke=%22%23FEFCF3%22 stroke-width=%221.05%22%3E%3Cpath d=%22M8 4.6Q5 3 1.2 3.9V11.9Q5 11 8 12.6Q11 11 14.8 11.9V3.9Q11 3 8 4.6Z%22/%3E%3Cpath d=%22M8 4.6V12.6%22/%3E%3C/g%3E%3C/svg%3E");
+  --sk-d6: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg stroke=%22%23E6BC4A%22 stroke-width=%221.05%22%3E%3Cpath d=%22M8 4.6Q5 3 1.2 3.9V11.9Q5 11 8 12.6Q11 11 14.8 11.9V3.9Q11 3 8 4.6Z%22/%3E%3Cpath d=%22M8 4.6V12.6%22/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* the edge: a ruled line, the ruler's marks, thirteen plants, and the pencil that drew the line */
+.school__edge { position: absolute; left: 0; right: 0; bottom: 1px; height: 0; }
+.school__line { position: absolute; left: 0; right: calc(var(--gut) + var(--sk-pen) - 2px); bottom: 0; height: 1px; background: rgba(var(--sk-chalk), .62); }
+.school__rule { position: absolute; left: var(--gut); bottom: 1px; width: calc(13 * var(--sk-p)); height: 0; }
+.school__ticks { position: absolute; left: 0; bottom: 0; width: calc(100% + 1px); height: var(--sk-t1); background: rgba(var(--sk-chalk), .36); transition: height .3s;
+  -webkit-mask: linear-gradient(90deg, #000 1px, transparent 0) 0 100% / var(--sk-p) var(--sk-t1) repeat-x, linear-gradient(90deg, #000 1px, transparent 0) 0 100% / calc(var(--sk-p) / 2) var(--sk-t2) repeat-x, linear-gradient(90deg, #000 1px, transparent 0) 0 100% / calc(var(--sk-p) / 8) var(--sk-t3) repeat-x;
+  mask: linear-gradient(90deg, #000 1px, transparent 0) 0 100% / var(--sk-p) var(--sk-t1) repeat-x, linear-gradient(90deg, #000 1px, transparent 0) 0 100% / calc(var(--sk-p) / 2) var(--sk-t2) repeat-x, linear-gradient(90deg, #000 1px, transparent 0) 0 100% / calc(var(--sk-p) / 8) var(--sk-t3) repeat-x; }
+.school__yr { position: absolute; left: calc(var(--i) * var(--sk-p)); bottom: 0; width: var(--sk-p); height: 0; }
+.school__yr b { position: absolute; left: .3125rem; bottom: .3125rem; font: 500 .5625rem/1 var(--font-sans); letter-spacing: .08em; color: rgba(var(--sk-chalk), .58); transition: opacity .3s; }
+.school__plant { position: absolute; left: calc(50% - .75rem); bottom: 0; width: 1.5rem; height: 1.1875rem; overflow: visible; fill: var(--sage-300); transform-origin: 50% 100%; scale: var(--sk-k); transition: scale .3s; }
+.school__plant .st { fill: none; stroke: var(--sage-300); stroke-width: 1; stroke-linecap: round; }
+.school__pencil { position: absolute; right: var(--gut); bottom: 1px; width: var(--sk-pen); height: calc(var(--sk-pen) * 7 / 46); }
+
+/* the falling things: a few small pencils and books, drifting down inside the header only and gone before the ruler.
+   Six small drawings: a pencil filled and in outline, a closed book in outline and filled, an open book in cream and in yellow */
+.school__fall { position: absolute; inset: 0; overflow: hidden; transition: opacity .4s; }
+.school__drop { position: absolute; top: -18px; left: var(--x); width: var(--s); height: var(--s); opacity: 0; background: var(--sk-d1) center / contain no-repeat; transform-origin: 50% -220%; }
+.school__drop--2 { background-image: var(--sk-d2); }
+.school__drop--3 { background-image: var(--sk-d3); }
+.school__drop--4 { background-image: var(--sk-d4); }
+.school__drop--5 { background-image: var(--sk-d5); }
+.school__drop--6 { background-image: var(--sk-d6); }
+
+/* once the reader has scrolled and the header is compact: the ruler stays, smaller; the falling things and numerals go */
+.header.is-compact .school { --sk-k: .42; --sk-t1: 5px; --sk-t2: 2px; --sk-t3: 2px; }
+.header.is-compact .school__fall, .header.is-compact .school__yr b { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fx[data-season="school"] .school__line { animation: sk-rule 2.8s var(--sk-ease) .5s both; }
+  .fx[data-season="school"] .school__pencil { animation: sk-pen 2.8s var(--sk-ease) .5s both; }
+  .fx[data-season="school"] .school__ticks, .fx[data-season="school"] .school__yr b { animation: sk-in 1.4s ease-out both; }
+  .fx[data-season="school"] .school__plant { animation: sk-grow 1.7s cubic-bezier(.2, .7, .2, 1) calc(.3s + var(--i) * .14s) both, sk-sway 7s ease-in-out calc(var(--i) * -1.9s) infinite alternate; }
+  .fx[data-season="school"] .school__drop { animation: sk-fall var(--t) linear var(--d) infinite, sk-rock var(--r) ease-in-out var(--rd) infinite alternate; }
+}
+@keyframes sk-rule { from { clip-path: inset(-1px var(--sk-run) -1px 0); } to { clip-path: inset(-1px 0 -1px 0); } }
+@keyframes sk-pen { from { translate: calc(var(--sk-run) * -1) 0; } to { translate: 0 0; } }
+@keyframes sk-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sk-grow { from { scale: calc(var(--sk-k) * .2); opacity: 0; } to { scale: var(--sk-k); opacity: 1; } }
+@keyframes sk-sway { from { rotate: -2.5deg; } to { rotate: 2.5deg; } }
+@keyframes sk-fall { 0% { translate: 0 0; opacity: 0; } 12%, 58% { opacity: var(--o); } 100% { translate: var(--dx) min(calc(var(--sk-fall) * var(--f)), var(--stop, 100vh)); opacity: 0; } }
+/* added for the site, for contrast: a pencil or book at full strength behind "Client Portal" (set in a softer green than the menu) would take it to 3.7:1.
+   The few that can pass behind it on desktop widths (marked --clear-d) stop just above the lettering, which they reach already faded out. The rest fall as designed */
+@media (min-width: 68.75rem) { :root .school__drop--clear-d { --stop: calc(31px + 13px - var(--s)); } }
+@keyframes sk-rock { from { rotate: calc(var(--a) * -1); } to { rotate: var(--a); } }
+@media (prefers-reduced-motion: reduce) { .school__fall, .school__ticks, .school__plant, .school__yr b { transition: none; } }
+@media print, (forced-colors: active) { [data-season="school"] .school { display: none; } }
+
+/* desktop menu only: the hover and current-page underline is drawn in pencil yellow */
+@media (min-width: 68.75rem) { [data-season="school"] .nav__list :is(a, button) { background-image: linear-gradient(#E6BC4A, #E6BC4A); } }
+/* added for the site (the design shows 1440 and 390 only): wherever thirteen full years do not fit between the gutters,
+   a year is a thirteenth of the room there is, leaving a gap before the pencil. From about 1375 wide up it is the full 5.5rem */
+@media (min-width: 30.01rem) { :root .school { --sk-p: min(5.5rem, calc((100vw - 2 * var(--gut) - var(--sk-pen) - 2rem) / 13)); } }
+/* tablets and small laptops: no numerals (they would sit under the plants), and below 48rem the phone's drawing on the wider ruler */
+@media (min-width: 30.01rem) and (max-width: 68.74rem) { :root .school__yr b { display: none; } }
+@media (min-width: 30.01rem) and (max-width: 47.99rem) { :root .school { --sk-pen: 1.875rem; --sk-run: 3.25rem; --sk-k: .62; --sk-t1: 6px; --sk-t2: 3px; --sk-t3: 0px; } :root .school__plant .st { stroke-width: 1.5; } }
+/* phones: a smaller ruler without small divisions or numerals, smaller plants and pencil, four falling things */
+@media (max-width: 30rem) { :root .school { --sk-p: 1.375rem; --sk-pen: 1.875rem; --sk-run: 3.25rem; --sk-k: .52; --sk-t1: 6px; --sk-t2: 3px; --sk-t3: 0px; --sk-fall: 44px; } }
+@media (max-width: 30rem) { :root .school__yr b, :root .school__drop--wide { display: none; } }
+@media (max-width: 30rem) { :root .school__plant .st { stroke-width: 1.5; } }
+
+/* added for the site: on the narrowest phones (under about 388 wide) the 1.375rem years would run under the pencil, so they give way a little. At 390 nothing changes */
+@media (max-width: 30rem) { :root .school { --sk-p: min(1.375rem, calc((100vw - 2 * var(--gut) - var(--sk-pen) - 1.9rem) / 13)); } }
