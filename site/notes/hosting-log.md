@@ -304,3 +304,13 @@ The build adds a `/seasons/` folder: `season.7e1f0272.js` and eleven themes (a s
 Rollback: `a67c646c` (commit `451bff3`); redeploy the build of that commit if needed.
 
 Verified live: home 200; `robots.txt` "Allow: /" with the sitemap line; no noindex on Home; `/stats/` 401; empty `POST /api/m` 204; a made-up path 404; `www.dremilywh.com/` ends at `https://www.dremilypsych.com/` (200, one hop); `/seasons/season.7e1f0272.js` 200 with a one-year immutable cache header, and the Home page head references it; `christmas.17a5a994.css` 200. In headless Chromium at 1440 and 390 wide the Christmas theme loaded (`data-season="christmas"`); with `?season=off` no theme loaded. The only console error on either page is Cloudflare's analytics beacon (`static.cloudflareinsights.com`) being blocked by the site's own content security policy; the beacon is not in the site's files, so Cloudflare adds it itself. Nothing from the themes errored.
+
+### 15 December 2026: Cloudflare Web Analytics beacon turned off
+
+Approved by Steve. The site's own security policy (script-src 'self') blocked Cloudflare's analytics beacon, `static.cloudflareinsights.com`, on every page, leaving one harmless error in the browser console. The beacon is not in the site's files; Cloudflare added it.
+
+This session's token cannot reach Web Analytics (account and zone calls returned authentication errors), so Steve changed the setting in the dashboard: the `dremilypsych.com` zone, Speed, Real user monitoring, "Disable completely". The Pages project's own Web Analytics was already disabled, and the account's Web Analytics list was empty. Nothing else was touched. The site was not redeployed.
+
+Verified: the beacon error was still present for a few minutes after the change, then stopped. Two checks in headless Chromium afterwards showed no console errors on the home page, and home returned 200.
+
+Rollback: Speed, Real user monitoring, Enable Globally (not recommended; it brings the console error back).
