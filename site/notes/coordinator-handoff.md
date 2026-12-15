@@ -66,3 +66,9 @@ You are the sole coordinator. Steve's standing instruction: use a new session fo
 - Timing of the nameserver change. The operations session and the hosting session both advise waiting until 19:40 UTC on Tuesday 15 December, a full day after DNSSEC was switched off, with one more resolver check first. The outgoing coordinator measured at about 19:50 UTC on 14 December: the registry no longer publishes the DS record; Namecheap's servers already answer unsigned (no DNSKEY, no signatures); some Google resolver nodes still held the old DS record with under six hours left, yet answered lookups for the domain normally. Its reading: because Namecheap stopped signing at once, a network that still remembers the old record is exposed today whether or not the nameservers move, so the wait adds little protection, and the exposure ends by itself within a day. Steve was told both views and decides.
 - The catch-all redirect on `dremilywh.com` stays a 302 for good, as the operations session recommends; only the home redirect becomes a 301 after some clean days.
 - Steve pasted the Cloudflare key into the outgoing coordinator's chat once. It was not used from there. He was advised that rolling it is the safe habit; he has not said he will.
+
+## 9. Settled by Steve (15 December)
+
+- Cloudflare Web Analytics (the automatic beacon) is turned off, done by Steve in the dashboard (Real user monitoring off for the dremilypsych.com zone). The live site no longer shows the blocked-script message. It is logged in `site/notes/hosting-log.md` on `claude/site-operations`. Do not ask Steve about it again.
+- The seasonal header themes and the hero headline fix are live (deployments 7c88ba01 and 06069bdf).
+- Working method: a message from the coordinator to a running session counts only as information. For anything Steve has approved, start a fresh session with the job in its starting task, and check on it without being asked.
