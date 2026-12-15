@@ -81,10 +81,10 @@
 @media (prefers-reduced-motion: reduce) { .lbseason__seam, .lbseason__row, .lbseason__o, .lbseason__fall { transition: none; } }
 @media print, (forced-colors: active) { [data-season="labor"] .lbseason { display: none; } }
 
-   Desktop menu only: the hover and current-page underline is a row of stitches in sunflower thread. */
+/* Desktop menu only: the hover and current-page underline is a row of stitches in sunflower thread. */
 @media (min-width: 68.75rem) { [data-season="labor"] .nav__list :is(a, button) { background-image: repeating-linear-gradient(90deg, var(--lb-sun) 0 7px, transparent 0 10px); } }
-   Narrow headers: fewer ornaments, placed by --pp so that only low tools lie under the buttons at the right; half the drift. */
+/* Narrow headers: fewer ornaments, placed by --pp so that only low tools lie under the buttons at the right; half the drift. */
 @media (max-width: 60rem) { :root .lbseason__o { left: calc(var(--pp) * 1%); } }
 @media (max-width: 60rem) { :root .lbseason__o--wide, :root .lbseason__d--wide { display: none; } }
-   Phones: one row of stitches, slightly smaller ornaments, a shorter fall. */
+/* Phones: one row of stitches, slightly smaller ornaments, a shorter fall. */
 @media (max-width: 30rem) { :root .lbseason { --lb-k: .85; --lb-base: 3px; --lb-seam: 1px; --lb-fall: 42px; } }

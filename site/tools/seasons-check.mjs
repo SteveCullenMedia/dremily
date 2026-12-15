@@ -14,6 +14,7 @@
 //   - the layer is the first thing in .header__bar, aria-hidden, takes no clicks, and sits behind (z-index -1)
 //   - with motion on, something moves; under reduced motion and with "Motion effects" off, nothing does
 //   - at widths with a Menu button, the menu opens and closes, and open it looks exactly as it does without a theme
+//   - the browser understood every rule and every value of the theme's stylesheet
 // Then, once: today's date picks what the rules say, an out-of-season date loads only the loader,
 // nothing shows with scripts off, and the layer is in place before the header is first painted
 // (also on a slowed connection), with no layout shift added.
@@ -204,6 +205,31 @@ await Promise.all(Array.from({ length: 4 }, async () => {
   if (rules.some((r) => r.id === 'halloween')) { const h = await open(1440, '/fees/', '?season=2026-10-27'); const a = await h.page.evaluate(() => [document.documentElement.getAttribute('data-season'), document.documentElement.getAttribute('data-season-day'), getComputedStyle(document.querySelector('.hwseason')).getPropertyValue('--hw-day').trim()]); check(a.join() === 'halloween,4,4', 'Halloween is told which night it is', '27 October', a.join()); await h.ctx.close(); }
   const s = await open(1440, '/fees/', '?season=christmas', { js: false });
   check(await s.page.evaluate(() => !document.documentElement.hasAttribute('data-season') && document.querySelector('.header__bar').firstElementChild.className === 'wrap header__in'), 'with scripts off no theme shows', 'fees 1440'); check(s.errors.length === 0, 'with scripts off nothing breaks', 'fees 1440', s.errors.join('; ')); await s.ctx.close();
+}
+/* ---- once per theme: the browser understood the whole stylesheet (a half-comment or a bad value makes it drop rules silently) ---- */
+for (const id of THEMES) {
+  const file = fs.readdirSync(path.join(dist, 'seasons')).find((f) => f.startsWith(id + '.') && f.endsWith('.css'));
+  const text = fs.readFileSync(path.join(dist, 'seasons', file), 'utf8');
+  const o = await open(1440, '/fees/', '?season=' + id);
+  const got = await o.page.evaluate((text) => {
+    const sheet = [...document.styleSheets].find((s) => s.href && s.href.includes('/seasons/'));
+    let rules = 0; (function walk(list) { for (const r of list) { rules++; if (r.cssRules) walk(r.cssRules); } })(sheet.cssRules);
+    // every block written in the file, and every declaration, read by a small tokenizer that respects quotes and brackets
+    let blocks = 0, buf = '', paren = 0, quote = ''; const bad = []; let decls = 0;
+    const flush = () => { const i = buf.indexOf(':'); if (i > 0) { const prop = buf.slice(0, i).trim(), value = buf.slice(i + 1).replace(/!important\s*$/, '').trim(); if (!prop.startsWith('--')) { decls++; if (!CSS.supports(prop, value)) bad.push(prop + ': ' + value.slice(0, 80)); } } buf = ''; };
+    for (const c of text) {
+      if (quote) { buf += c; if (c === quote) quote = ''; continue; }
+      if (c === '"' || c === "'") { quote = c; buf += c; continue; }
+      if (c === '(') paren++; if (c === ')') paren--;
+      if (paren === 0 && c === '{') { blocks++; buf = ''; continue; }
+      if (paren === 0 && (c === ';' || c === '}')) { flush(); continue; }
+      buf += c;
+    }
+    return { rules, blocks, decls, bad, stray: /\/\*|\*\//.test(text) };
+  }, text);
+  check(got.rules === got.blocks && got.bad.length === 0 && !got.stray, 'the browser understood every rule and value of the stylesheet', id, `${got.rules} rules read of ${got.blocks} written; ${got.bad.join(' | ')}`);
+  console.log(`  ${id.padEnd(13)} stylesheet: ${got.blocks} rules written, ${got.rules} read by the browser; ${got.decls} declarations, ${got.bad.length} not understood`);
+  await o.ctx.close();
 }
 console.log('First paint (the layer and its stylesheet must be in place before the header is first painted)');
 const INIT = () => {

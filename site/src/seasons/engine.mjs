@@ -157,8 +157,12 @@ d.write('<link rel="stylesheet" href="'+i+'.css"><script src="'+i+'.js"></'+'scr
 }
 
 /** One theme's stylesheet as it is served: the comments and the indentation are left behind. */
-export function leanCss(text) {
-  return text.replace(/\/\*[\s\S]*?\*\//g, '').split('\n').map((l) => l.trim()).filter(Boolean).join('\n') + '\n';
+export function leanCss(text, name = 'a theme') {
+  const code = text.replace(/\/\*[\s\S]*?\*\//g, '');
+  // a half-finished comment or a missing brace makes a browser throw away the rules after it, silently: stop the build instead
+  let depth = 0; for (const c of code) { if (c === '{') depth++; else if (c === '}' && --depth < 0) break; }
+  if (depth !== 0 || /\/\*|\*\//.test(code)) throw new Error(`src/seasons/${name}.css is not well formed: ${depth !== 0 ? 'its { and } do not pair up' : 'a comment is not closed, or closed twice'}. Nothing was built.`);
+  return code.split('\n').map((l) => l.trim()).filter(Boolean).join('\n') + '\n';
 }
 /** One theme's layer as it is served: a few lines of script that put the markup in as the first child of
     .header__bar the moment the header exists, which is before the header is first painted. */

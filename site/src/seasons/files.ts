@@ -29,7 +29,7 @@ export let LOADER = '';
 if (SEASONS_ON) {
   const stamps: Record<string, string> = {};
   for (const { id } of rules) {
-    const css = leanCss(styles[`./${id}.css`]), js = layerSource(layers[`./${id}.html`]);
+    const css = leanCss(styles[`./${id}.css`], id), js = layerSource(layers[`./${id}.html`]);
     stamps[id] = stamp(css, js);
     FILES[`${id}.${stamps[id]}.css`] = { body: css, type: CSS };
     FILES[`${id}.${stamps[id]}.js`] = { body: js, type: JS };
