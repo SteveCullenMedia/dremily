@@ -328,3 +328,17 @@ Rollback: `7c88ba01` (commit `d10aabf`).
 Verified live: home 200; `robots.txt` "Allow: /"; `/stats/` 401; empty `POST /api/m` 204; a made-up path 404; the live `fx.DUTbP2_1.css` contains `inset(-.4em -.3em -.3em -.3em)`; the Christmas theme shows (`data-season="christmas"`) with no console errors at 1440 and 1024 wide; the hero looks right at both widths. The fix itself was only checked in Chromium; it was reported on iPad and Safari, which this session cannot test, so Steve should look on the iPad.
 
 Status of the Cloudflare Web Analytics beacon, for anyone who asks: it is off and finished. See the entry "Cloudflare Web Analytics beacon turned off" above. Nothing more is needed.
+
+### 15 December 2026: hero headline letter padding deployed (second iPad fix)
+
+Approved by Steve ("does not look fixed" on iPad; he asked for it to be fixed). One-rule CSS change in `site/src/styles/fx.css` (commit `4e46b60`, branch `claude/compassionate-einstein-cmyg6i`): each headline letter (`.fxc`) no longer keeps a permanent `will-change: transform` layer, and gains padding `.22em .14em .3em` with matching negative margins, so the italic "f" in "forward" has room and iPad Safari cannot trim it.
+
+| What | Old | New | When |
+|---|---|---|---|
+| Pages production deployment, project `dremilypsych`, branch `main` | `06069bdf-a5f4-4fe2-967f-1b7e6bc43b82` (commit `fa37be0`) | `3867b1c4-b80c-422e-ace4-478aee3e90a6` (commit `4e46b60`) | December 15, 2026 |
+
+Built with `npm ci` and `npm run build:launch` (`SITE_NOINDEX=false`); the built `fx.M1ANHBts.css` has the new `.fxc` rule with no `will-change`, and `dist/seasons/` was present.
+
+Rollback: redeploy `06069bdf` (commit `fa37be0`).
+
+Verified live: home 200; `robots.txt` "Allow: /"; `/stats/` 401; empty `POST /api/m` 204; a made-up path 404; the live `fx.M1ANHBts.css` has the new `.fxc` rule and no `will-change` on it; the Christmas theme shows (`data-season="christmas"`). In headless Chromium the second headline line (`.hero__l2`) measured the same before and after: 715 px wide at 1180, 878 at 1440, 613 at 1024. No console errors at any of the three widths. Screenshots at 1440 and 1024 show the italic "f" whole once the headline animation settles. As before, this was checked only in Chromium; Steve should look on the iPad.
