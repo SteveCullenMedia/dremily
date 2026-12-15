@@ -14,6 +14,7 @@ Contents
 8. Added since the first launch build (read this first for the current state)
 9. Hosting: what is live on Cloudflare (14 December 2026)
 10. Dr. Emily's approval (14 December 2026)
+11. Seasonal header themes (15 December 2026)
 
 ## 1. What differs from 0.4.2, and why
 
@@ -317,3 +318,23 @@ Steve reported on 14 December 2026 that Dr. Emily has reviewed the site at `http
 - The questions for a lawyer in `notes/legal-pages.md`, section 3, and the questions about the office on the Accessibility page remain as suggestions for later. They no longer hold up launch.
 
 **What is left before public launch is technical only** (section 9): the launch build with `SITE_NOINDEX=false`, on Steve's word, and the `dremilywh.com` cut-over, planned in `notes/cutover-plan.md` on the `claude/site-operations` branch.
+
+## 11. Seasonal header themes (15 December 2026)
+
+Asked for by Steve: "build all the themes into the website and turn them on", with the dates as the trigger, a switch, and an easy way to change the date ranges. The full guide is `notes/seasons.md`; this is the short version.
+
+**What it is.** Eleven decorations for the green header, each from its own approved design: New Year's Day, Valentine's Day, St. Patrick's Day, Easter, Memorial Day, Fourth of July, Back to school, Labor Day, Halloween, Thanksgiving, Christmas. Each is one layer behind the logo, the menu and the buttons. Nothing in the header moves or changes size, nothing sits on top of anything, and screen readers skip it. No two themes share a day.
+
+**What decides.** The date in Ohio (Eastern time), checked in the visitor's browser each time a page loads, by one small script in the page's `<head>` (about 1 KB as sent). In season it fetches that one theme's stylesheet and layer before the header is first drawn; out of season it fetches nothing. With scripts off no theme shows.
+
+**The one file to edit** is `src/data/seasons.ts`: `enabled` (the master switch) and the table of dates. The build checks the file and stops with a plain message if a date does not exist or two themes would share a day. `npm run seasons:list` prints the dates it gives. A build run with `SITE_SEASONS=off` has the switch off without editing the file.
+
+**With the switch off** the site is built exactly as it was before the themes: no extra script, no `/seasons/` files, and every page byte for byte the same (`node tools/seasons-off.mjs` checks this against a build of the earlier site). The one trace is a cache rule for `/seasons/` in `_headers`, which matches nothing.
+
+**Preview.** `?season=christmas` on any page shows that theme whatever the date; `?season=off` shows none; `?season=2027-10-27` shows the site as on that day. Nothing is stored.
+
+**Motion.** Each theme moves only under the site's own motion class, so the footer's "Motion effects" switch and a device's reduced-motion setting both stop it, and the still version shows.
+
+**What differs from the design sources**, and what was and was not tested, is in `notes/seasons.md`, sections 8 to 10. In short: four themes had drifting items that would have taken menu lettering below 4.5 to 1 contrast, and those items now stop or dim before they reach a word; Back to school's ruler was given sizes for the widths between a phone and a desktop, which its design did not show; and only Chromium was available, so Safari and Firefox are untested.
+
+**The older checks.** `npm run check` compares each page with the 0.4.2 preview, which has no themes. Run it on a build made with `SITE_SEASONS=off`, or out of season.
