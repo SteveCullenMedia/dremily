@@ -290,3 +290,17 @@ Saved at about 01:37 UTC; the rule took effect within seconds. The ruleset went 
 Verified with curl from this session: all 56 combinations (2 hosts x http and https x 7 paths x with and without trailing slash, with `?x=1`) answer 302 straight to `https://www.dremilypsych.com/<path>/?x=1` and end on 200 after one hop, no loop; the full set run twice, clean (one single request on the first pass reached the catch-all, repeated eight-for-eight clean immediately after, put down to a moment of propagation). Unchanged as before: `/` and `/home` to the new home page; `/sign-in`, `/request/service?x=1`, `/privacy`, a made-up path, `/about/team` and `/privacy-practices-x` to `clientsecure.me` with the same path. MX and all four TXT records unchanged on both public resolvers; A and CNAME still Proxied; no DS record.
 
 Rollback: delete rule 2 (put the two-rule body of 14 December, 3:18 pm, back with `PUT`).
+
+### 15 December 2026: seasonal header themes deployed
+
+Approved by Steve ("Go ahead and publish it when you're ready to"). Built from commit `d10aabf` (the final themes build) with `SITE_NOINDEX=false`.
+
+| What | Old | New | When |
+|---|---|---|---|
+| Pages production deployment, project `dremilypsych`, branch `main` | `a67c646c` (commit `451bff3`, launch build) | `7c88ba01-4011-416b-aba1-380e11eea6ce` (commit `d10aabf`) | December 15, 2026 |
+
+The build adds a `/seasons/` folder: `season.7e1f0272.js` and eleven themes (a stylesheet and a script each). Nothing else on the site was changed on purpose.
+
+Rollback: `a67c646c` (commit `451bff3`); redeploy the build of that commit if needed.
+
+Verified live: home 200; `robots.txt` "Allow: /" with the sitemap line; no noindex on Home; `/stats/` 401; empty `POST /api/m` 204; a made-up path 404; `www.dremilywh.com/` ends at `https://www.dremilypsych.com/` (200, one hop); `/seasons/season.7e1f0272.js` 200 with a one-year immutable cache header, and the Home page head references it; `christmas.17a5a994.css` 200. In headless Chromium at 1440 and 390 wide the Christmas theme loaded (`data-season="christmas"`); with `?season=off` no theme loaded. The only console error on either page is Cloudflare's analytics beacon (`static.cloudflareinsights.com`) being blocked by the site's own content security policy; the beacon is not in the site's files, so Cloudflare adds it itself. Nothing from the themes errored.
