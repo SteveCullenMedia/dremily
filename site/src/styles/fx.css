@@ -83,7 +83,7 @@ html.fx-ready .fx-field { opacity: 1; }
 
 /* letters rise out of a mask, word by word */
 .fx .fxwd { display: inline-block; white-space: nowrap; clip-path: inset(-.4em -.3em -.3em -.3em); }
-.fx .fxc { display: inline-block; padding: .22em .14em .3em; margin: -.22em -.14em -.3em; transform: translateY(135%) rotate(7deg); transform-origin: 0 100%; transition: transform 1.15s cubic-bezier(.2, .75, .2, 1); transition-delay: calc(var(--i) * 26ms + var(--d, 0ms)); }
+.fx .fxc { display: inline-block; padding: .22em .32em .3em; margin: -.22em -.32em -.3em; transform: translateY(135%) rotate(7deg); transform-origin: 0 100%; transition: transform 1.15s cubic-bezier(.2, .75, .2, 1); transition-delay: calc(var(--i) * 26ms + var(--d, 0ms)); }
 html.fx-ready .fxchars .fxc, .fx .fxchars.fx-in .fxc { transform: none; }
 .fx .hero__l2 { --d: 380ms; }
 
