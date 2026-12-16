@@ -356,3 +356,17 @@ Built with `npm ci` and `npm run build:launch` (`SITE_NOINDEX=false`); the built
 Rollback: redeploy `3867b1c4` (commit `4e46b60`).
 
 Verified live: home 200; `robots.txt` "Allow: /"; `/stats/` 401; empty `POST /api/m` 204; a made-up path 404; the live `fx.DKuIX2OE.css` has the new rule; the Christmas theme shows (`data-season="christmas"`). In headless Chromium `.hero__l2` measured 715 px wide at 1180, 878 at 1440, 613 at 1024 (unchanged). No console errors at any of the three widths. Checked only in Chromium; Steve should look on the iPad.
+
+### 16 December 2026: redeploy so the changed `STATS_PASSWORD` takes effect
+
+Steve changed the `STATS_PASSWORD` secret on the `dremilypsych` Pages project in the Cloudflare dashboard and approved a redeploy so it applies. No code change: the same commit as before (`4b1ecd5`, branch `claude/compassionate-einstein-cmyg6i`) was rebuilt and deployed.
+
+| What | Old | New | When |
+|---|---|---|---|
+| Pages production deployment, project `dremilypsych`, branch `main` | `393fbf61-8edc-479a-9fee-3a757815f953` (commit `4b1ecd5`) | `08cdf028` (commit `4b1ecd5`; short id as printed by wrangler) | December 16, 2026 |
+
+Built with `npm ci` and `npm run build:launch` (`SITE_NOINDEX=false`); `dist/seasons/` was present. The first deploy attempt was blocked by the session's permission check and ran only after Steve approved it.
+
+Rollback: redeploy `393fbf61` (commit `4b1ecd5`).
+
+Verified live: home 200; `robots.txt` "Allow: /"; `/stats/` 401 with a Basic `WWW-Authenticate` header (not 503, so the secret is present); `/api/stats` 401; a wrong password (`user:wrong`) refused with 401; empty `POST /api/m` 204; a made-up path 404; the Christmas theme shows (`data-season="christmas"`, set by script). The new password itself was not tested, because this session does not have it; Steve should log in to `/stats/` once to confirm.
