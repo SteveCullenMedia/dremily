@@ -370,3 +370,17 @@ Built with `npm ci` and `npm run build:launch` (`SITE_NOINDEX=false`); `dist/sea
 Rollback: redeploy `393fbf61` (commit `4b1ecd5`).
 
 Verified live: home 200; `robots.txt` "Allow: /"; `/stats/` 401 with a Basic `WWW-Authenticate` header (not 503, so the secret is present); `/api/stats` 401; a wrong password (`user:wrong`) refused with 401; empty `POST /api/m` 204; a made-up path 404; the Christmas theme shows (`data-season="christmas"`, set by script). The new password itself was not tested, because this session does not have it; Steve should log in to `/stats/` once to confirm.
+
+### 16 December 2026: visitor counting script update
+
+Deployed commit `a5e94d1` (branch `claude/compassionate-einstein-cmyg6i`): `site/src/scripts/measure.js` no longer counts pages loaded in the background, counts each load once, and has a per-device opt-out (`?nostats=1` to opt out, `?nostats=0` to opt back in). See `site/notes/analytics.md`.
+
+| What | Old | New |
+|---|---|---|
+| Pages production deployment, project `dremilypsych`, branch `main` | `08cdf028` (commit `4b1ecd5`) | `0d07c9dd` (commit `a5e94d1`; short id as printed by wrangler) |
+
+Built with `npm ci` and `npm run build:launch` (`SITE_NOINDEX=false`); `dist/seasons/` was present. Deployed with the standing permission in `.claude/settings.json`.
+
+Rollback: redeploy `08cdf028` (commit `4b1ecd5`).
+
+Verified live: home 200; `robots.txt` "Allow: /"; `/stats/` 401 with a Basic `WWW-Authenticate` header (not 503); `/api/stats` 401; a wrong password refused with 401; one empty `POST /api/m` 204 (the only POST sent); a made-up path 404; the live `measure.XwrjgQIo.js` contains `nostats` and `visibilityState`. No browser loaded the live site, so no counts were added.
