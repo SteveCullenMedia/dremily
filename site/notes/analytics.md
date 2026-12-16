@@ -53,6 +53,10 @@ Every button press also records where on the page the button sits, worked out fr
 - Obvious robots: search-engine crawlers, link previewers, monitoring tools, headless and automated browsers. Checked in the script (`navigator.webdriver`) and on the server (the user-agent, which is read for this and then discarded).
 - The statistics page itself.
 
+**Pages loaded in the background are not counted.** Browsers can load a page before anyone opens it (Safari's top-hit preload, Chrome's prerender). The script waits until the page is actually shown (`document.visibilityState` is `visible`, and not prerendering) and then counts the load once. Before this change a preload and the real open could each count as a visit, so one load added 2 visits.
+
+**Opting a device out.** The practice's own devices can stop being counted: open the site once with `?nostats=1` on the end of any address (for example `https://www.dremilypsych.com/?nostats=1`). That keeps one flag, `nostats`, in the browser's `localStorage` on that device only; it is never sent anywhere and holds no identifier. `?nostats=0` turns counting back on. Clearing the browser's site data also removes the flag.
+
 ## 3. Exactly what is stored, and what never is
 
 One table, `counts` (`migrations/0001_counts.sql`). A row is a counter, not an event: "on this day, this happened *n* times, with these attributes".

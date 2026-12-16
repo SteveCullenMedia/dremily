@@ -6,6 +6,8 @@
    Nothing a visitor types and none of the fee estimator's answers are read or sent.
    The one thing kept in the browser is a marker in sessionStorage ("visit" = "1") that says "this
    tab has already been counted as a visit". It is never sent, and it is gone when the tab closes.
+   The practice's own devices can also opt out with ?nostats=1 (undo: ?nostats=0), which keeps a flag
+   on that device only; pages loaded in the background (preloads) are not counted.
    Browsers that send Global Privacy Control or Do Not Track are not counted at all.
    It must never slow or break a page: it loads after everything else and fails silently. */
 (function () {
@@ -14,6 +16,14 @@
     var nav = navigator, doc = document, loc = location;
     if (nav.globalPrivacyControl === true || nav.doNotTrack === '1' || nav.doNotTrack === 'yes' || window.doNotTrack === '1' || nav.msDoNotTrack === '1') return;
     if (nav.webdriver) return;                               // automated browsers are not visitors
+    /* The practice's own devices can opt out: open the site once with ?nostats=1 (and ?nostats=0 to undo).
+       The only thing kept is a flag on that device saying "do not count me". It never leaves the browser. */
+    try {
+      var optParam = new URLSearchParams(loc.search).get('nostats');
+      if (optParam === '1') localStorage.setItem('nostats', '1');
+      else if (optParam === '0') localStorage.removeItem('nostats');
+      if (localStorage.getItem('nostats') === '1') return;
+    } catch (eo) {}
     var id = doc.documentElement.getAttribute('data-page');
     if (id === 'stats') return;                              // the statistics page does not count itself
     var page = id === 'not-found' ? '/404' : loc.pathname;
@@ -43,8 +53,19 @@
       }
       send(data);
     };
-    view();
-    window.addEventListener('pageshow', function (e) { if (e.persisted) send({ e: 'view' }); });   // Back to a page the browser kept
+    /* Browsers may load a page in the background before anyone opens it (Safari's top-hit preload,
+       Chrome's prerender). Such a copy is not a visitor, so wait until the page is actually shown. */
+    var counted = false;
+    var countWhenShown = function () {
+      if (counted) return;
+      if (doc.prerendering || doc.visibilityState !== 'visible') return;
+      counted = true;
+      view();
+    };
+    if (doc.prerendering) doc.addEventListener('prerenderingchange', countWhenShown, { once: true });
+    doc.addEventListener('visibilitychange', countWhenShown);
+    countWhenShown();
+    window.addEventListener('pageshow', function (e) { if (e.persisted && doc.visibilityState === 'visible') send({ e: 'view' }); });   // Back to a page the browser kept
 
     /* ---- where on the page a link sits ---- */
     var placement = function (el) {
