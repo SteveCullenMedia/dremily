@@ -403,3 +403,11 @@ Cleared at Steve's request ("Yes, clear December 14 and 15 too"), the same kind 
 - Removed: 63 rows, 218 counted events (14 December: 24 rows, 106 events; 15 December: 39 rows, 112 events).
 - Not touched: 16 December still has 6 rows, 9 events; no other day in 13 to 17 December had rows.
 - Backup of the removed rows: `site/notes/backups/counts_2026-12-14_15_backup.json` on `claude/site-operations`.
+
+### 17 December 2026: deployed the scheduling-line hold (January 2027 until 31 December)
+
+Published at Steve's request so "Now scheduling" shows January 2027 until the end of 31 December 2026, then February 2027 from 1 January.
+
+- Source: branch `claude/compassionate-einstein-cmyg6i` at ec4eec1, built with `npm run build:launch` (SITE_NOINDEX=false).
+- Deployed to Cloudflare Pages project `dremilypsych`, branch `main`. Deployment id: 5b2232ea (previous production deployment: 0d07c9dd, kept as the rollback target).
+- Checks on https://www.dremilypsych.com/ after deploy: home 200 and says "Now scheduling" January 2027; /fees/ 200 and contact bar says January 2027; robots.txt has `Allow: /`; /stats/ 401; /api/stats 401; one empty POST to /api/m 204; made-up path 404. All passed, no rollback needed.
