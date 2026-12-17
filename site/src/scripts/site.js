@@ -29,6 +29,7 @@
         .formatToParts(now).forEach(function (x) { if (x.type !== 'literal') p[x.type] = Number(x.value); });
     } catch (e) { /* no time-zone data: the visitor's own date is close enough */ }
     var m = p.month - 1 + (p.day >= 15 ? 2 : 1), text = names[m % 12] + ' ' + (p.year + Math.floor(m / 12));
+    if (p.year * 10000 + p.month * 100 + p.day < 20270101) text = 'January 2027';   // hold (see src/data/scheduling.ts): remove with HOLD there
     els.forEach(function (el) { if (el.textContent !== text) el.textContent = text; });
   })();
 
