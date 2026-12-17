@@ -394,3 +394,12 @@ Cleared at Steve's request ("Yes, clear today's test counts"), the same kind of 
 - Looked like test traffic: all US, mostly Ohio, plus data-centre cities (Council Bluffs, Ashburn, Boydton); one outside referrer (google.com).
 - Not touched: 14 December (106 events, 24 rows) and 15 December (112 events, 39 rows) are unchanged; nothing was dated 17 December.
 - A backup of the removed rows was kept in the operations session's scratchpad (not in the repository).
+
+### 17 December 2026: cleared 14 and 15 December test counts from the statistics database
+
+Cleared at Steve's request ("Yes, clear December 14 and 15 too"), the same kind of clear as 16 December.
+
+- Database: D1 `dremily-stats`, table `counts`. Statement: `DELETE FROM counts WHERE day IN ('2026-12-14','2026-12-15')`.
+- Removed: 63 rows, 218 counted events (14 December: 24 rows, 106 events; 15 December: 39 rows, 112 events).
+- Not touched: 16 December still has 6 rows, 9 events; no other day in 13 to 17 December had rows.
+- Backup of the removed rows: `site/notes/backups/counts_2026-12-14_15_backup.json` on `claude/site-operations`.
