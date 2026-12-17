@@ -384,3 +384,13 @@ Built with `npm ci` and `npm run build:launch` (`SITE_NOINDEX=false`); `dist/sea
 Rollback: redeploy `08cdf028` (commit `4b1ecd5`).
 
 Verified live: home 200; `robots.txt` "Allow: /"; `/stats/` 401 with a Basic `WWW-Authenticate` header (not 503); `/api/stats` 401; a wrong password refused with 401; one empty `POST /api/m` 204 (the only POST sent); a made-up path 404; the live `measure.XwrjgQIo.js` contains `nostats` and `visibilityState`. No browser loaded the live site, so no counts were added.
+
+### 17 December 2026: cleared 16 December test counts from the statistics database
+
+Cleared at Steve's request ("Yes, clear today's test counts"), the same kind of clear as 14 December.
+
+- Database: D1 `dremily-stats`, table `counts`. Statement: `DELETE FROM counts WHERE day = '2026-12-16'`. The `day` column is Eastern time (`easternDay()` in `site/functions/_lib/shared.js`).
+- Removed: 20 rows, 41 counted events (24 page views, 15 visits, 1 email, 1 get started).
+- Looked like test traffic: all US, mostly Ohio, plus data-centre cities (Council Bluffs, Ashburn, Boydton); one outside referrer (google.com).
+- Not touched: 14 December (106 events, 24 rows) and 15 December (112 events, 39 rows) are unchanged; nothing was dated 17 December.
+- A backup of the removed rows was kept in the operations session's scratchpad (not in the repository).
