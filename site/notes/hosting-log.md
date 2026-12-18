@@ -411,3 +411,12 @@ Published at Steve's request so "Now scheduling" shows January 2027 until the en
 - Source: branch `claude/compassionate-einstein-cmyg6i` at ec4eec1, built with `npm run build:launch` (SITE_NOINDEX=false).
 - Deployed to Cloudflare Pages project `dremilypsych`, branch `main`. Deployment id: 5b2232ea (previous production deployment: 0d07c9dd, kept as the rollback target).
 - Checks on https://www.dremilypsych.com/ after deploy: home 200 and says "Now scheduling" January 2027; /fees/ 200 and contact bar says January 2027; robots.txt has `Allow: /`; /stats/ 401; /api/stats 401; one empty POST to /api/m 204; made-up path 404. All passed, no rollback needed.
+
+### 18 December 2026: deployed the Home "Get started" wording change
+
+Published at Steve's request so the Get started section on Home reads "Getting started with an evaluation or therapy is simple." with no second sentence.
+
+- Source: branch `claude/compassionate-einstein-cmyg6i` at bf5c4ca (a first build at 34ce9a4 had the older two-sentence wording and was never deployed), built with `npm run build:launch` (SITE_NOINDEX=false).
+- Deployed to Cloudflare Pages project `dremilypsych`, branch `main`. Deployment id: 5e3edaf5 (previous production deployment: 5b2232ea, kept as the rollback target).
+- Checks on https://www.dremilypsych.com/ after deploy: home 200 and contains the new sentence, and no longer contains "Choose whichever fits where you are today"; /fees/ 200; robots.txt has `Allow: /`; /stats/ 401; /api/stats 401; one empty POST to /api/m 204; made-up path 404. All passed, no rollback needed.
+- The first deploy attempt was held back by the automatic permission check; it was run after Steve approved it.
