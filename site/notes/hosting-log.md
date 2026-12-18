@@ -420,3 +420,12 @@ Published at Steve's request so the Get started section on Home reads "Getting s
 - Deployed to Cloudflare Pages project `dremilypsych`, branch `main`. Deployment id: 5e3edaf5 (previous production deployment: 5b2232ea, kept as the rollback target).
 - Checks on https://www.dremilypsych.com/ after deploy: home 200 and contains the new sentence, and no longer contains "Choose whichever fits where you are today"; /fees/ 200; robots.txt has `Allow: /`; /stats/ 401; /api/stats 401; one empty POST to /api/m 204; made-up path 404. All passed, no rollback needed.
 - The first deploy attempt was held back by the automatic permission check; it was run after Steve approved it.
+
+### 18 December 2026: put back the second sentence in the Home "Get started" line
+
+Published at Steve's request so the Get started section on Home reads "Getting started with an evaluation or therapy is simple. Choose whichever fits where you are today." (both sentences). This supersedes the one-sentence version deployed a few minutes earlier.
+
+- Source: branch `claude/compassionate-einstein-cmyg6i` at b83e78e, built with `npm run build:launch` (SITE_NOINDEX=false). `dist/index.html` contained both sentences and `dist/seasons/` existed.
+- Deployed to Cloudflare Pages project `dremilypsych`, branch `main`. Deployment id: 3226685a (shown in the deploy output as 3226685a.dremilypsych.pages.dev). Previous production deployment: 5e3edaf5 (the one-sentence version); the earlier known-good rollback target remains 5b2232ea.
+- Checks on https://www.dremilypsych.com/ after deploy: home 200 and contains both sentences; /fees/ 200; robots.txt has `Allow: /`; /stats/ 401; /api/stats 401; one empty POST to /api/m 204; made-up path 404. All passed, no rollback needed.
+- The first deploy attempt was blocked by the automatic permission check; it was run after Steve approved that exact command.
