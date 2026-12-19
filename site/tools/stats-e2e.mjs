@@ -333,6 +333,31 @@ try {
   const shownToday = await sp.locator('.st-tile__value').allTextContents();
   ok(Number(shownToday[0]) === day1.totals.visit && Number(shownToday[1]) === day1.totals.pageview, 'choosing Today on the page shows today\'s numbers: ' + shownToday.join(', '));
   ok(!/to\s+\w+ \d+, \d{4}/.test((await sp.locator('#st-period strong').textContent()) || ''), 'the period reads as a single day: ' + (await sp.locator('#st-period strong').textContent()));
+  // "All time" and a custom range
+  const all = await (await get('/api/stats?range=all', auth(PASSWORD))).json();
+  ok(all.range.kind === 'all' && all.range.from === all.firstDay && all.range.to === all.range.today, 'range=all runs from the first counted day to today: ' + all.range.from + ' to ' + all.range.to + ' (' + all.range.days + ' days)');
+  ok(all.totals.visit === data.totals.visit && all.totals.pageview === data.totals.pageview, 'All time shows every count: ' + all.totals.visit + ' visits, ' + all.totals.pageview + ' page views');
+  const cust = await (await get('/api/stats?from=' + day1.range.from + '&to=' + day1.range.to, auth(PASSWORD))).json();
+  ok(cust.range.kind === 'custom' && cust.range.days === 1 && cust.totals.visit === day1.totals.visit, 'a custom range of one day (today) agrees with Today');
+  const tomorrow = new Date(Date.parse(day1.range.today + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10);
+  for (const [label, q] of [['the first date after the last', 'from=' + day1.range.today + '&to=2020-01-01'], ['a date in the future', 'from=' + day1.range.today + '&to=' + tomorrow], ['an impossible date', 'from=2026-02-30&to=2026-03-01'], ['a missing date', 'from=' + day1.range.today], ['text instead of dates', 'from=abc&to=def'], ['more than 1,100 days', 'from=2020-01-01&to=' + day1.range.today]]) {
+    const bad = await get('/api/stats?' + q, auth(PASSWORD));
+    ok(bad.status === 400, 'a custom range with ' + label + ' is refused: ' + bad.status);
+  }
+  await sp.getByLabel('All time').check();
+  await sp.waitForFunction(() => /Every day since counting began/.test(document.querySelector('#st-period').textContent));
+  const shownAll = await sp.locator('.st-tile__value').allTextContents();
+  ok(Number(shownAll[0]) === all.totals.visit && Number(shownAll[1]) === all.totals.pageview, 'choosing All time on the page shows every count: ' + shownAll.join(', '));
+  ok(await sp.locator('.st-tile__delta:visible').count() === 0, 'All time has no "compared with" lines');
+  await sp.locator('#st-from').fill(day1.range.from); await sp.locator('#st-to').fill(day1.range.from);
+  await sp.getByRole('button', { name: 'Show these days' }).click();
+  await sp.waitForFunction(() => /Compared with the day before/.test(document.querySelector('#st-period').textContent));
+  const shownCustom = await sp.locator('.st-tile__value').allTextContents();
+  ok(Number(shownCustom[0]) === day1.totals.visit && Number(shownCustom[1]) === day1.totals.pageview, 'a custom range on the page shows that range: ' + shownCustom.join(', '));
+  ok(await sp.locator('input[name="range"]:checked').count() === 0 && /is-active/.test(await sp.locator('#st-custom').getAttribute('class')), 'while a custom range is shown no preset is selected');
+  await sp.locator('#st-from').fill(day1.range.from); await sp.locator('#st-to').fill('2020-01-01');
+  await sp.getByRole('button', { name: 'Show these days' }).click();
+  ok(await sp.locator('#st-custom-msg').isVisible() && (await sp.locator('#st-from').getAttribute('aria-invalid')) === 'true', 'a first date after the last is explained on the page, not sent: ' + (await sp.locator('#st-custom-msg').textContent()));
   await s.close();
   await expectChange('...so the database is unchanged by looking at it', {});
 

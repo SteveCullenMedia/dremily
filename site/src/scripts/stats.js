@@ -6,6 +6,7 @@
   var doc = document, $ = function (s, c) { return (c || doc).querySelector(s); };
   var root = $('#stats'); if (!root) return;
   var content = $('#st-content'), msg = $('#st-msg'), period = $('#st-period'), latest = null, token = 0;
+  var custom = $('#st-custom'), fromBox = $('#st-from'), toBox = $('#st-to'), customNote = $('#st-custom-msg');
 
   /* ---------- words ---------- */
   var PAGE = { '/': 'Home', '/fees/': 'Fees', '/about/': 'About Dr. Emily', '/media/': 'Media & Professional Contributions', '/services/': 'Services', '/contact/': 'Contact',
@@ -87,6 +88,7 @@
   /* ---------- headline numbers ---------- */
   function compare(cur, prev, d) {
     var p = el('p', 'st-tile__delta'), before = 'the ' + rangeWords(d.range.days) + ' before';
+    if (d.range.kind === 'all') { p.hidden = true; return p; }              // nothing earlier to compare with
     if (!d.firstDay || d.firstDay > d.range.prevFrom) { p.textContent = 'No full earlier period to compare with yet.'; return p; }
     if (!prev && !cur) p.textContent = 'None in ' + before + ' either.';
     else if (!prev) p.textContent = 'There were none in ' + before + '.';
@@ -262,20 +264,27 @@
     latest = d; msg.hidden = true; content.hidden = false;
     clear(period);
     period.appendChild(el('strong', '', span(d.range.from, d.range.to)));
-    period.appendChild(doc.createTextNode(d.range.days === 1
-      ? '. Today so far, compared with the whole of the day before (' + span(d.range.prevFrom, d.range.prevTo) + '). Days are counted in Eastern time.'
-      : '. Compared with the ' + rangeWords(d.range.days) + ' before (' + span(d.range.prevFrom, d.range.prevTo) + '). Days are counted in Eastern time.'));
+    var kind = d.range.kind;
+    period.appendChild(doc.createTextNode(kind === 'all'
+      ? '. Every day since counting began. Days are counted in Eastern time.'
+      : kind === 'preset' && d.range.days === 1
+        ? '. Today so far, compared with the whole of the day before (' + span(d.range.prevFrom, d.range.prevTo) + '). Days are counted in Eastern time.'
+        : '. Compared with the ' + rangeWords(d.range.days) + ' before (' + span(d.range.prevFrom, d.range.prevTo) + '). Days are counted in Eastern time.'));
+    // the date boxes cannot go past today
+    if (d.range.today) { fromBox.max = d.range.today; toBox.max = d.range.today; }
+    custom.classList.toggle('is-active', kind === 'custom');
     var any = Object.keys(d.totals).some(function (k) { return d.totals[k] > 0; });
     $('#st-empty').hidden = any;
     tiles(d); chart(d); lists(d);
   }
-  function load(days) {
+  function load(query) {
     var mine = ++token;
     content.classList.add('st-busy'); content.setAttribute('aria-busy', 'true');
-    fetch('/stats/data?range=' + days, { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } })
+    fetch('/stats/data?' + query, { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } })
       .then(function (r) {
         if (r.status === 404) throw new Error('The numbers are only available on the live website. This copy of the site has no statistics service behind it.');
         if (r.status === 401 || r.status === 403) throw new Error('The password was not accepted. Close this tab, open the page again and enter the password.');
+        if (r.status === 400) return r.json().then(function (j) { throw new Error('The ' + (j && j.message ? j.message : 'dates could not be used.')); });
         if (!r.ok) throw new Error('The statistics service is not answering (error ' + r.status + '). Nothing is lost: counting carries on separately. Please try again in a few minutes, and tell Steve if it continues.');
         return r.json();
       })
@@ -283,11 +292,34 @@
       .catch(function (e) { if (mine === token) fail(e && /^The /.test(e.message) ? e.message : 'The numbers could not be loaded. Check the internet connection and reload the page.'); })
       .then(function () { if (mine === token) { content.classList.remove('st-busy'); content.removeAttribute('aria-busy'); } });
   }
-  Array.prototype.forEach.call(doc.querySelectorAll('input[name="range"]'), function (input) {
-    input.addEventListener('change', function () { if (input.checked) load(+input.value); });
+  var radios = doc.querySelectorAll('input[name="range"]');
+  function presetQuery(input) { return 'range=' + (input.value === 'all' ? 'all' : +input.value); }
+  Array.prototype.forEach.call(radios, function (input) {
+    input.addEventListener('change', function () { if (input.checked) { customMsg('', null); load(presetQuery(input)); } });
   });
+
+  /* ---------- a custom range: two dates, checked here and again on the server ---------- */
+  function customMsg(text, box) {
+    customNote.textContent = text; customNote.hidden = !text;
+    fromBox.removeAttribute('aria-invalid'); toBox.removeAttribute('aria-invalid');
+    if (text && box) { box.setAttribute('aria-invalid', 'true'); box.focus(); }
+  }
+  function isDay(v) { return /^\d{4}-\d{2}-\d{2}$/.test(v) && iso(date(v)) === v; }
+  custom.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = fromBox.value, b = toBox.value, today = (latest && latest.range.today) || '';
+    if (!isDay(a)) return customMsg('Choose the first date.', fromBox);
+    if (!isDay(b)) return customMsg('Choose the last date.', toBox);
+    if (a > b) return customMsg('The first date must not be after the last.', fromBox);
+    if (today && b > today) return customMsg('The last date cannot be in the future.', toBox);
+    if ((date(b) - date(a)) / 864e5 + 1 > 1100) return customMsg('Choose a range of up to 1,100 days.', fromBox);
+    customMsg('', null);
+    Array.prototype.forEach.call(radios, function (r) { r.checked = false; });
+    load('from=' + a + '&to=' + b);
+  });
+
   var checked = $('input[name="range"]:checked');
-  load(checked ? +checked.value : 30);
+  load(checked ? presetQuery(checked) : 'range=30');
 
   /* the chart is drawn to the width it has, so it is drawn again when that changes */
   var lastW = 0, timer = 0;

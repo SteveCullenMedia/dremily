@@ -27,6 +27,19 @@
 .st-range input:hover + span { background: var(--sage-50); }
 .st-range input:checked + span { background: var(--green-700); color: var(--cream-100); }
 .st-range input:focus-visible + span { outline: 3px solid var(--green-700); outline-offset: 3px; position: relative; z-index: 1; }
+.st-custom { margin-top: 1.25rem; }
+.st-custom fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.st-custom legend { padding: 0; font-weight: 500; font-size: .8125rem; letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--sage-700); margin-bottom: .55rem; }
+.st-custom__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem 1rem; }
+.st-custom label { display: flex; flex-direction: column; gap: .3rem; font-size: .9375rem; font-weight: 500; color: var(--stone-700); }
+.st-custom input[type="date"] { min-height: 2.75rem; padding: .5rem .75rem; border: 1.5px solid var(--green-700); border-radius: 0; font: inherit; font-size: 1rem; color: var(--ink); background: var(--cream-100); }
+.st-custom input[type="date"]:focus-visible { outline: 3px solid var(--green-700); outline-offset: 3px; }
+.st-custom input[aria-invalid="true"] { border-color: var(--rust-700, #8a2f1d); }
+.st-custom__go { min-height: 2.75rem; padding: .6rem 1.05rem; border: 1.5px solid var(--green-700); border-radius: 0; font: inherit; font-weight: 500; font-size: 1rem; line-height: 1.45; color: var(--cream-100); background: var(--green-700); cursor: pointer; }
+.st-custom__go:hover { background: var(--green-800, var(--green-700)); }
+.st-custom__go:focus-visible { outline: 3px solid var(--green-700); outline-offset: 3px; }
+.st-custom.is-active legend::after { content: " (showing)"; text-transform: none; letter-spacing: 0; }
+.st-custom__msg { margin-top: .6rem; font-size: 1rem; line-height: 1.5; color: var(--rust-700, #8a2f1d); font-weight: 500; }
 .st-period { flex: 1 1 18rem; font-size: 1rem; line-height: 1.5; color: var(--stone-700); padding-bottom: .55rem; }
 .st-period strong { color: var(--ink); font-weight: 600; }
 
@@ -108,12 +121,12 @@
   .st-range input:checked + span { outline: 3px solid Highlight; outline-offset: -5px; }
 }
 @media print {
-  [data-page="stats"] .header, [data-page="stats"] .footer, .st-range, .st-details { display: none; }
+  [data-page="stats"] .header, [data-page="stats"] .footer, .st-range, .st-custom, .st-details { display: none; }
 }
 
 [data-page="stats"] .fx-rail { display: none; }                      /* no reading-progress rail on a tool page */
 @media (max-width: 30rem) {
-  .st-range__opts { flex-wrap: nowrap; }
+  .st-range__opts { flex-wrap: wrap; }
   .st-range label { flex: 1 1 auto; }
   .st-range span { padding-inline: .5rem; text-align: center; white-space: nowrap; font-size: .9375rem; line-height: 1.55; }
 }

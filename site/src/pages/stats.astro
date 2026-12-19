@@ -25,17 +25,30 @@ import statsJs from '../scripts/stats.js?url';
 
       <div class="st-controls">
         <fieldset class="st-range">
-          <legend>Show the last</legend>
+          <legend>Show</legend>
           <div class="st-range__opts">
             <label><input type="radio" name="range" value="1"><span>Today</span></label>
             <label><input type="radio" name="range" value="7"><span>7 days</span></label>
             <label><input type="radio" name="range" value="30" checked><span>30 days</span></label>
             <label><input type="radio" name="range" value="90"><span>90 days</span></label>
             <label><input type="radio" name="range" value="365"><span>12 months</span></label>
+            <label><input type="radio" name="range" value="all"><span>All time</span></label>
           </div>
         </fieldset>
         <p class="st-period" id="st-period" role="status" aria-live="polite">Loading the numbers…</p>
       </div>
+
+      <form class="st-custom" id="st-custom" novalidate>
+        <fieldset>
+          <legend>Custom range</legend>
+          <div class="st-custom__row">
+            <label>From <input type="date" id="st-from" name="from" autocomplete="off"></label>
+            <label>To <input type="date" id="st-to" name="to" autocomplete="off"></label>
+            <button type="submit" class="st-custom__go">Show these days</button>
+          </div>
+          <p class="st-custom__msg" id="st-custom-msg" role="alert" hidden></p>
+        </fieldset>
+      </form>
 
       <div class="st-msg" id="st-msg" hidden></div>
 
