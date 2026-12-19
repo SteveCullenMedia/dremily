@@ -42,10 +42,11 @@
   function iso(d) { return d.toISOString().slice(0, 10); }
   function fmt(day, opts) { opts.timeZone = 'UTC'; return new Intl.DateTimeFormat('en-US', opts).format(date(day)); }
   function span(from, to) {
+    if (from === to) return fmt(from, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
     var sameYear = from.slice(0, 4) === to.slice(0, 4);
     return fmt(from, sameYear ? { month: 'long', day: 'numeric' } : { month: 'long', day: 'numeric', year: 'numeric' }) + ' to ' + fmt(to, { month: 'long', day: 'numeric', year: 'numeric' });
   }
-  function rangeWords(days) { return days === 365 ? '12 months' : days + ' days'; }
+  function rangeWords(days) { return days === 1 ? 'day' : days === 365 ? '12 months' : days + ' days'; }
   function plural(n, one, many) { return num(n) + ' ' + (n === 1 ? one : many); }
 
   /* ---------- a list with bars: a real table (name, number or numbers), with a bar under each name ---------- */
@@ -261,7 +262,9 @@
     latest = d; msg.hidden = true; content.hidden = false;
     clear(period);
     period.appendChild(el('strong', '', span(d.range.from, d.range.to)));
-    period.appendChild(doc.createTextNode('. Compared with the ' + rangeWords(d.range.days) + ' before (' + span(d.range.prevFrom, d.range.prevTo) + '). Days are counted in Eastern time.'));
+    period.appendChild(doc.createTextNode(d.range.days === 1
+      ? '. Today so far, compared with the whole of the day before (' + span(d.range.prevFrom, d.range.prevTo) + '). Days are counted in Eastern time.'
+      : '. Compared with the ' + rangeWords(d.range.days) + ' before (' + span(d.range.prevFrom, d.range.prevTo) + '). Days are counted in Eastern time.'));
     var any = Object.keys(d.totals).some(function (k) { return d.totals[k] > 0; });
     $('#st-empty').hidden = any;
     tiles(d); chart(d); lists(d);

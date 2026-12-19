@@ -324,6 +324,15 @@ try {
   await sp.locator('.footer__actions a[href^="mailto:"]').first().evaluate((el) => { el.addEventListener('click', (e) => e.preventDefault()); el.click(); });
   await sp.waitForTimeout(500);
   ok(sposts.length === 0 && serr.length === 0, 'the statistics page does not count itself, and has no console errors', serr.join(' | '));
+  // "Today": a one-day period, today only, compared with yesterday
+  const day1 = await (await get('/api/stats?range=1', auth(PASSWORD))).json();
+  ok(day1.range.days === 1 && day1.range.from === day1.range.to && day1.range.prevFrom === day1.range.prevTo && day1.range.prevTo < day1.range.from, 'range=1 is one day (today), compared with the day before: ' + day1.range.from + ' vs ' + day1.range.prevFrom);
+  ok(day1.totals.visit === data.totals.visit && day1.totals.pageview === data.totals.pageview, 'everything counted in this test happened today, so Today shows the same totals: ' + day1.totals.visit + ' visits, ' + day1.totals.pageview + ' page views');
+  await sp.getByLabel('Today').check();
+  await sp.waitForFunction(() => /Today so far/.test(document.querySelector('#st-period').textContent));
+  const shownToday = await sp.locator('.st-tile__value').allTextContents();
+  ok(Number(shownToday[0]) === day1.totals.visit && Number(shownToday[1]) === day1.totals.pageview, 'choosing Today on the page shows today\'s numbers: ' + shownToday.join(', '));
+  ok(!/to\s+\w+ \d+, \d{4}/.test((await sp.locator('#st-period strong').textContent()) || ''), 'the period reads as a single day: ' + (await sp.locator('#st-period strong').textContent()));
   await s.close();
   await expectChange('...so the database is unchanged by looking at it', {});
 

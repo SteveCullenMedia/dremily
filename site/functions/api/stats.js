@@ -1,9 +1,9 @@
-/* GET /api/stats?range=7|30|90|365 : the totals the statistics page shows, as JSON.
+/* GET /api/stats?range=1|7|30|90|365 : the totals the statistics page shows, as JSON.
    Private: HTTP Basic Auth with the STATS_PASSWORD secret; refuses when the secret is not set.
    (The page itself asks for the same data at /stats/data, which is this same function.) */
 import { easternDay, addDays, refuse, privateHeaders } from '../_lib/shared.js';
 
-const RANGES = [7, 30, 90, 365];
+const RANGES = [1, 7, 30, 90, 365];
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: privateHeaders({ 'Content-Type': 'application/json; charset=utf-8' }) });
 
 export async function onRequestGet({ request, env }) {
