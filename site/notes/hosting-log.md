@@ -429,3 +429,13 @@ Published at Steve's request so the Get started section on Home reads "Getting s
 - Deployed to Cloudflare Pages project `dremilypsych`, branch `main`. Deployment id: 3226685a (shown in the deploy output as 3226685a.dremilypsych.pages.dev). Previous production deployment: 5e3edaf5 (the one-sentence version); the earlier known-good rollback target remains 5b2232ea.
 - Checks on https://www.dremilypsych.com/ after deploy: home 200 and contains both sentences; /fees/ 200; robots.txt has `Allow: /`; /stats/ 401; /api/stats 401; one empty POST to /api/m 204; made-up path 404. All passed, no rollback needed.
 - The first deploy attempt was blocked by the automatic permission check; it was run after Steve approved that exact command.
+
+### 19 December 2026: add a "Today" period to the private statistics page
+
+Published at Steve's request. The statistics page now has a "Today" option (today so far, compared with yesterday).
+
+- Source: branch `claude/compassionate-einstein-cmyg6i` at cd8859e, built with `npm run build:launch` (SITE_NOINDEX=false). `dist/stats/index.html` contained `value="1"` with the label Today, and `dist/seasons/` existed.
+- Changed files: `site/functions/api/stats.js` (range 1 allowed), `site/src/pages/stats.astro`, `site/src/scripts/stats.js`, `site/tools/stats-e2e.mjs`.
+- Deployed to Cloudflare Pages project `dremilypsych`, branch `main`. Deployment id: 6619377d. Rollback target: 3226685a.
+- Checks on https://www.dremilypsych.com/ after deploy: home 200; /fees/ 200; robots.txt has `Allow: /`; /stats/ 401 without a password; /api/stats 401 and /api/stats?range=1 401 without a password; a wrong password was refused with 401; one empty POST to /api/m 204; made-up path 404. All passed, no rollback needed.
+- Not tested: the real password, so the Today view itself was not seen working while signed in.
