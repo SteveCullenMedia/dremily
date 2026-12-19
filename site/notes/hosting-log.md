@@ -439,3 +439,14 @@ Published at Steve's request. The statistics page now has a "Today" option (toda
 - Deployed to Cloudflare Pages project `dremilypsych`, branch `main`. Deployment id: 6619377d. Rollback target: 3226685a.
 - Checks on https://www.dremilypsych.com/ after deploy: home 200; /fees/ 200; robots.txt has `Allow: /`; /stats/ 401 without a password; /api/stats 401 and /api/stats?range=1 401 without a password; a wrong password was refused with 401; one empty POST to /api/m 204; made-up path 404. All passed, no rollback needed.
 - Not tested: the real password, so the Today view itself was not seen working while signed in.
+
+### 19 December 2026: add "All time" and a custom date range to the private statistics page
+
+Published at Steve's request. The statistics page now has an "All time" period and a "Custom range" form (From / To boxes on their own row underneath the period buttons).
+
+- Source: branch `claude/compassionate-einstein-cmyg6i` at eed3a4e, built with `npm run build:launch` (SITE_NOINDEX=false). `dist/stats/index.html` contained "All time" and "Custom range", and `dist/seasons/` existed.
+- Changed files: `site/functions/api/stats.js`, `site/src/pages/stats.astro`, `site/src/scripts/stats.js`, `site/src/styles/stats.css`, `site/tools/stats-e2e.mjs`.
+- Deployed to Cloudflare Pages project `dremilypsych`, branch `main`. Deployment id: 373e6966 (shown in the deploy output as 373e6966.dremilypsych.pages.dev). Rollback target: 6619377d.
+- Checks on https://www.dremilypsych.com/ after deploy: home 200; /fees/ 200; robots.txt has `Allow: /`; /stats/ 401 without a password (not 503); /api/stats 401, /api/stats?range=all 401 and /api/stats?from=2026-12-01&to=2026-12-02 401 without a password; a wrong password refused with 401; one empty POST to /api/m 204; made-up path 404. All passed, no rollback needed.
+- Not tested: the real password, so the new views were not seen working while signed in.
+- The first deploy attempt was blocked by the automatic permission check; it was run after Steve approved that exact command.
